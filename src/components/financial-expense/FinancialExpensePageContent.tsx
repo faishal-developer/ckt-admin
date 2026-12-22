@@ -35,7 +35,7 @@ export const FinancialExpensePageContent: React.FC = () => {
   const [sortBy, setSortBy] = useState<SortOption>('newest');
   const [activeTab, setActiveTab] = useState<ViewTab>('all_report');
   const [timeframe, setTimeframe] = useState<TimeframeFilter>('this_month');
-  const [grouping, setGrouping] = useState<GroupingMode>('day');
+  const [grouping, setGrouping] = useState<GroupingMode>('month');
 
   const [isAddCostingOpen, setIsAddCostingOpen] = useState(false);
   const [drilldownCategory, setDrilldownCategory] = useState<ExpenseCategory | null>(
@@ -47,9 +47,19 @@ export const FinancialExpensePageContent: React.FC = () => {
   const filteredEntries = useMemo(() => {
     let list = [...entries];
 
-    // If 'This Month Expense' tab is active, filter to March 2026
+    // If 'This Month Expense' tab is active, filter to the latest/current month
     if (activeTab === 'this_month') {
-      list = list.filter((e) => e.expenseDate.startsWith('2026-03'));
+      const now = new Date();
+      const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const hasCurrentMonth = list.some((e) => e.expenseDate.startsWith(currentMonthKey));
+      const targetMonthKey = hasCurrentMonth
+        ? currentMonthKey
+        : [...list]
+            .map((e) => e.expenseDate.slice(0, 7))
+            .sort((a, b) => b.localeCompare(a))[0];
+      if (targetMonthKey) {
+        list = list.filter((e) => e.expenseDate.startsWith(targetMonthKey));
+      }
     }
 
     // Filter by keyword search (title, category name, notes)

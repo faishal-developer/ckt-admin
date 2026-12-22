@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { X, ChevronRight } from 'lucide-react';
@@ -143,7 +143,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
             onChange={(e) => handleNameChange(e.target.value)}
             placeholder="e.g. Arduino Ecosystem"
             className={`w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-              errors.name ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+              errors.name ? 'border-[#FF3300]' : 'border-slate-200'
             }`}
           />
           <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
@@ -165,7 +165,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
           <select
             value={formData.level}
             onChange={(e) => handleTypeChange(Number(e.target.value) as CategoryLevel)}
-            className="w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+            className="w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
           >
             <option value={0}>Category (Root Level 0)</option>
             <option value={1}>Sub Category (Level 1)</option>
@@ -189,7 +189,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
                 value={formData.parentId || ''}
                 onChange={(e) => onFieldChange('parentId', e.target.value)}
                 className={`w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                  errors.parentId ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+                  errors.parentId ? 'border-[#FF3300]' : 'border-slate-200'
                 }`}
               >
                 <option value="">-- Choose Parent Root Category --</option>
@@ -214,7 +214,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
                   value={formData.rootCategoryId || ''}
                   onChange={(e) => handleRootCategoryChange(e.target.value)}
                   className={`w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                    errors.rootCategoryId ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+                    errors.rootCategoryId ? 'border-[#FF3300]' : 'border-slate-200'
                   }`}
                 >
                   <option value="">-- Select Root Category --</option>
@@ -236,7 +236,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
                   onChange={(e) => onFieldChange('parentId', e.target.value)}
                   disabled={!formData.rootCategoryId}
                   className={`w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                    errors.parentId ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+                    errors.parentId ? 'border-[#FF3300]' : 'border-slate-200'
                   } ${!formData.rootCategoryId ? 'opacity-60 cursor-not-allowed' : ''}`}
                 >
                   <option value="">-- Select Sub Category --</option>
@@ -269,7 +269,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
           maxLength={100}
           onChange={(e) => onFieldChange('metaTitle', e.target.value)}
           placeholder="Recommended 50-60 characters for SEO"
-          className="w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+          className="w-full h-[50px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
         />
         <div className="flex items-center justify-between text-xs">
           <span className="text-[#9CA3AF]">Set the meta title for SEO optimization.</span>
@@ -294,7 +294,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
           maxLength={250}
           onChange={(e) => onFieldChange('metaDescription', e.target.value)}
           placeholder="Write a clear, concise meta description to appear in search engine snippets..."
-          className="w-full min-h-[80px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] p-3 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] resize-y"
+          className="w-full min-h-[80px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 p-3 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] resize-y"
         />
         <div className="flex items-center justify-between text-xs">
           <span className="text-[#9CA3AF]">Set a meta tag description to boost search rankings.</span>
@@ -313,7 +313,7 @@ export const CategoryHierarchyCard: React.FC<CategoryHierarchyCardProps> = ({
         <label className="block text-sm font-semibold text-[#4D4D4D]">
           Meta Keyword
         </label>
-        <div className="min-h-[50px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] p-2 flex flex-wrap items-center gap-2 focus-within:ring-1 focus-within:ring-[#1877F2]">
+        <div className="min-h-[50px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 p-2 flex flex-wrap items-center gap-2 focus-within:ring-1 focus-within:ring-[#1877F2]">
           {formData.metaKeywords.map((kw, idx) => (
             <span
               key={`${kw}-${idx}`}

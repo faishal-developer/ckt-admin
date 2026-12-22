@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, CreditCard, Plus } from "lucide-react";
@@ -61,7 +61,7 @@ export function AddPaymentModal({
             <select
               value={method}
               onChange={(e) => setMethod(e.target.value as "Bkash" | "Nagad" | "Bank" | "Cash" | "Card")}
-              className="w-full h-9 px-3 rounded-lg border border-gray-300 text-xs bg-white focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs bg-white focus:outline-none focus:border-[#1877F2]"
             >
               <option value="Bkash">bKash</option>
               <option value="Nagad">Nagad</option>
@@ -78,7 +78,7 @@ export function AddPaymentModal({
               min={1}
               value={amountStr}
               onChange={(e) => setAmountStr(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg border border-gray-300 text-xs font-bold text-[#0C3B79] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs font-bold text-[#0C3B79] focus:outline-none focus:border-[#1877F2]"
             />
             {remainingAmount > 0 && (
               <span className="text-[11px] text-gray-500 mt-1 block">
@@ -94,7 +94,7 @@ export function AddPaymentModal({
               value={ref}
               onChange={(e) => setRef(e.target.value)}
               placeholder="e.g. BK-982141"
-              className="w-full h-9 px-3 rounded-lg border border-gray-300 text-xs focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#1877F2]"
             />
           </div>
 

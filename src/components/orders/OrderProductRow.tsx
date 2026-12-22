@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ChevronRight, Cpu } from "lucide-react";
@@ -18,7 +18,7 @@ export function OrderProductRow({ item, index }: OrderProductRowProps) {
       </div>
 
       {/* 2. Product Thumbnail */}
-      <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F2F2F2] border border-[#4D4D4D] overflow-hidden shrink-0 flex items-center justify-center">
+      <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F2F2F2] border border-slate-300 overflow-hidden shrink-0 flex items-center justify-center">
         {item.imageUrl ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img

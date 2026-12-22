@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { CategoryStatus, CategoryFrontView } from './types';
@@ -32,7 +32,7 @@ export const CategoryStatusToggles: React.FC<CategoryStatusTogglesProps> = ({
           <button
             type="button"
             onClick={() => onStatusChange(isStatusActive ? 'inactive' : 'active')}
-            className={`w-[100px] h-[40px] rounded-full bg-white border border-[#9CA3AF] p-1 flex items-center transition-all duration-200 relative select-none ${
+            className={`w-[100px] h-[40px] rounded-full bg-white border border-slate-200 p-1 flex items-center transition-all duration-200 relative select-none ${
               isStatusActive ? 'justify-end' : 'justify-start'
             }`}
             aria-label="Toggle Category Status"
@@ -63,7 +63,7 @@ export const CategoryStatusToggles: React.FC<CategoryStatusTogglesProps> = ({
           <button
             type="button"
             onClick={() => onFrontViewChange(isFrontVisible ? 'hidden' : 'visible')}
-            className={`w-[100px] h-[40px] rounded-full bg-white border border-[#9CA3AF] p-1 flex items-center transition-all duration-200 relative select-none ${
+            className={`w-[100px] h-[40px] rounded-full bg-white border border-slate-200 p-1 flex items-center transition-all duration-200 relative select-none ${
               isFrontVisible ? 'justify-end' : 'justify-start'
             }`}
             aria-label="Toggle Storefront Visibility"

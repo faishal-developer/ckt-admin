@@ -19,7 +19,7 @@ export interface KpiMetric {
 }
 
 export type TimeGranularity = "Daily" | "Weekly" | "Monthly";
-export type TimePeriod = "Yearly" | "Last 30 Days" | "Last 7 Days" | "Today";
+export type TimePeriod = "Last 30 Days" | "Last 7 Days" | "Today" | "Last 24 Hours";
 
 export interface CustomerTimeGraphPoint {
   timestamp: string;

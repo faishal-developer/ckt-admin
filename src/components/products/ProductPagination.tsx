@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -40,7 +40,7 @@ export const ProductPagination: React.FC<ProductPaginationProps> = ({
   };
 
   return (
-    <div className="w-full bg-white border border-[#9CA3AF] rounded-[4px] p-3 shadow-xs flex flex-wrap items-center justify-between gap-4 text-xs text-[#4D4D4D]">
+    <div className="w-full bg-white border border-slate-200 rounded-[4px] p-3 shadow-xs flex flex-wrap items-center justify-between gap-4 text-xs text-[#4D4D4D]">
       {/* 1. Item Range & Page Size */}
       <div className="flex items-center gap-4">
         <span>
@@ -53,7 +53,7 @@ export const ProductPagination: React.FC<ProductPaginationProps> = ({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="h-8 px-2.5 rounded border border-[#9CA3AF] text-xs font-semibold bg-[#F9FAFB] cursor-pointer focus:outline-none focus:border-[#1877F2]"
+            className="h-8 px-2.5 rounded border border-slate-200 text-xs font-semibold bg-[#F9FAFB] cursor-pointer focus:outline-none focus:border-[#1877F2]"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -68,7 +68,7 @@ export const ProductPagination: React.FC<ProductPaginationProps> = ({
           type="button"
           disabled={currentPage === 1}
           onClick={() => onPageChange(currentPage - 1)}
-          className="h-8 px-3 rounded border border-[#9CA3AF] flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+          className="h-8 px-3 rounded border border-slate-200 flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           <span>Previous</span>
@@ -83,7 +83,7 @@ export const ProductPagination: React.FC<ProductPaginationProps> = ({
               className={`w-8 h-8 rounded font-bold transition-colors cursor-pointer ${
                 currentPage === p
                   ? "bg-[#1877F2] text-white shadow-xs"
-                  : "border border-[#9CA3AF] hover:bg-gray-100 text-[#4D4D4D]"
+                  : "border border-slate-200 hover:bg-gray-100 text-[#4D4D4D]"
               }`}
             >
               {p}
@@ -99,7 +99,7 @@ export const ProductPagination: React.FC<ProductPaginationProps> = ({
           type="button"
           disabled={currentPage === totalPages || totalPages === 0}
           onClick={() => onPageChange(currentPage + 1)}
-          className="h-8 px-3 rounded border border-[#9CA3AF] flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+          className="h-8 px-3 rounded border border-slate-200 flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
         >
           <span>Next</span>
           <ChevronRight className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Loader2 } from "lucide-react";
@@ -25,7 +25,7 @@ export const ComboPricingSummaryFooter: React.FC<ComboPricingSummaryFooterProps>
   return (
     <div className="w-full space-y-4 pt-2">
       {/* Top 3px Solid Divider Bar */}
-      <div className="w-full border-t-[3px] border-[#4D4D4D]" />
+      <div className="w-full border-t-[3px] border-slate-300" />
 
       {/* Right-Aligned Summary Table */}
       <div className="flex flex-col items-end text-[#4D4D4D] space-y-1.5 px-2">
@@ -52,7 +52,7 @@ export const ComboPricingSummaryFooter: React.FC<ComboPricingSummaryFooterProps>
       </div>
 
       {/* Second 3px Solid Divider Bar */}
-      <div className="w-full border-t-[3px] border-[#4D4D4D]" />
+      <div className="w-full border-t-[3px] border-slate-300" />
 
       {/* Row 3: Grand Total Price */}
       <div className="flex items-center justify-end gap-4 px-2 text-[#4D4D4D]">

@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { normalizeSocialUrl } from "@/components/project-builder/socialLinkPresets";
 import {
   ProjectSocialLink,
@@ -8,30 +6,12 @@ import {
 } from "@/components/project-builder/types";
 import { pbStore, syncPbCoreFromDisk } from "./projectBuilderStore";
 
-const SOCIAL_STORE_FILE = path.join(process.cwd(), ".data", "social-links.json");
-
 function syncSocialLinksFromDisk(): ProjectSocialLink[] {
-  try {
-    if (fs.existsSync(SOCIAL_STORE_FILE)) {
-      const raw = fs.readFileSync(SOCIAL_STORE_FILE, "utf-8");
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        pbStore.socialLinks = parsed;
-      }
-    }
-  } catch {
-    // Fall back safely to in-memory seed
-  }
   return pbStore.socialLinks;
 }
 
 function persistSocialLinksToDisk(): void {
-  try {
-    fs.mkdirSync(path.dirname(SOCIAL_STORE_FILE), { recursive: true });
-    fs.writeFileSync(SOCIAL_STORE_FILE, JSON.stringify(pbStore.socialLinks, null, 2), "utf-8");
-  } catch {
-    // Ignore if filesystem is read-only
-  }
+  // In-memory store only
 }
 
 export function getSocialLinks(params?: {

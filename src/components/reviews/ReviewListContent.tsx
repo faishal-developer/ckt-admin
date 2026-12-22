@@ -20,6 +20,8 @@ import { ReviewTableRow } from './ReviewTableRow';
 import { ReviewPagination } from './ReviewPagination';
 import { ReviewFormModal } from './ReviewFormModal';
 import { ReviewDeleteModal } from './ReviewDeleteModal';
+import { ReviewAdminService } from '@/services/reviewAdminService';
+import { downloadCsvFile } from '@/lib/downloadCsv';
 
 export const ReviewListContent: React.FC = () => {
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
@@ -58,58 +60,27 @@ export const ReviewListContent: React.FC = () => {
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const [isExporting, setIsExporting] = useState<boolean>(false);
 
-  // Fetch catalog products once
+  // Load catalog products once
   useEffect(() => {
-    fetch('/api/admin/reviews?catalog=true')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.products) {
-          setCatalogProducts(data.products);
-        }
-      })
-      .catch((err) => console.error('Failed to load products for review modal:', err));
+    setCatalogProducts(ReviewAdminService.getCatalogProducts());
   }, []);
 
-  // Fetch reviews based on active filters
+  // Load reviews based on active filters
   useEffect(() => {
-    let isMounted = true;
-    const controller = new AbortController();
-
-    async function loadReviews() {
-      try {
-        const params = new URLSearchParams({
-          page: String(meta.page),
-          limit: String(meta.limit),
-          search,
-          status,
-          ratingFilter: secondaryFilter,
-          sortBy,
-        });
-
-        const res = await fetch(`/api/admin/reviews?${params.toString()}`, {
-          signal: controller.signal,
-        });
-        const data = await res.json();
-
-        if (isMounted && data.success) {
-          setReviews(data.reviews || []);
-          if (data.meta) setMeta(data.meta);
-          if (data.counts) setCounts(data.counts);
-          setIsLoading(false);
-        }
-      } catch (err: unknown) {
-        if ((err as Error)?.name !== 'AbortError') {
-          console.error('Failed to fetch reviews:', err);
-          if (isMounted) setIsLoading(false);
-        }
-      }
+    const data = ReviewAdminService.getReviews({
+      page: meta.page,
+      limit: meta.limit,
+      search,
+      status,
+      ratingSecondaryFilter: secondaryFilter,
+      sortBy,
+    });
+    if (data.success) {
+      setReviews(data.reviews || []);
+      if (data.meta) setMeta(data.meta);
+      if (data.counts) setCounts(data.counts);
     }
-
-    loadReviews();
-    return () => {
-      isMounted = false;
-      controller.abort();
-    };
+    setIsLoading(false);
   }, [meta.page, meta.limit, search, status, secondaryFilter, sortBy, refreshToken]);
 
   // Status toggle handler (instant optimistic update)
@@ -119,20 +90,8 @@ export const ReviewListContent: React.FC = () => {
     );
 
     try {
-      const res = await fetch(`/api/admin/reviews/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
-      });
-      const data = await res.json();
-      if (!data.success) {
-        // Revert on failure
-        setRefreshToken((prev) => prev + 1);
-      } else {
-        // Refresh counts
-        setRefreshToken((prev) => prev + 1);
-      }
-    } catch {
+      ReviewAdminService.updateReviewStatus(id, newStatus);
+    } finally {
       setRefreshToken((prev) => prev + 1);
     }
   };
@@ -142,40 +101,17 @@ export const ReviewListContent: React.FC = () => {
     setIsSubmitting(true);
     try {
       if (reviewToEdit) {
-        // Edit existing review
-        const res = await fetch(`/api/admin/reviews/${reviewToEdit.id}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        });
-        const data = await res.json();
-        if (data.success) {
-          setIsFormModalOpen(false);
-          setReviewToEdit(null);
-          setIsLoading(true);
-          setRefreshToken((prev) => prev + 1);
-        } else {
-          alert(data.message || 'Failed to update review.');
-        }
+        ReviewAdminService.updateReview(reviewToEdit.id, formData);
+        setIsFormModalOpen(false);
+        setReviewToEdit(null);
       } else {
-        // Create new review
-        const res = await fetch('/api/admin/reviews', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        });
-        const data = await res.json();
-        if (data.success) {
-          setIsFormModalOpen(false);
-          setIsLoading(true);
-          setRefreshToken((prev) => prev + 1);
-        } else {
-          alert(data.message || 'Failed to create review.');
-        }
+        ReviewAdminService.createReview(formData);
+        setIsFormModalOpen(false);
       }
+      setIsLoading(true);
+      setRefreshToken((prev) => prev + 1);
     } catch (err) {
-      console.error('Submit review error:', err);
-      alert('An unexpected error occurred while saving review.');
+      alert(err instanceof Error ? err.message : 'An unexpected error occurred while saving review.');
     } finally {
       setIsSubmitting(false);
     }
@@ -186,21 +122,17 @@ export const ReviewListContent: React.FC = () => {
     if (!reviewToDelete) return;
     setIsDeleting(true);
     try {
-      const res = await fetch(`/api/admin/reviews/${reviewToDelete.id}`, {
-        method: 'DELETE',
-      });
-      const data = await res.json();
-      if (data.success) {
+      const deleted = ReviewAdminService.deleteReview(reviewToDelete.id);
+      if (deleted) {
         setIsDeleteModalOpen(false);
         setReviewToDelete(null);
         setIsLoading(true);
         setRefreshToken((prev) => prev + 1);
       } else {
-        alert(data.message || 'Failed to delete review.');
+        alert('Failed to delete review.');
       }
     } catch (err) {
-      console.error('Delete review error:', err);
-      alert('An error occurred while deleting review.');
+      alert(err instanceof Error ? err.message : 'An error occurred while deleting review.');
     } finally {
       setIsDeleting(false);
     }
@@ -210,23 +142,13 @@ export const ReviewListContent: React.FC = () => {
   const handleExportCsv = async () => {
     setIsExporting(true);
     try {
-      const params = new URLSearchParams({
+      const csv = ReviewAdminService.exportCsv({
         search,
         status,
-        ratingFilter: secondaryFilter,
+        ratingSecondaryFilter: secondaryFilter,
         sortBy,
       });
-
-      const res = await fetch(`/api/admin/reviews/export?${params.toString()}`);
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `product-reviews-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.URL.revokeObjectURL(url);
+      downloadCsvFile(`product-reviews-${new Date().toISOString().slice(0, 10)}.csv`, csv);
     } catch (err) {
       console.error('Export error:', err);
     } finally {

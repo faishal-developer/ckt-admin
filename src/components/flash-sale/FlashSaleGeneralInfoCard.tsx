@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { FlashSaleFormData, FlashSaleFormErrors, FlashDiscountType } from './types';
@@ -57,7 +57,7 @@ export const FlashSaleGeneralInfoCard: React.FC<FlashSaleGeneralInfoCardProps> =
               onChange={(e) => onChange('name', e.target.value)}
               placeholder="e.g. Weekend Robotics Clearance"
               className={`w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors ${
-                errors.name ? 'border-red-500' : 'border-[#9CA3AF]'
+                errors.name ? 'border-red-500' : 'border-slate-200'
               }`}
             />
             {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
@@ -71,7 +71,7 @@ export const FlashSaleGeneralInfoCard: React.FC<FlashSaleGeneralInfoCardProps> =
             <select
               value={formData.discountType}
               onChange={(e) => onChange('discountType', e.target.value as FlashDiscountType)}
-              className="w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors cursor-pointer"
+              className="w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors cursor-pointer"
             >
               <option value="PERCENTAGE">Percentage (%)</option>
               <option value="FIXED_AMOUNT">Fixed Amount (Tk)</option>
@@ -88,7 +88,7 @@ export const FlashSaleGeneralInfoCard: React.FC<FlashSaleGeneralInfoCardProps> =
               value={formData.bannerText}
               onChange={(e) => onChange('bannerText', e.target.value)}
               placeholder="e.g. Up to 40% Off Robotics Dev Kits"
-              className="w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors"
+              className="w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors"
             />
           </div>
         </div>
@@ -105,7 +105,7 @@ export const FlashSaleGeneralInfoCard: React.FC<FlashSaleGeneralInfoCardProps> =
                 type="color"
                 value={formData.bannerColor.startsWith('#') && formData.bannerColor.length === 7 ? formData.bannerColor : '#1877F2'}
                 onChange={(e) => onChange('bannerColor', e.target.value)}
-                className="w-[46px] h-[46px] rounded-[5px] border border-[#9CA3AF] p-1 cursor-pointer bg-white shrink-0"
+                className="w-[46px] h-[46px] rounded-[5px] border border-slate-200 p-1 cursor-pointer bg-white shrink-0"
                 title="Select Color"
               />
               <input
@@ -114,7 +114,7 @@ export const FlashSaleGeneralInfoCard: React.FC<FlashSaleGeneralInfoCardProps> =
                 onChange={(e) => onChange('bannerColor', e.target.value)}
                 placeholder="#1877F2"
                 className={`flex-1 h-[46px] rounded-[5px] bg-[#F9FAFB] border px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] uppercase font-mono transition-colors ${
-                  errors.bannerColor ? 'border-red-500' : 'border-[#9CA3AF]'
+                  errors.bannerColor ? 'border-red-500' : 'border-slate-200'
                 }`}
               />
             </div>
@@ -131,7 +131,7 @@ export const FlashSaleGeneralInfoCard: React.FC<FlashSaleGeneralInfoCardProps> =
               value={formatForDateTimeInput(formData.startDate)}
               onChange={(e) => handleDateChange('startDate', e.target.value)}
               className={`w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors ${
-                errors.startDate ? 'border-red-500' : 'border-[#9CA3AF]'
+                errors.startDate ? 'border-red-500' : 'border-slate-200'
               }`}
             />
             {errors.startDate && <p className="text-xs text-red-500 mt-1">{errors.startDate}</p>}
@@ -147,7 +147,7 @@ export const FlashSaleGeneralInfoCard: React.FC<FlashSaleGeneralInfoCardProps> =
               value={formatForDateTimeInput(formData.endDate)}
               onChange={(e) => handleDateChange('endDate', e.target.value)}
               className={`w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border px-4 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors ${
-                errors.endDate ? 'border-red-500' : 'border-[#9CA3AF]'
+                errors.endDate ? 'border-red-500' : 'border-slate-200'
               }`}
             />
             {errors.endDate && <p className="text-xs text-red-500 mt-1">{errors.endDate}</p>}

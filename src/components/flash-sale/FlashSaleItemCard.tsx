@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Trash2, Package, Tag, Loader2 } from 'lucide-react';
 import { FlashSaleItemForm, FlashDiscountType } from './types';
-import { INITIAL_MOCK_CATEGORIES } from '../categories/mockCategories';
+import { CategoryAdminService } from '@/services/categoryAdminService';
+import { comboAdminService } from '@/services/comboAdminService';
 import { CategoryItem } from '../categories/types';
 
 interface SearchProductResult {
@@ -36,7 +37,7 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
   onRemove,
   canRemove,
 }) => {
-  const [categories, setCategories] = useState<CategoryItem[]>(INITIAL_MOCK_CATEGORIES);
+  const [categories] = useState<CategoryItem[]>(() => CategoryAdminService.getAllCategories().categories);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<SearchProductResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -54,43 +55,25 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Fetch categories on mount
-  useEffect(() => {
-    let mounted = true;
-    async function loadCategories() {
-      try {
-        const res = await fetch('/api/admin/categories');
-        if (res.ok) {
-          const data = await res.json();
-          if (mounted && data.categories?.length > 0) setCategories(data.categories);
-        }
-      } catch {
-        // Fallback to INITIAL_MOCK_CATEGORIES
-      }
-    }
-    loadCategories();
-    return () => { mounted = false; };
-  }, []);
-
-  // Debounced product search
+  // Local product search
   useEffect(() => {
     if (!searchQuery.trim() || item.targetType !== 'PRODUCT') return;
-    const timer = setTimeout(async () => {
-      setIsSearching(true);
-      try {
-        const res = await fetch(`/api/admin/products/search?q=${encodeURIComponent(searchQuery)}`);
-        if (res.ok) {
-          const json = await res.json();
-          setSearchResults(json.data || []);
-        }
-      } catch (err) {
-        console.warn('Product search error:', err);
-      } finally {
-        setIsSearching(false);
-        setIsSearchOpen(true);
-      }
-    }, 300);
-    return () => clearTimeout(timer);
+    setIsSearching(true);
+    const mapped: SearchProductResult[] = comboAdminService
+      .searchProducts(searchQuery, '', 20)
+      .map((p) => ({
+        id: p.id,
+        code: p.code,
+        title: p.title,
+        sku: p.sku,
+        thumbnailUrl: p.thumbnailUrl,
+        unitPriceSnapshot: p.basePrice,
+        discountedUnitPriceSnapshot: p.offerPrice ?? p.basePrice,
+        stock: p.stock,
+      }));
+    setSearchResults(mapped);
+    setIsSearching(false);
+    setIsSearchOpen(true);
   }, [searchQuery, item.targetType]);
 
   const handleSelectProduct = (p: SearchProductResult) => {
@@ -182,18 +165,16 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
             <button
               type="button"
               onClick={() => handleSwitchTargetType('PRODUCT')}
-              className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
-                item.targetType === 'PRODUCT' ? 'bg-[#1877F2] text-white shadow-xs' : 'text-gray-600 hover:text-black'
-              }`}
+              className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${item.targetType === 'PRODUCT' ? 'bg-[#1877F2] text-white shadow-xs' : 'text-gray-600 hover:text-black'
+                }`}
             >
               <span className="flex items-center gap-1"><Package className="w-3 h-3" /> Product</span>
             </button>
             <button
               type="button"
               onClick={() => handleSwitchTargetType('CATEGORY')}
-              className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
-                item.targetType === 'CATEGORY' ? 'bg-[#1877F2] text-white shadow-xs' : 'text-gray-600 hover:text-black'
-              }`}
+              className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${item.targetType === 'CATEGORY' ? 'bg-[#1877F2] text-white shadow-xs' : 'text-gray-600 hover:text-black'
+                }`}
             >
               <span className="flex items-center gap-1"><Tag className="w-3 h-3" /> Category</span>
             </button>
@@ -202,7 +183,7 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
 
         {item.targetType === 'PRODUCT' ? (
           <div className="relative" ref={searchContainerRef}>
-            <div className="flex items-center h-[46px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] px-3 gap-2">
+            <div className="flex items-center h-[46px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 px-3 gap-2">
               <Search className="w-4 h-4 text-gray-400 shrink-0" />
               <input
                 type="text"
@@ -217,7 +198,7 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
 
             {/* Dropdown Results */}
             {isSearchOpen && (
-              <div className="absolute left-0 right-0 top-[50px] z-20 bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg max-h-60 overflow-y-auto">
+              <div className="absolute left-0 right-0 top-[50px] z-20 bg-white border border-slate-200 rounded-[5px] shadow-lg max-h-60 overflow-y-auto">
                 {searchResults.length === 0 ? (
                   <div className="p-3 text-xs text-gray-500 text-center">
                     {isSearching ? 'Searching...' : 'No products found matching query.'}
@@ -261,7 +242,7 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
             <select
               value={item.categoryId || ''}
               onChange={(e) => handleSelectCategory(e.target.value)}
-              className="w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+              className="w-full h-[46px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 px-3 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
             >
               <option value="">-- Select Category --</option>
               {categories.map((c) => (
@@ -282,7 +263,7 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
             type="text"
             readOnly
             value={item.currentPrice ? `৳${item.currentPrice}` : '৳0'}
-            className="w-full h-[42px] rounded-[5px] bg-gray-100 border border-gray-300 px-3 text-sm font-semibold text-gray-700 select-none cursor-not-allowed"
+            className="w-full h-[42px] rounded-[5px] bg-gray-100 border border-slate-200 px-3 text-sm font-semibold text-gray-700 select-none cursor-not-allowed"
           />
         </div>
 
@@ -293,7 +274,7 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
             type="text"
             readOnly
             value={item.currentStock ?? 0}
-            className="w-full h-[42px] rounded-[5px] bg-gray-100 border border-gray-300 px-3 text-sm font-semibold text-gray-700 select-none cursor-not-allowed"
+            className="w-full h-[42px] rounded-[5px] bg-gray-100 border border-slate-200 px-3 text-sm font-semibold text-gray-700 select-none cursor-not-allowed"
           />
         </div>
 
@@ -310,9 +291,8 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
             value={item.flashPrice}
             onChange={(e) => onUpdate({ ...item, flashPrice: e.target.value === '' ? '' : Number(e.target.value) })}
             placeholder={discountType === 'PERCENTAGE' ? 'e.g. 20 (%)' : 'e.g. 420'}
-            className={`w-full h-[42px] rounded-[5px] bg-[#F9FAFB] border px-3 text-sm font-bold text-[#1877F2] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] ${
-              errors?.flashPrice ? 'border-red-500' : 'border-[#9CA3AF]'
-            }`}
+            className={`w-full h-[42px] rounded-[5px] bg-[#F9FAFB] border px-3 text-sm font-bold text-[#1877F2] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] ${errors?.flashPrice ? 'border-red-500' : 'border-slate-200'
+              }`}
           />
           {errors?.flashPrice && <p className="text-[10px] text-red-500 mt-0.5 leading-tight">{errors.flashPrice}</p>}
         </div>
@@ -326,9 +306,8 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
             value={item.flashStock}
             onChange={(e) => onUpdate({ ...item, flashStock: e.target.value === '' ? '' : Number(e.target.value) })}
             placeholder={item.currentStock ? `${Math.min(item.currentStock, 50)}` : '50'}
-            className={`w-full h-[42px] rounded-[5px] bg-[#F9FAFB] border px-3 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] ${
-              errors?.flashStock ? 'border-red-500' : 'border-[#9CA3AF]'
-            }`}
+            className={`w-full h-[42px] rounded-[5px] bg-[#F9FAFB] border px-3 text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] ${errors?.flashStock ? 'border-red-500' : 'border-slate-200'
+              }`}
           />
           {errors?.flashStock && <p className="text-[10px] text-red-500 mt-0.5 leading-tight">{errors.flashStock}</p>}
         </div>
@@ -344,7 +323,7 @@ export const FlashSaleItemCard: React.FC<FlashSaleItemCardProps> = ({
           value={item.perCustomerLimit}
           onChange={(e) => onUpdate({ ...item, perCustomerLimit: e.target.value === '' ? '' : Number(e.target.value) })}
           placeholder="Unlimited (e.g. 2)"
-          className="w-36 h-[38px] rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] px-3 text-xs text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2]"
+          className="w-36 h-[38px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 px-3 text-xs text-[#4D4D4D] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2]"
         />
         <span className="text-[11px] text-gray-500">Max units a customer can purchase at Flash Price</span>
       </div>

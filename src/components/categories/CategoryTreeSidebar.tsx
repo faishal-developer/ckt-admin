@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import {
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { CategoryTreeNode, CategoryItem } from './types';
 import { CategoryTreeItem } from './CategoryTreeItem';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 
 interface CategoryTreeSidebarProps {
   tree: CategoryTreeNode[];
@@ -201,14 +202,8 @@ export const CategoryTreeSidebar: React.FC<CategoryTreeSidebarProps> = ({
     }));
 
     try {
-      const res = await fetch('/api/admin/categories/reorder', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: reorderPayload }),
-      });
-      if (res.ok) {
-        onReorderSuccess();
-      }
+      CategoryAdminService.reorderCategories(reorderPayload);
+      onReorderSuccess();
     } catch (err) {
       console.warn('Failed to persist reordering:', err);
     } finally {
@@ -256,7 +251,7 @@ export const CategoryTreeSidebar: React.FC<CategoryTreeSidebarProps> = ({
           value={searchQuery}
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder="Search categories..."
-          className="w-full h-[38px] pl-9 pr-3 rounded-[4px] bg-[#F9FAFB] border border-gray-300 text-xs text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2]"
+          className="w-full h-[38px] pl-9 pr-3 rounded-[4px] bg-[#F9FAFB] border border-slate-200 text-xs text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2]"
         />
       </div>
 
@@ -267,11 +262,10 @@ export const CategoryTreeSidebar: React.FC<CategoryTreeSidebarProps> = ({
             key={tab}
             type="button"
             onClick={() => setStatusFilter(tab)}
-            className={`flex-1 py-1 text-xs font-semibold rounded-[3px] transition-colors capitalize ${
-              statusFilter === tab
+            className={`flex-1 py-1 text-xs font-semibold rounded-[3px] transition-colors capitalize ${statusFilter === tab
                 ? 'bg-white text-[#1877F2] shadow-xs'
                 : 'text-gray-500 hover:text-gray-900'
-            }`}
+              }`}
           >
             {tab}
           </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, Check } from "lucide-react";
@@ -97,7 +97,7 @@ export const QuickComboEditModal: React.FC<QuickComboEditModalProps> = ({
                 className={`h-9 rounded-[5px] text-xs font-semibold border transition-colors cursor-pointer ${
                   discountType === "fixed"
                     ? "bg-[#1877F2] text-white border-[#1877F2]"
-                    : "bg-white text-[#4D4D4D] border-[#9CA3AF] hover:bg-gray-50"
+                    : "bg-white text-[#4D4D4D] border-slate-200 hover:bg-gray-50"
                 }`}
               >
                 Fixed Amount (৳)
@@ -108,7 +108,7 @@ export const QuickComboEditModal: React.FC<QuickComboEditModalProps> = ({
                 className={`h-9 rounded-[5px] text-xs font-semibold border transition-colors cursor-pointer ${
                   discountType === "percentage"
                     ? "bg-[#1877F2] text-white border-[#1877F2]"
-                    : "bg-white text-[#4D4D4D] border-[#9CA3AF] hover:bg-gray-50"
+                    : "bg-white text-[#4D4D4D] border-slate-200 hover:bg-gray-50"
                 }`}
               >
                 Percentage (%)
@@ -127,7 +127,7 @@ export const QuickComboEditModal: React.FC<QuickComboEditModalProps> = ({
               max={discountType === "percentage" ? 100 : preview.regularTotal}
               value={discountValue}
               onChange={(e) => setDiscountValue(Math.max(0, Number(e.target.value)))}
-              className="w-full h-10 px-3 rounded-[5px] border border-[#9CA3AF] bg-white text-sm font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-10 px-3 rounded-[5px] border border-slate-200 bg-white text-sm font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
             />
           </div>
 
@@ -142,7 +142,7 @@ export const QuickComboEditModal: React.FC<QuickComboEditModalProps> = ({
               placeholder={`Default calculated: ${preview.availableStock}`}
               value={manualStockCap}
               onChange={(e) => setManualStockCap(e.target.value)}
-              className="w-full h-10 px-3 rounded-[5px] border border-[#9CA3AF] bg-white text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-10 px-3 rounded-[5px] border border-slate-200 bg-white text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
             />
             <p className="text-[10px] text-[#64748B] mt-1">
               Component stock limits availability to {preview.availableStock} combos.
@@ -176,7 +176,7 @@ export const QuickComboEditModal: React.FC<QuickComboEditModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-[5px] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] hover:bg-gray-50 cursor-pointer"
+              className="h-9 px-4 rounded-[5px] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-50 cursor-pointer"
             >
               Cancel
             </button>

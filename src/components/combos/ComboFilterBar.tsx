@@ -48,7 +48,7 @@ export const ComboFilterBar: React.FC<ComboFilterBarProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search Combo by Name, SKU, ID..."
-            className="w-full h-10 pl-4 pr-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] focus:bg-white transition-all shadow-2xs"
+            className="w-full h-10 pl-4 pr-10 rounded-full bg-[#F9FAFB] border border-slate-200 text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] focus:bg-white transition-all shadow-2xs hover:border-[#1877F2]/70"
           />
           <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] pointer-events-none">
             <Search className="w-4 h-4" />
@@ -62,7 +62,7 @@ export const ComboFilterBar: React.FC<ComboFilterBarProps> = ({
             <select
               value={selectedCategoryId}
               onChange={(e) => onCategoryChange(e.target.value)}
-              className="appearance-none h-10 pl-3.5 pr-8 rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] cursor-pointer"
+              className="appearance-none h-10 pl-3.5 pr-8 rounded-[5px] bg-[#F9FAFB] border border-slate-200 text-xs font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] cursor-pointer"
             >
               <option value="ALL">All Categories</option>
               {categories.map((cat) => (
@@ -79,7 +79,7 @@ export const ComboFilterBar: React.FC<ComboFilterBarProps> = ({
             <select
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as ComboSortOption)}
-              className="appearance-none h-10 pl-3.5 pr-8 rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] cursor-pointer"
+              className="appearance-none h-10 pl-3.5 pr-8 rounded-[5px] bg-[#F9FAFB] border border-slate-200 text-xs font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] cursor-pointer"
             >
               <option value="newest">Sort By: Newest First</option>
               <option value="oldest">Sort By: Oldest First</option>

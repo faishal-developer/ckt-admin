@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Check, Minus } from "lucide-react";
@@ -15,14 +15,14 @@ export const ProductBaseTableHeader: React.FC<ProductBaseTableHeaderProps> = ({
   onToggleSelectAll,
 }) => {
   return (
-    <div className="w-full h-[42px] rounded-[3px] bg-[#F9FAFB] border border-[#9CA3AF] px-5 flex items-center text-[13px] font-medium text-[#4D4D4D]">
+    <div className="w-full h-[42px] rounded-[3px] bg-[#F9FAFB] border border-slate-200 px-5 flex items-center text-[13px] font-medium text-[#4D4D4D]">
       <div className="w-full grid grid-cols-[36px_36px_minmax(340px,1fr)_120px_85px_85px_75px_105px_105px] items-center gap-3">
-        {/* Col 1: Checkbox (24px x 24px, rounded-[5px], bg-white, border-[0.5px] border-[#4D4D4D]) */}
+        {/* Col 1: Checkbox (24px x 24px, rounded-[5px], bg-white, border border-slate-200) */}
         <div className="flex items-center">
           <button
             type="button"
             onClick={onToggleSelectAll}
-            className={`w-[24px] h-[24px] rounded-[5px] bg-white border-[0.5px] border-[#4D4D4D] flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-[24px] h-[24px] rounded-[5px] bg-white border border-slate-200 flex items-center justify-center transition-colors cursor-pointer ${
               isAllSelected ? "bg-[#1877F2] border-[#1877F2]" : ""
             }`}
             aria-label="Select all products"

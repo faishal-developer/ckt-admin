@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { X, Image as ImageIcon } from 'lucide-react';
@@ -30,7 +30,7 @@ export const BrandDetailModal: React.FC<BrandDetailModalProps> = ({
 
         {/* Header with Logo and Title */}
         <div className="flex items-center gap-4 border-b border-gray-100 pb-4">
-          <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-[#4D4D4D] overflow-hidden flex items-center justify-center p-1 shrink-0">
+          <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-slate-300 overflow-hidden flex items-center justify-center p-1 shrink-0">
             {brand.logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={brand.logoUrl} alt={brand.name} className="w-full h-full object-contain" />

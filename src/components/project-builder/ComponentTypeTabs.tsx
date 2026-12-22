@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ProjectComponentType } from "./types";
@@ -35,7 +35,7 @@ export const ComponentTypeTabs: React.FC<ComponentTypeTabsProps> = ({
               className={`min-w-[220px] h-[50px] shrink-0 px-5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                 isActive
                   ? "bg-[#1877F2] text-white shadow-sm"
-                  : "bg-white border border-[#9CA3AF] text-[#4D4D4D] hover:border-[#1877F2] hover:text-[#1877F2]"
+                  : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2] hover:text-[#1877F2]"
               }`}
             >
               <span

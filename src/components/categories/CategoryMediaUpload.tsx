@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef } from 'react';
 import { Upload, X } from 'lucide-react';
@@ -33,7 +33,7 @@ export const CategoryMediaUpload: React.FC<CategoryMediaUploadProps> = ({
         Category Icon / Thumbnail
       </label>
       <div className="flex items-center gap-4">
-        <div className="w-[120px] h-[120px] rounded-[5px] bg-[#F9FAFB] border-2 border-dashed border-gray-300 flex items-center justify-center relative overflow-hidden group shrink-0">
+        <div className="w-[120px] h-[120px] rounded-[5px] bg-[#F9FAFB] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden group shrink-0">
           {imageUrl ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}

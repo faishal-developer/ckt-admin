@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { AttributeItem, AttributeFormData } from './types';
-import { INITIAL_MOCK_CATEGORIES } from '../categories/mockCategories';
+import { AttributeAdminService } from '@/services/attributeAdminService';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 import { CategoryItem } from '../categories/types';
 import { AttributeGeneralInfoCard } from './AttributeGeneralInfoCard';
 import { AttributeValueCard } from './AttributeValueCard';
@@ -39,37 +40,21 @@ export const AttributeFormModal: React.FC<AttributeFormModalProps> = ({
 
   // Suggestions & Categories
   const [nameSuggestions, setNameSuggestions] = useState<string[]>(DEFAULT_ATTRIBUTE_NAMES);
-  const [categories, setCategories] = useState<CategoryItem[]>(INITIAL_MOCK_CATEGORIES);
+  const [categories, setCategories] = useState<CategoryItem[]>(() => CategoryAdminService.getAllCategories().categories);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Fetch attribute names and categories
+  // Load attribute names and categories from local dummy services
   useEffect(() => {
     if (!isOpen) return;
-    let mounted = true;
-
-    async function loadData() {
-      try {
-        const [namesRes, catsRes] = await Promise.all([
-          fetch('/api/admin/attributes/names').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch('/api/admin/categories').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-        ]);
-
-        if (mounted) {
-          if (namesRes?.data?.length > 0) {
-            setNameSuggestions(Array.from(new Set([...DEFAULT_ATTRIBUTE_NAMES, ...namesRes.data])));
-          }
-          if (catsRes?.categories?.length > 0) {
-            setCategories(catsRes.categories);
-          }
-        }
-      } catch {
-        // Fallback to defaults
-      }
+    const names = AttributeAdminService.getDistinctAttributeNames();
+    if (names.length > 0) {
+      setNameSuggestions(Array.from(new Set([...DEFAULT_ATTRIBUTE_NAMES, ...names])));
     }
-
-    loadData();
-    return () => { mounted = false; };
+    const { categories: loadedCats } = CategoryAdminService.getAllCategories();
+    if (loadedCats.length > 0) {
+      setCategories(loadedCats);
+    }
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -124,20 +109,11 @@ export const AttributeFormModal: React.FC<AttributeFormModalProps> = ({
         values: cleanValues,
       };
 
-      const url = isEditMode
-        ? `/api/admin/attributes/${attributeToEdit!.id}`
-        : '/api/admin/attributes';
-      const method = isEditMode ? 'PATCH' : 'POST';
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        throw new Error(errorData.message || 'Failed to save attribute');
+      if (isEditMode) {
+        const updated = AttributeAdminService.updateAttribute(attributeToEdit!.id, payload);
+        if (!updated) throw new Error('Failed to update attribute');
+      } else {
+        AttributeAdminService.createAttribute(payload);
       }
 
       onSuccess();
@@ -156,7 +132,7 @@ export const AttributeFormModal: React.FC<AttributeFormModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-gray-300 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer z-10"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer z-10"
         >
           <X className="w-5 h-5" />
         </button>
@@ -181,12 +157,11 @@ export const AttributeFormModal: React.FC<AttributeFormModalProps> = ({
             <button
               type="button"
               onClick={() => setIsActive(!isActive)}
-              className="w-[99px] h-[39px] rounded-full bg-white border border-[#9CA3AF] p-1 relative transition-colors cursor-pointer focus:outline-none"
+              className="w-[99px] h-[39px] rounded-full bg-white border border-slate-200 p-1 relative transition-colors cursor-pointer focus:outline-none"
             >
               <div
-                className={`w-[30px] h-[30px] rounded-full shadow-xs transition-transform duration-200 ${
-                  isActive ? 'translate-x-[58px] bg-[#25D366]' : 'translate-x-0 bg-[#FF3300]'
-                }`}
+                className={`w-[30px] h-[30px] rounded-full shadow-xs transition-transform duration-200 ${isActive ? 'translate-x-[58px] bg-[#25D366]' : 'translate-x-0 bg-[#FF3300]'
+                  }`}
               />
             </button>
           </div>
@@ -197,12 +172,11 @@ export const AttributeFormModal: React.FC<AttributeFormModalProps> = ({
             <button
               type="button"
               onClick={() => setFrontView(!frontView)}
-              className="w-[99px] h-[39px] rounded-full bg-white border border-[#9CA3AF] p-1 relative transition-colors cursor-pointer focus:outline-none"
+              className="w-[99px] h-[39px] rounded-full bg-white border border-slate-200 p-1 relative transition-colors cursor-pointer focus:outline-none"
             >
               <div
-                className={`w-[30px] h-[30px] rounded-full shadow-xs transition-transform duration-200 ${
-                  frontView ? 'translate-x-[58px] bg-[#25D366]' : 'translate-x-0 bg-[#9CA3AF]'
-                }`}
+                className={`w-[30px] h-[30px] rounded-full shadow-xs transition-transform duration-200 ${frontView ? 'translate-x-[58px] bg-[#25D366]' : 'translate-x-0 bg-[#9CA3AF]'
+                  }`}
               />
             </button>
           </div>

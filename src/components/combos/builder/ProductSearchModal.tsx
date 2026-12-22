@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import { X, Search } from "lucide-react";
 import { ComboBuilderItem, SearchCatalogProduct } from "./types";
-import { MOCK_BUILDER_CATALOG } from "./mockCatalogWithVariants";
 import { ProductSearchItemRow } from "./ProductSearchItemRow";
+import { comboAdminService } from "@/services/comboAdminService";
 
 interface ProductSearchModalProps {
   isOpen: boolean;
@@ -24,60 +24,13 @@ export const ProductSearchModal: React.FC<ProductSearchModalProps> = ({
   existingItemIds,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedProductMap, setSelectedProductMap] = useState<
     Record<string, { product: SearchCatalogProduct; variantIds: string[] }>
   >({});
-  const [apiProducts, setApiProducts] = useState<SearchCatalogProduct[] | null>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedQuery(searchQuery);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
-  useEffect(() => {
-    let active = true;
-    const fetchApi = async () => {
-      try {
-        const params = new URLSearchParams();
-        if (debouncedQuery.trim()) params.set("q", debouncedQuery.trim());
-        if (selectedCategory !== "ALL") params.set("categoryId", selectedCategory);
-        const res = await fetch(`/api/admin/products/search?${params.toString()}`);
-        const json = await res.json();
-        if (active && json.success && Array.isArray(json.data) && json.data.length > 0) {
-          setApiProducts(json.data);
-          return;
-        }
-      } catch {
-        // Fallback to local catalog
-      }
-      if (active) setApiProducts(null);
-    };
-    fetchApi();
-    return () => { active = false; };
-  }, [debouncedQuery, selectedCategory]);
-
   const filteredProducts = useMemo(() => {
-    if (apiProducts) return apiProducts;
-    let list = [...MOCK_BUILDER_CATALOG];
-    if (selectedCategory !== "ALL") {
-      list = list.filter((p) => p.category === selectedCategory);
-    }
-    if (debouncedQuery.trim()) {
-      const q = debouncedQuery.toLowerCase().trim();
-      list = list.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.code.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q)
-      );
-    }
-    return list;
-  }, [selectedCategory, debouncedQuery, apiProducts]);
+    return comboAdminService.searchProducts(searchQuery, selectedCategory, 50);
+  }, [selectedCategory, searchQuery]);
 
   if (!isOpen) return null;
 
@@ -189,7 +142,7 @@ export const ProductSearchModal: React.FC<ProductSearchModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-      <div className="w-full max-w-[800px] bg-white rounded-[6px] shadow-2xl border border-gray-300 flex flex-col max-h-[88vh] overflow-hidden">
+      <div className="w-full max-w-[800px] bg-white rounded-[6px] shadow-2xl border border-slate-200 flex flex-col max-h-[88vh] overflow-hidden">
         <div className="bg-[#F9FAFB] border-b border-gray-200 px-5 py-3.5 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold text-[#1E293B]">
@@ -215,7 +168,7 @@ export const ProductSearchModal: React.FC<ProductSearchModalProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, SKU, or code..."
-              className="w-full h-10 pl-3.5 pr-9 rounded-[4px] border border-gray-300 bg-[#F9FAFB] text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
+              className="w-full h-10 pl-3.5 pr-9 rounded-[4px] border border-slate-200 bg-[#F9FAFB] text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
             />
             <Search className="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -224,7 +177,7 @@ export const ProductSearchModal: React.FC<ProductSearchModalProps> = ({
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full h-10 px-3 rounded-[4px] border border-gray-300 bg-[#F9FAFB] text-xs font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-10 px-3 rounded-[4px] border border-slate-200 bg-[#F9FAFB] text-xs font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
             >
               <option value="ALL">All Categories</option>
               {categories.map((c) => (
@@ -270,7 +223,7 @@ export const ProductSearchModal: React.FC<ProductSearchModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-[4px] border border-gray-300 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 cursor-pointer"
+              className="h-9 px-4 rounded-[4px] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 cursor-pointer"
             >
               Cancel
             </button>

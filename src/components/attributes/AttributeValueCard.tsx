@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef } from 'react';
 import { X, Plus } from 'lucide-react';
@@ -50,7 +50,7 @@ export const AttributeValueCard: React.FC<AttributeValueCardProps> = ({
                   onChange={(e) => onValueChange(idx, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(idx, e)}
                   placeholder={`Value ${idx + 1}`}
-                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
                 />
               </div>
               {values.length > 1 && (

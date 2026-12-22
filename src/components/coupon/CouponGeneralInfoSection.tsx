@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef } from 'react';
 import { Image as ImageIcon, Folder, Trash2, ChevronDown } from 'lucide-react';
@@ -56,7 +56,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
       {/* Section Header */}
       <div>
         <h3 className="text-lg font-bold text-[#4D4D4D] mb-2">General Info</h3>
-        <div className="w-full border-t-2 border-[#4D4D4D]" />
+        <div className="w-full border-t-2 border-slate-300" />
       </div>
 
       {/* 2-Column Grid */}
@@ -72,7 +72,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
             onChange={(e) => handleCodeChange(e.target.value)}
             placeholder="e.g. SAVE20"
             className={`w-full h-[50px] rounded-[5px] bg-white border px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] font-mono uppercase ${
-              errors.code ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+              errors.code ? 'border-[#FF3300]' : 'border-slate-200'
             }`}
           />
           {errors.code && <p className="text-xs text-[#FF3300]">{errors.code}</p>}
@@ -89,7 +89,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
             onChange={(e) => onChange('displayName', e.target.value)}
             placeholder="e.g. Eid Special 20% Off"
             className={`w-full h-[50px] rounded-[5px] bg-white border px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-              errors.displayName ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+              errors.displayName ? 'border-[#FF3300]' : 'border-slate-200'
             }`}
           />
           {errors.displayName && <p className="text-xs text-[#FF3300]">{errors.displayName}</p>}
@@ -104,7 +104,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
             <select
               value={formData.offerType}
               onChange={(e) => onChange('offerType', e.target.value as CouponOfferType)}
-              className="w-full h-[50px] rounded-[5px] bg-white border border-[#9CA3AF] px-3.5 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] appearance-none"
+              className="w-full h-[50px] rounded-[5px] bg-white border border-slate-200 px-3.5 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] appearance-none"
             >
               <option value="PERCENTAGE">Percentage (%)</option>
               <option value="FIXED_AMOUNT">Fixed Amount (৳)</option>
@@ -128,7 +128,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
               onChange={(e) => handleDiscountChange(e.target.value)}
               placeholder={formData.offerType === 'PERCENTAGE' ? 'e.g. 20' : 'e.g. 150'}
               className={`w-full h-[50px] rounded-[5px] bg-white border px-3.5 pr-12 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                errors.discountValue ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+                errors.discountValue ? 'border-[#FF3300]' : 'border-slate-200'
               }`}
             />
             <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#777777]">
@@ -147,7 +147,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
             type="date"
             value={formData.startDate}
             onChange={(e) => onChange('startDate', e.target.value)}
-            className="w-full h-[50px] rounded-[5px] bg-white border border-[#9CA3AF] px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+            className="w-full h-[50px] rounded-[5px] bg-white border border-slate-200 px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
           />
         </div>
 
@@ -162,7 +162,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
             min={formData.startDate || undefined}
             onChange={(e) => onChange('endDate', e.target.value)}
             className={`w-full h-[50px] rounded-[5px] bg-white border px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-              errors.endDate ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+              errors.endDate ? 'border-[#FF3300]' : 'border-slate-200'
             }`}
           />
           {errors.endDate && <p className="text-xs text-[#FF3300]">{errors.endDate}</p>}
@@ -211,7 +211,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-[142px] h-[40px] rounded-[5px] bg-[#E2E8F0] hover:bg-gray-300 text-[#4D4D4D] text-sm font-medium flex items-center justify-center gap-2 border border-[#9CA3AF] transition-colors shadow-xs active:scale-95"
+              className="w-[142px] h-[40px] rounded-[5px] bg-[#E2E8F0] hover:bg-gray-300 text-[#4D4D4D] text-sm font-medium flex items-center justify-center gap-2 border border-slate-200 transition-colors shadow-xs active:scale-95"
             >
               <span>Upload</span>
               <Folder className="w-4 h-4 text-[#4D4D4D]" />

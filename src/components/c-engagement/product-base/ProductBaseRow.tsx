@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { Check, SquarePen, Image as ImageIcon, ChevronRight } from "lucide-react";
@@ -52,7 +52,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
   };
 
   return (
-    <div className="w-full min-h-[119px] bg-white border border-[#E2E8F0] rounded-[5px] py-2.5 px-1 flex items-center hover:border-[#9CA3AF] transition-colors relative">
+    <div className="w-full min-h-[119px] bg-white border border-[#E2E8F0] rounded-[5px] py-2.5 px-1 flex items-center hover:border-slate-200 transition-colors relative">
       {/* 1. Checkbox Column */}
       <div className="w-[48px] shrink-0 flex items-center justify-center">
         <button
@@ -158,7 +158,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
           {isQuickEditOpen && (
             <div
               ref={popoverRef}
-              className="absolute left-0 top-8 z-40 bg-white border border-[#9CA3AF] rounded-[6px] shadow-xl p-3 w-[290px] animate-in fade-in zoom-in-95 duration-150"
+              className="absolute left-0 top-8 z-40 bg-white border border-slate-200 rounded-[6px] shadow-xl p-3 w-[290px] animate-in fade-in zoom-in-95 duration-150"
             >
               <div className="text-xs font-bold text-[#4D4D4D] pb-1.5 border-b border-[#E2E8F0] mb-2 flex justify-between items-center">
                 <span>Quick Update: Price & Stock</span>
@@ -172,7 +172,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
                     type="number"
                     value={tempPrice}
                     onChange={(e) => setTempPrice(Number(e.target.value))}
-                    className="w-full h-7 px-2 border border-[#9CA3AF] rounded text-xs outline-none focus:border-[#1877F2]"
+                    className="w-full h-7 px-2 border border-slate-200 rounded text-xs outline-none focus:border-[#1877F2]"
                   />
                 </div>
                 <div>
@@ -181,7 +181,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
                     type="number"
                     value={tempOriginalPrice}
                     onChange={(e) => setTempOriginalPrice(Number(e.target.value))}
-                    className="w-full h-7 px-2 border border-[#9CA3AF] rounded text-xs outline-none focus:border-[#1877F2]"
+                    className="w-full h-7 px-2 border border-slate-200 rounded text-xs outline-none focus:border-[#1877F2]"
                   />
                 </div>
                 <div>
@@ -190,7 +190,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
                     type="number"
                     value={tempActiveStock}
                     onChange={(e) => setTempActiveStock(Number(e.target.value))}
-                    className="w-full h-7 px-2 border border-[#9CA3AF] rounded text-xs outline-none focus:border-[#1877F2] text-[#0059FF] font-bold"
+                    className="w-full h-7 px-2 border border-slate-200 rounded text-xs outline-none focus:border-[#1877F2] text-[#0059FF] font-bold"
                   />
                 </div>
                 <div>
@@ -199,7 +199,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
                     type="number"
                     value={tempReservedStock}
                     onChange={(e) => setTempReservedStock(Number(e.target.value))}
-                    className="w-full h-7 px-2 border border-[#9CA3AF] rounded text-xs outline-none focus:border-[#1877F2]"
+                    className="w-full h-7 px-2 border border-slate-200 rounded text-xs outline-none focus:border-[#1877F2]"
                   />
                 </div>
               </div>

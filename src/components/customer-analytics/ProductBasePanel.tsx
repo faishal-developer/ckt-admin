@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { Search, ChevronDown, Check, Cpu, Pencil } from "lucide-react";
@@ -146,10 +146,10 @@ export const ProductBasePanel: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* A. Search & Funnel Filter Card */}
-      <div className="mt-6 bg-white rounded-[5px] border border-[#9CA3AF] p-5 space-y-4">
+      <div className="mt-6 bg-white rounded-[5px] border border-slate-200 p-5 space-y-4">
         {/* Top Row: Search & Sort */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex-1 max-w-[700px] h-[40px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-full px-5 flex items-center justify-between">
+          <div className="flex-1 max-w-[700px] h-[40px] bg-[#F9FAFB] border border-slate-200 rounded-full px-5 flex items-center justify-between">
             <input
               type="text"
               value={searchQuery}
@@ -164,7 +164,7 @@ export const ProductBasePanel: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsSortOpen((prev) => !prev)}
-              className="w-full h-[40px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-full px-5 flex items-center justify-between cursor-pointer"
+              className="w-full h-[40px] bg-[#F9FAFB] border border-slate-200 rounded-full px-5 flex items-center justify-between cursor-pointer"
             >
               <span className="text-sm font-medium text-[#9CA3AF] truncate">
                 {sortOption === "most-viewed" ? "Sort By" : currentSortLabel}
@@ -173,7 +173,7 @@ export const ProductBasePanel: React.FC = () => {
             </button>
 
             {isSortOpen && (
-              <div className="absolute top-[46px] right-0 w-full bg-white border border-[#9CA3AF] rounded-[8px] shadow-lg py-1.5 z-30">
+              <div className="absolute top-[46px] right-0 w-full bg-white border border-slate-200 rounded-[8px] shadow-lg py-1.5 z-30">
                 {PRODUCT_SORT_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -207,8 +207,8 @@ export const ProductBasePanel: React.FC = () => {
                 onClick={() => setActiveFunnel(tab.id)}
                 className={`h-[45px] min-w-[150px] rounded-full text-sm font-medium transition-all flex items-center justify-center shrink-0 cursor-pointer ${
                   isActive
-                    ? "bg-[#1877F2] text-white border-[0.5px] border-[#4D4D4D] shadow-xs"
-                    : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:shadow-xs"
+                    ? "bg-[#1877F2] text-white border border-slate-200 shadow-xs"
+                    : "bg-white text-[#4D4D4D] border border-slate-200 hover:shadow-xs"
                 }`}
               >
                 {tab.label}
@@ -222,12 +222,12 @@ export const ProductBasePanel: React.FC = () => {
       <div className="w-full overflow-x-auto">
         <div className="min-w-[1200px]">
           {/* Table Header Bar */}
-          <div className="mt-6 bg-[#F9FAFB] border border-[#9CA3AF] rounded-[2px] h-[42px] px-5 flex items-center text-[13px] font-medium text-[#4D4D4D]">
+          <div className="mt-6 bg-[#F9FAFB] border border-slate-200 rounded-[2px] h-[42px] px-5 flex items-center text-[13px] font-medium text-[#4D4D4D]">
             <div className="w-10">
               <button
                 type="button"
                 onClick={handleToggleSelectAll}
-                className={`w-[24px] h-[25px] rounded-[5px] border-[0.5px] border-[#4D4D4D] flex items-center justify-center cursor-pointer ${
+                className={`w-[24px] h-[25px] rounded-[5px] border border-slate-200 flex items-center justify-center cursor-pointer ${
                   isAllSelected ? "bg-[#1877F2] border-[#1877F2]" : "bg-white"
                 }`}
               >
@@ -266,7 +266,7 @@ export const ProductBasePanel: React.FC = () => {
               return (
                 <div
                   key={p.id}
-                  className={`bg-white border rounded-[5px] p-3.5 min-h-[119px] flex items-center gap-3 hover:border-[#9CA3AF] transition-colors ${
+                  className={`bg-white border rounded-[5px] p-3.5 min-h-[119px] flex items-center gap-3 hover:border-slate-200 transition-colors ${
                     isSelected ? "border-[#1877F2] bg-[#F4F8FB]/30" : "border-[#E2E8F0]"
                   }`}
                 >

@@ -940,6 +940,196 @@ The **Circuit Point BD Admin Panel** provides a unified command center for manag
   - `PATCH /api/admin/categories/:id`: Updates category attributes, detecting cycle dependencies and recalculating materialized paths.
   - `DELETE /api/admin/categories/:id`: Safe deletion with dependency migration (`reassignToCategoryId`).
 
+### 4.37. Reminder & Note Hub (`/reminders`, `BR-ADM-157`)
+
+- **Sidebar Navigation Integration:**
+  - Added a dedicated **`Reminder & Note`** accordion group (`id: "reminder-note"`) in the left sidebar (`src/config/navigation.ts`).
+  - Contains 4 sub-menus sharing the `/reminders` workspace via query parameter routing:
+    - **Reminder** → `/reminders`
+    - **Note** → `/reminders?tab=note`
+    - **Customer Feedback** → `/reminders?tab=feedback`
+    - **Notification** → `/reminders?tab=notification`
+  - Visiting any `/reminders` route auto-expands **Reminder & Note** and collapses unrelated menus (e.g., Statistics).
+  - The TopBar **RemindersPopover** includes a **View All** link pointing directly to `/reminders`.
+
+- **Shared Top Filter & Tab Bar Card:**
+  - Rounded search bar (`Search By Number, Name, ID, Keyword`), **Sort By** selector (`Newest`, `Oldest`, `Active First`), and **Export** CSV trigger button.
+  - Primary 4-pill tab strip (`Reminder`, `Note`, `Customer Feedback`, `Notification`) inside a `#F9FAFB` inner bar; active tab uses `#1877F2` with white text.
+  - Switching tabs updates the visible workspace and exports tab-specific CSV columns.
+
+- **4.37.1. Reminder Tab (`/reminders`):**
+  - Header strip: `Checkbox | SN | Created | Content | Time | Status | Action`.
+  - Row cards (`min-h-[100px]`, white bg, `#E2E8F0` border, `rounded-[5px]`):
+    - Multi-select row checkbox with select-all support.
+    - Sequential `SN` pill badge (`#EEEEEE`).
+    - Created time & date (`createdTime`, `createdDate`).
+    - Title + description snippet separated by a vertical divider strip.
+    - Scheduled reminder date & time (`scheduleDate`, `scheduleTime`).
+    - Active/Inactive toggle switch pill (`#25D366` when active, `#9CA3AF` when inactive).
+    - Inline actions: **Delete**, **Edit**, and **More options**.
+
+- **4.37.2. Note Tab (`/reminders?tab=note`):**
+  - Header strip: `Type | Created | Content | Updated | Action`.
+  - Row cards (`min-h-[159px]`, white bg, `#E2E8F0` border, `rounded-[5px]`):
+    - Centered `Type` label (`Important`, `General`, `Reminder`).
+    - Metadata row (`Created` left, `Updated` right) positioned above an inner `#F1F4F7` content box.
+    - Inner `#F1F4F7` card displays note title, numbered lines (first 4 shown by default), and an expandable **View Full** / **Show Less** pill button.
+    - Three vertically stacked white `30×30` action buttons: **More**, **Edit**, **Delete**.
+  - CSV export columns: `ID`, `Type`, `Created`, `Updated`, `Title`, `Content`.
+
+- **4.37.3. Customer Feedback Tab (`/reminders?tab=feedback`):**
+  - Expands the top filter card with a secondary 4-pill status filter row:
+    - **All**, **Unread** (default active `#1877F2`), **Read**, **Solved/Action**, each displaying a live count badge.
+  - Header strip: `Created | Content | Contact | Action`.
+  - Row cards (`min-h-[119px]`, white bg, `#E2E8F0` border, `rounded-[5px]`):
+    - **Created:** time, date, and color-coded status badge (`Unread` blue, `Read` slate, `Solved/Action` emerald).
+    - **Content:** bold customer name, 2-line preview (`line-clamp-2`), and expandable **View Full** / **Show Less** link.
+    - **Contact:** clickable `tel:` phone number and `mailto:` email address with icons.
+    - **Action:** **Mark Read / Mark Unread** toggle, **Mark Solved/Action**, and **Delete** buttons (`30×30`).
+  - CSV export columns: `ID`, `Customer Name`, `Created Date`, `Created Time`, `Phone`, `Email`, `Status`, `Message`.
+
+- **4.37.4. Notification Tab (`/reminders?tab=notification`):**
+  - Currently renders via the shared tab list view pending its dedicated Figma specification.
+
+- **Planned Backend Wire Contracts (Reference: `docs/API_SPECIFICATION.md` Section 9):**
+  - Reminders: `GET/POST /api/admin/reminders`, `PATCH/DELETE /api/admin/reminders/:id`, `PATCH /api/admin/reminders/:id/status`, `GET /api/admin/reminders/export`.
+  - Notes: `GET/POST /api/admin/notes`, `PATCH/DELETE /api/admin/notes/:id`, `GET /api/admin/notes/export`.
+  - Customer Feedback: `GET /api/admin/customer-feedback`, `PATCH /api/admin/customer-feedback/:id/status`, `DELETE /api/admin/customer-feedback/:id`, `GET /api/admin/customer-feedback/export`.
+  - Notifications: `GET /api/admin/notifications`, `PATCH /api/admin/notifications/:id/read`, `PATCH /api/admin/notifications/read-all`, `DELETE /api/admin/notifications/:id`, `GET /api/admin/notifications/export`.
+
+### 4.38. Banner & News Sidebar Menu (`/home-hero`, `/banner-news/hot-news`, `BR-ADM-158`)
+
+- Added a dedicated top-level **`Banner & News`** accordion menu (`id: "banner-news"`) in the left sidebar (`src/config/navigation.ts`).
+- Moved **`Home Banner & Videos`** (`/home-hero`) out of the **Settings** menu into **Banner & News**.
+- Added **`Topbar Hot News`** (`/banner-news/hot-news`) submenu for full CRUD management of the storefront topbar marquee (`animate-topbar-marquee` in `ckt-frontend/components/layout/topbar-hot-news.tsx`):
+  - **Live Storefront Preview:** `#0C3B79` preview strip rendering active announcements separated by `•`, with an **EN / BN** language toggle.
+  - **Create / Edit Modal:** Required English headline (`text`), optional Bengali translation (`textBn`), optional validated link URL (`href` starting with `/`, `http://`, or `https://`), and immediate active toggle (`isActive`).
+  - **Ordering & Filtering:** Up/Down buttons to reorder `sortOrder`, search across EN/BN text and links, status filter pills (`All`, `Active`, `Inactive`) with live counts.
+  - **Toggle, Delete & Export:** Inline active/inactive switch (`#25D366` / `#9CA3AF`), delete button, and CSV export (`topbar-hot-news.csv`).
+- Visiting `/home-hero` or `/banner-news/*` automatically expands **Banner & News** (and no longer opens **Settings**).
+- **Planned Backend Wire Contracts (Reference: `docs/API_SPECIFICATION.md` Section 10):**
+  - Admin: `GET/POST /api/admin/hot-news`, `PATCH/DELETE /api/admin/hot-news/:id`, `PATCH /api/admin/hot-news/:id/status`, `PATCH /api/admin/hot-news/reorder`, `GET /api/admin/hot-news/export`.
+  - Public: `GET /api/public/hot-news`.
+
+### 4.39. Admin & User Control (`/admin-users`, `BR-ADM-159`)
+
+- Added a dedicated top-level **`Admin & User`** accordion menu (`id: "admin-user"`) in the left sidebar (`src/config/navigation.ts`) with four submenus:
+  - **`Admin / Moderator`** (`/admin-users`)
+  - **`Add Admin / Moderator`** (`/admin-users/new`, supports edit via `/admin-users/new?edit=<id>`)
+  - **`Permission`** (`/admin-users/permissions`)
+  - **`Customers`** (`/admin-users/customers`)
+- Visiting `/admin-users` or `/admin-users/*` automatically expands **Admin & User** in the left sidebar (`getActiveGroupFromPath()` in `Sidebar.tsx`).
+- **Top Action Bar (`User Control`):**
+  - Displays the `User Control` title (`#1877F2`), **`+ Add New/Edit User`** link (navigates to `/admin-users/new`), and **`Security Setting`** button.
+- **Add / Edit Admin / Moderator Page (`/admin-users/new`):**
+  - Professional two-tab workspace (**`Account`** | **`Permission`**) wrapped in `<AdminShell>` with top **`Front View`** and **`Active / Inactive`** switches:
+    - **Account Tab:** Live profile summary strip (avatar initials + role badge), **Personal Information** (`First Name *`, `Last Name *`, `Email *`, `Address *` supporting English/Bengali, `Phone *`, `Alt. Phone`), **Role Assignment** cards (`Super Admin`, `Admin`, `Moderator` with automatic permission presets), and **Password & Credentials** (show/hide toggle, 4-level strength meter, confirm password match check, require password change on first login).
+    - **Permission Tab (`Set Permissions`):** Role preset buttons + `Clear All` and a module-by-module CRUD matrix (`View`, `Create`, `Edit`, `Delete`, plus row `All` toggle) across all 11 admin modules.
+    - **Footer Actions:** `Reset Form`, `Cancel` (returns to `/admin-users`), and `Create User` / `Save Changes` with inline validation.
+- **Account Directory Table (`Name (Mail + Mobile + Location) | Status | Remark | Action`):**
+  - User row cards (`min-h-[148px]`, white surface, `border-2 border-[#E2E8F0]`, `rounded-[4px]`) showing:
+    - Avatar circle with `#28A8E7` ring and initials fallback.
+    - Full name, email, mobile number with Messenger & WhatsApp quick icons, and location (supports Bengali addresses).
+    - Status pill button (`Active` outlined `#007AFF`, `Inactive` muted slate, `Suspended` red) with click-to-cycle status preview and last-active timestamp.
+    - Solid role badge (`Super Admin` `#822DFF`, `Admin` `#FF00FF`, `Moderator` `#1877F2`) paired with an edit pencil trigger to open the quick role switcher modal.
+    - Row action icons: **View** (`Eye` profile modal), **Force Logout** (`LogOut` session revoke preview), and **More / Edit** (`MoreVertical`).
+- **Modals (Local Preview State):**
+  - **Add / Edit User Modal:** Form for `name`, `email`, `phone`, `location`, `role`, and `status`.
+  - **Quick Role Switcher Modal:** One-click switching between `Super Admin`, `Admin`, and `Moderator`.
+  - **User Profile Modal:** Read-only summary of account details and last active timestamp.
+  - **Admin Security Settings Modal:** Controls for **Require 2FA for Admin / Super Admin**, **Idle Session Timeout (minutes)** (min `5`), and **Max Failed Login Attempts** (`3–10`).
+- **Planned Backend Wire Contracts (Reference: `docs/API_SPECIFICATION.md` Section 11):**
+  - Users: `GET/POST /api/admin/users`, `PATCH/DELETE /api/admin/users/:id`, `PATCH /api/admin/users/:id/status`, `PATCH /api/admin/users/:id/role`, `POST /api/admin/users/:id/revoke-session`.
+  - Security Settings: `GET/PATCH /api/admin/security-settings`.
+  - Roles & RBAC: `GET/POST /api/admin/roles`, `PATCH /api/admin/roles/:id/permissions`, `GET/PATCH/DELETE /api/admin/users/:id/permissions`.
+  - Customers: `GET /api/admin/customers`, `GET /api/admin/customers/:id`, `PATCH /api/admin/customers/:id/remark`, `GET /api/admin/customers/export`.
+- **Permission Control Page (`/admin-users/permissions`):**
+  - Wrapped in `<AdminShell>` with **`By Role`** (RBAC templates: `Super Admin` locked full access, `Admin`, `Moderator`, plus **`+ New Role`** custom role creator) and **`By User`** (per-user custom overrides with `Reset to Role` default).
+  - Grouped collapsible permission matrix across Core & Analytics, Orders & Fulfillment, Catalog & Inventory, Engagement & Content, and Finance & Administration with **`View`**, **`Create`**, **`Edit`**, **`Delete`**, **`Export`**, row **`All`**, and group **`Enable Group`** controls.
+  - Includes module search, access filters (`All`, `Full`, `Partial`, `No Access`), quick actions (`Grant All`, `View Only`, `Revoke All`), and unsaved-changes indicator.
+- **Customers Directory Page (`/admin-users/customers`):**
+  - Wrapped in `<AdminShell>` with a top filter card (`max-w-[1082px]`): search input (`Search By Number, Name, ID, Keyword`), `Sort By` selector (`Newest`, `Oldest`, `Highest LTV`, `Highest Coins`, `Most Orders`), CSV `Export` button, Row 2 status pills (`All`, `Unassigned`, `Important`, `Fraud`, `Banned`), and Row 3 segment pills (`All`, `Lead`, `Follow Up`, `Wholesale`, `Problem`).
+  - Table header strip (`Checkbox | Name (Mail + Mobile + Location) | Life time Value | Coin Value | Remark | Action`) wrapped in a scoped horizontal scroll container (`min-w-[1080px]`).
+  - Customer row cards (`min-h-[198px]`) featuring a `#E2E8F0` top strip with checkbox, copyable **`C-ID`** pill, **`Repeat Order: Total / Delivered (%) / Cancelled`**, and summary chips; body displays `SN` badge, `#28A8E7`-ringed avatar, contact details with WhatsApp/Messenger quick links, Bengali/English address, **Lifetime Value** (`৳`), **Coin Value**, **Remark** status/segment badges with quick edit modal, and **View / Edit Remark / Ban-Restore** actions.
+  - Bottom common pagination bar (`TablePaginationFooter`) supporting bulk selected count, page size selector, page navigation, total records, and CSV export.
+
+### 4.40. Blog Moderation & Product Highlights (`/blog-panel`, `BR-ADM-160`)
+
+- **Sidebar Navigation:**
+  - Added a dedicated top-level **`Blog`** accordion menu (`id: "blog"`) in the left sidebar (`src/config/navigation.ts`) with three submenus:
+    - **`All Blogs`** (`/blog-panel`)
+    - **`Pending Approval`** (`/blog-panel?status=Pending+Review`)
+    - **`Published`** (`/blog-panel?status=Published`)
+  - Navigating to `/blog-panel` automatically expands the **`Blog`** group in `Sidebar.tsx`.
+- **Editorial Workflow (Client Submission → Admin Review & Approval):**
+  - Storefront users create/submit blog posts from the client side (always entering as **`Pending Review`**).
+  - Admins do **not** author client submissions directly from scratch here; instead they moderate, edit (`title`, `slug`, `category`, `excerpt`, `content`, `coverImageUrl`), attach an optional **`Admin Moderation Note`** (feedback for revision/rejection), and transition status across **`Pending Review`**, **`Published` (Approved)**, **`Needs Revision`**, and **`Rejected`**.
+- **Mentioned / Highlighted Products per Blog:**
+  - Each blog post supports linking an ordered list of catalog products (**`Mentioned Products`** tab inside the review modal and quick **`Manage Products`** trigger on every row).
+  - Admins can search products by name, SKU, or category, toggle inclusion, clear all, and reorder products (Up/Down arrows) to control how highlighted products appear on the client-side blog details page.
+  - Row cards show highlighted product SKU pills (`+N more` overflow).
+  - **`Details Page Preview`** tab previews the edited article alongside the highlighted product cards (`SKU`, `name`, `price (৳)`, `View Product` CTA).
+- **Filtering, Export & Pagination:**
+  - KPI strip (`Pending Approval`, `Published Live`, `With Highlighted Products`, `Total Views`).
+  - Search (ID, title, author, email, category), category dropdown, status pills with live counts, bulk row checkboxes, CSV export (`blogs-moderation.csv`), and shared **`TablePaginationFooter`**.
+- **Planned Backend Wire Contracts (Reference: `docs/API_SPECIFICATION.md` Section 12):**
+  - Public: `POST /api/public/blogs`, `GET /api/public/blogs`, `GET /api/public/blogs/:slug`.
+  - Admin: `GET /api/admin/blogs`, `GET/PATCH/DELETE /api/admin/blogs/:id`, `PATCH /api/admin/blogs/:id/status`, `PUT /api/admin/blogs/:id/products`, `GET /api/admin/blogs/export`.
+
+### 4.41. API Integration Hub (`/api-integration/*`, `BR-ADM-161`)
+
+- **Sidebar Navigation:**
+  - Added a dedicated top-level **`API Integration`** accordion menu (`id: "api-integration"`) in `src/config/navigation.ts` with two submenus:
+    - **`Courier API`** (`/api-integration/courier`)
+    - **`Bulk SMS & OTP`** (`/api-integration/bulk-sms-otp`)
+  - Navigating to `/api-integration/*` automatically expands **`API Integration`** in `Sidebar.tsx`.
+- **Courier API Integration (`/api-integration/courier`):**
+  - Supports **Steadfast Courier**, **Pathao Courier**, **RedX Delivery**, and **Paperfly**.
+  - Provides enable/disable toggles, `Sandbox` / `Production` environment switcher, masked credential fields with show/hide eye buttons, copyable delivery-status webhook callback URLs, simulated **Test Connection**, and per-provider **Save**.
+  - Includes **Default Courier & Auto-Dispatch Policy** (`defaultCourierId`, `syncIntervalMin`, and **`Auto-book on Order Approved`** toggle).
+- **Bulk SMS & OTP Integration (`/api-integration/bulk-sms-otp`):**
+  - Supports **BulkSMSBD**, **GreenWeb SMS**, **SSL Wireless**, and **Alpha SMS**.
+  - Provides primary/standby gateway selection, enable/disable toggles, masked API key/token inputs, Sender ID (masking/non-masking), estimated SMS balance display, **Test**, and **Save** actions.
+  - Includes **OTP Security & Rate Limits** (`4` / `6` digits, expiry seconds, max attempts, resend cooldown), **Send Test SMS (Simulated)** with BD phone validation (`01XXXXXXXXX`), and **Automated SMS & OTP Templates** (`auth.otp`, `order.created`, `order.shipped`, `order.delivered`) with variable placeholders (`{otp}`, `{name}`, `{order_id}`, `{amount}`, `{courier}`, `{tracking_url}`).
+- **Planned Backend Wire Contracts (Reference: `docs/API_SPECIFICATION.md` Section 13):**
+  - Courier: `GET /api/admin/integrations/courier`, `PUT /api/admin/integrations/courier/:provider`, `POST /api/admin/integrations/courier/:provider/test`, `PATCH /api/admin/integrations/courier/settings`, `POST /webhooks/courier/:provider`.
+  - Bulk SMS & OTP: `GET /api/admin/integrations/sms`, `PUT /api/admin/integrations/sms/:provider`, `POST /api/admin/integrations/sms/:provider/test`, `PATCH /api/admin/integrations/sms/otp-policy`, `PUT /api/admin/integrations/sms/templates`, `POST /api/admin/integrations/sms/send-test`.
+
+### 4.42. Expanse Calculation Sidebar Menu (`BR-ADM-162`)
+
+- Added a dedicated top-level **`Expanse Calculation`** accordion menu (`id: "expanse-calculation"`) in `src/config/navigation.ts`.
+- Moved **`Expanse Report`** (`/statistics/expanse-report`) out of the **`Statistics`** menu into **`Expanse Calculation`**.
+- Visiting `/statistics/expanse-report` now automatically expands **`Expanse Calculation`** instead of **`Statistics`** via sub-item route matching in `Sidebar.tsx`.
+- **Monthly Table Column Headings:** The Expanse Report matrix table defaults to **`month`** grouping (instead of **`day`**), displaying recent month headings (`December`, `November`, `October`, `September`) rather than specific day labels (`20 March`, `12 February`). The `This Month Expense` tab dynamically targets the current/latest month bucket.
+
+### 4.43. AI Management & Clear Cache Menus (`/ai-management`, `/clear-cache`, `BR-ADM-163`)
+
+- Added two direct top-level navigation items in `src/config/navigation.ts` (and enabled direct `<Link>` navigation for sub-item-less top-level menus in `Sidebar.tsx`):
+  - **`AI Management`** (`/ai-management`): Configures LLM provider (`Google Gemini`, `OpenAI`, `Anthropic Claude`), model, masked API key, temperature, max tokens, monthly spend cap, simulated prompt tester, and automation feature toggles.
+  - **`Clear Cache`** (`/clear-cache`): Displays cache layer sizes (`catalog`, `banner`, `search`, `blog`, `media`, `route`), per-layer **`Clear`** triggers, **`Clear All Cache`** button, and recent purge activity logs.
+- **Planned Backend Wire Contracts (Reference: `docs/API_SPECIFICATION.md` Section 14):**
+  - AI: `GET/PUT /api/admin/ai/settings`, `POST /api/admin/ai/test`.
+  - Cache: `GET /api/admin/cache/status`, `POST /api/admin/cache/clear`.
+
+### 4.44. Landing Page Sidebar Menu (`/landing-page`, `BR-ADM-164`)
+
+- Added top-level **`Landing Page`** menu (`id: "landing-page"`, `href: "/landing-page"`) directly below **`Project Builder`** in `src/config/navigation.ts` with active route mapping in `Sidebar.tsx`.
+- Provides campaign landing page listing, search/status filters (`All`, `Published`, `Draft`), create/edit modal (`title`, `slug`, `linkedProduct`, `status`), quick status toggle, and delete actions using local preview state (`TODO: /api/admin/landing-pages`).
+- **Sidebar Placement Updates:**
+  - **`Settings`** menu is placed directly below **`Admin & User`** in `src/config/navigation.ts`.
+  - **`Project Builder`** (`/products/project-builder`) is promoted to a direct top-level menu placed right below **`Products`** (removed from `Products.subItems`), with explicit route matching in `Sidebar.tsx` so it does not expand **`Products`**.
+
+### 4.45. Manual Order Creation from Header `Add New` (`BR-ADM-165`)
+
+- Clicking **`Add New` → `Create Order`** in the top header (`TopBar.tsx` / `TopBarPopovers.tsx`) opens **`CreateOrderModal.tsx`** globally from any admin route.
+- **Purpose:** Enables admins to quickly record and track orders coming from **Messenger**, **WhatsApp**, **Walk-in Shop**, **Phone Call**, **Facebook**, or **Other** channels.
+- **Key Requirements:**
+  - **Products (Mandatory):** Searchable catalog picker supporting multiple products, quantity steppers (`-` / `+` / numeric input), removal, unit price, line subtotal, and stock display. Form requires at least 1 product.
+  - **Linked User (Optional):** Searchable existing customer picker (`C-ID`, name, phone, email) that auto-fills name, phone, district, thana, and detailed address while remaining optional/clearable for guest or walk-in buyers.
+  - **Customer & Delivery Info:** `Full Name *`, `Phone Number *`, `District` (defaulting delivery charge to `৳60` for `Dhaka City`, `৳120` outside Dhaka, `৳0` for `Walk-in Shop`), `Thana / Upazila` with suggestions, `Detailed Address` (English/Bengali; required for delivery orders), and optional `Order Note / Tracking Ref`.
+  - **Payment Status & COD Value:** Supports **`Unpaid (Full COD)`**, **`Partially Paid (Advance)`**, and **`Paid`**, payment method (`Cash (Shop)`, `bKash`, `Nagad`, `Rocket`, `Bank Transfer`), editable delivery charge and discount, and auto-calculated **`COD Value = max(0, Grand Total - Paid Amount)`**.
+- **Planned Backend Wire Contract (Reference: `e:\ckt\docs\api-specification.md` Section 16):** `POST /api/admin/orders/manual`.
+
 ---
 
 ## 5. Responsive Behavior & Accessibility

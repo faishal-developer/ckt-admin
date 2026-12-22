@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import {
@@ -34,14 +34,14 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
       </div>
 
       {/* Matrix Table Container */}
-      <div className="w-full bg-white rounded-[6px] border border-[#9CA3AF] shadow-xs overflow-hidden">
+      <div className="w-full bg-white rounded-[6px] border border-slate-200 shadow-xs overflow-hidden">
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full border-collapse text-left min-w-[900px]">
             {/* Table Header */}
             <thead>
-              <tr className="border-b border-[#9CA3AF]">
+              <tr className="border-b border-slate-200">
                 {/* Sticky Left Column Header (410px, #DBE5FF) */}
-                <th className="sticky left-0 z-20 w-[380px] md:w-[410px] min-w-[340px] bg-[#DBE5FF] px-4 py-3 text-[13px] font-bold text-[#1877F2] border-r border-[#9CA3AF]">
+                <th className="sticky left-0 z-20 w-[380px] md:w-[410px] min-w-[340px] bg-[#DBE5FF] px-4 py-3 text-[13px] font-bold text-[#1877F2] border-r border-slate-200">
                   Category / Operational Costing
                 </th>
 
@@ -68,10 +68,10 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
                 return (
                   <tr
                     key={cat.id}
-                    className="border-b border-[#4D4D4D]/20 hover:bg-[#F9FAFB] transition-colors"
+                    className="border-b border-slate-300/20 hover:bg-[#F9FAFB] transition-colors"
                   >
                     {/* Sticky Left Category Cell */}
-                    <td className="sticky left-0 z-10 bg-[#DBE5FF] px-4 py-2.5 font-medium border-r border-[#9CA3AF]">
+                    <td className="sticky left-0 z-10 bg-[#DBE5FF] px-4 py-2.5 font-medium border-r border-slate-200">
                       <div className="flex items-center justify-between gap-2">
                         <span className={isRevenue ? 'font-bold text-[#1877F2]' : 'text-[#333333]'}>
                           {cat.name.replace(/\s*\*/g, '')}
@@ -79,7 +79,7 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
                         </span>
 
                         {isDisabled && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-[#777777] border border-[#9CA3AF]">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-[#777777] border border-slate-200">
                             Coming Soon
                           </span>
                         )}
@@ -95,7 +95,7 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
                         return (
                           <td
                             key={col.id}
-                            className={`px-4 py-2.5 text-right border-r border-[#4D4D4D]/20 last:border-r-0 ${bgHighlight} text-[#BFBFBF]`}
+                            className={`px-4 py-2.5 text-right border-r border-slate-300/20 last:border-r-0 ${bgHighlight} text-[#BFBFBF]`}
                           >
                             —
                           </td>
@@ -106,7 +106,7 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
                         <td
                           key={col.id}
                           onClick={() => onCellClick(cat, col)}
-                          className={`px-4 py-2.5 text-right border-r border-[#4D4D4D]/20 last:border-r-0 ${bgHighlight} hover:bg-[#E2EDF4] cursor-pointer transition-colors group`}
+                          className={`px-4 py-2.5 text-right border-r border-slate-300/20 last:border-r-0 ${bgHighlight} hover:bg-[#E2EDF4] cursor-pointer transition-colors group`}
                           title="Click to view details or add entries"
                         >
                           {cell.hasPending ? (
@@ -136,7 +136,7 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
 
               {/* Total Expense Summary Row */}
               <tr className="border-t-2 border-[#1877F2] bg-[#F9FAFB] font-bold">
-                <td className="sticky left-0 z-10 bg-[#DBE5FF] px-4 py-3 text-[13px] text-[#1877F2] border-r border-[#9CA3AF]">
+                <td className="sticky left-0 z-10 bg-[#DBE5FF] px-4 py-3 text-[13px] text-[#1877F2] border-r border-slate-200">
                   Total Expense
                 </td>
                 {columns.map((col) => {
@@ -144,7 +144,7 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
                   return (
                     <td
                       key={col.id}
-                      className={`px-4 py-3 text-right text-[13px] font-bold text-[#4D4D4D] border-r border-[#4D4D4D]/20 last:border-r-0 ${bgHighlight}`}
+                      className={`px-4 py-3 text-right text-[13px] font-bold text-[#4D4D4D] border-r border-slate-300/20 last:border-r-0 ${bgHighlight}`}
                     >
                       {formatBDT(col.totalExpense)}
                     </td>
@@ -153,8 +153,8 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
               </tr>
 
               {/* Net Profit / Loss Summary Row */}
-              <tr className="border-t border-[#4D4D4D]/30 bg-[#F1F4F7] font-bold">
-                <td className="sticky left-0 z-10 bg-[#DBE5FF] px-4 py-3 text-[13px] text-[#333333] border-r border-[#9CA3AF]">
+              <tr className="border-t border-slate-300/30 bg-[#F1F4F7] font-bold">
+                <td className="sticky left-0 z-10 bg-[#DBE5FF] px-4 py-3 text-[13px] text-[#333333] border-r border-slate-200">
                   Net Profit / Loss
                 </td>
                 {columns.map((col) => {
@@ -165,7 +165,7 @@ export const ExpenseLedgerMatrixTable: React.FC<ExpenseLedgerMatrixTableProps> =
                   return (
                     <td
                       key={col.id}
-                      className={`px-4 py-3 text-right text-[13px] font-extrabold border-r border-[#4D4D4D]/20 last:border-r-0 ${bgHighlight}`}
+                      className={`px-4 py-3 text-right text-[13px] font-extrabold border-r border-slate-300/20 last:border-r-0 ${bgHighlight}`}
                       style={{ color: profitColor }}
                     >
                       {isProfit ? '+' : ''}

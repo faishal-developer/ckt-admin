@@ -1,10 +1,11 @@
-// admin/src/components/products/add-product/ProductTagSection.tsx
+﻿// admin/src/components/products/add-product/ProductTagSection.tsx
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Tag as TagIcon, X, Plus, Check } from 'lucide-react';
 import { TagItem } from '@/components/tags/types';
 import { INITIAL_MOCK_TAGS } from '@/components/tags/mockTags';
+import { TagAdminService } from '@/services/tagAdminService';
 
 interface ProductTagSectionProps {
   selectedTagIds: string[];
@@ -33,27 +34,14 @@ export const ProductTagSection: React.FC<ProductTagSectionProps> = ({
   }, []);
 
   useEffect(() => {
-    let mounted = true;
-    async function loadTags() {
-      try {
-        const params = new URLSearchParams();
-        params.set('status', 'active');
-        if (selectedCategoryId) params.set('categoryId', selectedCategoryId);
-
-        const res = await fetch(`/api/admin/tags?${params.toString()}`);
-        if (res.ok) {
-          const json = await res.json();
-          if (mounted && json.data) {
-            setAvailableTags(json.data);
-          }
-        }
-      } catch {
-        // Fallback
-      }
+    const result = TagAdminService.getTags({
+      status: 'active',
+      categoryId: selectedCategoryId || undefined,
+      limit: 100,
+    });
+    if (result.data) {
+      setAvailableTags(result.data);
     }
-
-    loadTags();
-    return () => { mounted = false; };
   }, [selectedCategoryId]);
 
   const handleToggleTag = (tagId: string) => {
@@ -69,21 +57,15 @@ export const ProductTagSection: React.FC<ProductTagSectionProps> = ({
     const tagName = query.trim();
 
     try {
-      const res = await fetch('/api/admin/tags', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: tagName, isActive: true, frontView: true }),
+      const created = TagAdminService.createTag({
+        name: tagName,
+        isActive: true,
+        frontView: true,
       });
-
-      if (res.ok) {
-        const data = await res.json();
-        if (data.tag) {
-          setAvailableTags((prev) => [data.tag, ...prev]);
-          onChange([...selectedTagIds, data.tag.id]);
-          setQuery('');
-          setIsOpen(false);
-        }
-      }
+      setAvailableTags((prev) => [created, ...prev]);
+      onChange([...selectedTagIds, created.id]);
+      setQuery('');
+      setIsOpen(false);
     } catch (err) {
       console.warn('Failed to create inline tag:', err);
     }
@@ -96,7 +78,7 @@ export const ProductTagSection: React.FC<ProductTagSectionProps> = ({
   const selectedTags = availableTags.filter((t) => selectedTagIds.includes(t.id));
 
   return (
-    <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-4 sm:p-6 space-y-4">
+    <div className="bg-white border border-slate-200 rounded-[5px] p-4 sm:p-6 space-y-4">
       {/* Section Header */}
       <div className="flex items-center justify-between pb-2 border-b border-gray-100">
         <div>
@@ -145,11 +127,11 @@ export const ProductTagSection: React.FC<ProductTagSectionProps> = ({
           }}
           onFocus={() => setIsOpen(true)}
           placeholder="Search or type a new tag name..."
-          className="w-full h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[5px] px-3.5 text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+          className="w-full h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[5px] px-3.5 text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
         />
 
         {isOpen && (
-          <div className="absolute top-[46px] left-0 w-full bg-white border border-[#9CA3AF] rounded-[6px] shadow-lg py-1 z-30 max-h-56 overflow-y-auto">
+          <div className="absolute top-[46px] left-0 w-full bg-white border border-slate-200 rounded-[6px] shadow-lg py-1 z-30 max-h-56 overflow-y-auto">
             {filteredTags.length > 0 ? (
               filteredTags.map((tag) => {
                 const isSelected = selectedTagIds.includes(tag.id);

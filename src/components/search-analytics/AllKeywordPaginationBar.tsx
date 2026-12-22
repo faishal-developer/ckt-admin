@@ -59,11 +59,11 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
   };
 
   return (
-    <div className="w-full min-h-[60px] rounded-[5px] bg-[#E2EDF4] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#4D4D4D] shadow-2xs select-none">
+    <div className="w-full min-h-[42px] rounded-[5px] bg-[#E2EDF4] px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4D4D4D] shadow-2xs select-none">
       {/* 1. Left Group: Selection Count & Page Size Dropdown */}
       <div className="flex items-center gap-3">
         {/* Selected Counter Pill */}
-        <div className="h-[30px] px-3 rounded-[4px] bg-white border border-[#9CA3AF]/40 flex items-center font-semibold text-[#0C3B79] shadow-2xs">
+        <div className="h-[30px] px-3 rounded-[4px] bg-white border border-slate-200/40 flex items-center font-semibold text-[#0C3B79] shadow-2xs">
           {selectedCount} Select
         </div>
 
@@ -73,7 +73,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="h-[30px] px-2 rounded-[4px] bg-white border border-[#9CA3AF]/40 text-[#4D4D4D] font-medium text-xs outline-none cursor-pointer shadow-2xs focus:border-[#1877F2]"
+            className="h-[30px] px-2 rounded-[4px] bg-white border border-slate-200/40 text-[#4D4D4D] font-medium text-xs outline-none cursor-pointer shadow-2xs focus:border-[#1877F2]"
             aria-label="Select rows per page"
           >
             <option value={6}>6</option>
@@ -91,7 +91,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
           type="button"
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
-          className="size-7 rounded-full bg-white border border-[#9CA3AF]/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
+          className="size-7 rounded-full bg-white border border-slate-200/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
           title="First Page"
           aria-label="First Page"
         >
@@ -103,7 +103,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
           type="button"
           onClick={() => onPageChange(Math.max(1, currentPage - 1))}
           disabled={currentPage === 1}
-          className="size-7 rounded-full bg-white border border-[#9CA3AF]/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
+          className="size-7 rounded-full bg-white border border-slate-200/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
           title="Previous Page"
           aria-label="Previous Page"
         >
@@ -132,7 +132,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
               className={`size-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors shadow-2xs ${
                 isActive
                   ? "bg-[#1877F2] text-white shadow-sm"
-                  : "bg-white text-[#4D4D4D] border border-[#9CA3AF]/40 hover:bg-gray-100"
+                  : "bg-white text-[#4D4D4D] border border-slate-200/40 hover:bg-gray-100"
               }`}
               aria-current={isActive ? "page" : undefined}
             >
@@ -146,7 +146,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
           type="button"
           onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
           disabled={currentPage === totalPages}
-          className="size-7 rounded-full bg-white border border-[#9CA3AF]/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
+          className="size-7 rounded-full bg-white border border-slate-200/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
           title="Next Page"
           aria-label="Next Page"
         >
@@ -158,7 +158,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
           type="button"
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
-          className="size-7 rounded-full bg-white border border-[#9CA3AF]/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
+          className="size-7 rounded-full bg-white border border-slate-200/40 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-100 transition-colors shadow-2xs"
           title="Last Page"
           aria-label="Last Page"
         >
@@ -169,12 +169,12 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
       {/* 3. Right Group: Fraction, Total, Go To, & CSV Export */}
       <div className="flex items-center gap-2 sm:gap-3">
         {/* Fraction Badge */}
-        <div className="h-[30px] px-2.5 rounded-[4px] bg-white border border-[#9CA3AF]/40 flex items-center justify-center font-bold text-[#0C3B79] shadow-2xs">
+        <div className="h-[30px] px-2.5 rounded-[4px] bg-white border border-slate-200/40 flex items-center justify-center font-bold text-[#0C3B79] shadow-2xs">
           {currentPage}/{totalPages}
         </div>
 
         {/* Total Records Badge */}
-        <div className="h-[30px] px-2.5 rounded-[4px] bg-white border border-[#9CA3AF]/40 flex items-center justify-center font-semibold text-[#4D4D4D] shadow-2xs">
+        <div className="h-[30px] px-2.5 rounded-[4px] bg-white border border-slate-200/40 flex items-center justify-center font-semibold text-[#4D4D4D] shadow-2xs">
           Total : {totalRecords}
         </div>
 
@@ -188,7 +188,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
             value={goToInput}
             onChange={(e) => setGoToInput(e.target.value)}
             placeholder={String(currentPage)}
-            className="w-10 h-[30px] rounded-[4px] bg-white border border-[#9CA3AF]/40 text-center text-xs font-semibold text-[#4D4D4D] outline-none shadow-2xs focus:border-[#1877F2]"
+            className="w-10 h-[30px] rounded-[4px] bg-white border border-slate-200/40 text-center text-xs font-semibold text-[#4D4D4D] outline-none shadow-2xs focus:border-[#1877F2]"
             aria-label="Jump to page"
           />
         </form>
@@ -197,7 +197,7 @@ export const AllKeywordPaginationBar: React.FC<AllKeywordPaginationBarProps> = (
         <button
           type="button"
           onClick={onExportCsv}
-          className="h-[30px] px-2.5 rounded-[4px] bg-white border border-[#9CA3AF]/40 text-[#4D4D4D] hover:text-[#1877F2] hover:bg-gray-50 flex items-center gap-1.5 font-medium transition-colors shadow-2xs cursor-pointer"
+          className="h-[30px] px-2.5 rounded-[4px] bg-white border border-slate-200/40 text-[#4D4D4D] hover:text-[#1877F2] hover:bg-gray-50 flex items-center gap-1.5 font-medium transition-colors shadow-2xs cursor-pointer"
           title="Export CSV"
           aria-label="Export CSV"
         >

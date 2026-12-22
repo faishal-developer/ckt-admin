@@ -1,21 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Menu, MessageSquare } from "lucide-react";
 import {
   OMNICHANNEL_CHANNELS,
   DATE_PRESETS,
 } from "@/config/topbar";
 import { DateFilterPreset, CustomDateRange } from "@/types/topbar";
 import {
-  QuickNotesPopover,
   AddNewDropdown,
   NotificationsPopover,
   RemindersPopover,
   CustomDatePopover,
+  ClientUrlPopover,
 } from "./TopBarPopovers";
+import { CreateOrderModal } from "@/components/orders/CreateOrderModal";
 import {
   HomeIcon,
   QuickNotesIcon,
@@ -31,6 +32,26 @@ import {
   CollapseTrayIcon,
   SearchMagnifierIcon,
 } from "./TopBarIcons";
+
+const CLIENT_URL_STORAGE_KEY = "ckt_client_side_url";
+const CLIENT_BLOG_URL_STORAGE_KEY = "ckt_client_blog_url";
+
+function subscribeStorage(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+
+function getClientUrlSnapshot() {
+  return window.localStorage.getItem(CLIENT_URL_STORAGE_KEY) || "";
+}
+
+function getClientBlogUrlSnapshot() {
+  return window.localStorage.getItem(CLIENT_BLOG_URL_STORAGE_KEY) || "";
+}
+
+function getEmptyServerSnapshot() {
+  return "";
+}
 
 interface TopBarProps {
   onSearchChange?: (q: string) => void;
@@ -48,13 +69,100 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [activeDatePreset, setActiveDatePreset] = useState<DateFilterPreset>("today");
   const [customRange, setCustomRange] = useState<CustomDateRange>({ from: "", to: "" });
 
-  const [isTiersCollapsed, setIsTiersCollapsed] = useState(false);
+  const [showTier2, setShowTier2] = useState(false);
+  const [showTier3, setShowTier3] = useState(false);
   const [isAddNewOpen, setIsAddNewOpen] = useState(false);
+  const [isCreateOrderOpen, setIsCreateOrderOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isRemindersOpen, setIsRemindersOpen] = useState(false);
-  const [isQuickNotesOpen, setIsQuickNotesOpen] = useState(false);
   const [isCustomDateOpen, setIsCustomDateOpen] = useState(false);
-  const [quickNote, setQuickNote] = useState("Urgent: Check low stock for ESP32 and Arduino Uno.");
+
+  const [clientUrlOverride, setClientUrlOverride] = useState<string | null>(null);
+  // TODO: Load client-side URL from DB/API when backend is functional.
+  const storedClientUrl = useSyncExternalStore(
+    subscribeStorage,
+    getClientUrlSnapshot,
+    getEmptyServerSnapshot
+  );
+  const clientUrl = clientUrlOverride ?? storedClientUrl;
+  const [clientUrlDraft, setClientUrlDraft] = useState("");
+  const [clientUrlError, setClientUrlError] = useState("");
+  const [isClientUrlOpen, setIsClientUrlOpen] = useState(false);
+
+  const [clientBlogUrlOverride, setClientBlogUrlOverride] = useState<string | null>(null);
+  // TODO: Load client-side blog URL from DB/API when backend is functional.
+  const storedClientBlogUrl = useSyncExternalStore(
+    subscribeStorage,
+    getClientBlogUrlSnapshot,
+    getEmptyServerSnapshot
+  );
+  const clientBlogUrl = clientBlogUrlOverride ?? storedClientBlogUrl;
+  const [clientBlogUrlDraft, setClientBlogUrlDraft] = useState("");
+  const [clientBlogUrlError, setClientBlogUrlError] = useState("");
+  const [isClientBlogUrlOpen, setIsClientBlogUrlOpen] = useState(false);
+
+  const normalizeValidUrl = (rawInput: string): string | null => {
+    const raw = rawInput.trim();
+    if (!raw) return null;
+    const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    try {
+      const parsed = new URL(normalized);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        return null;
+      }
+      return parsed.toString();
+    } catch {
+      return null;
+    }
+  };
+
+  const handleGoToClient = () => {
+    if (clientUrl.trim()) {
+      window.open(clientUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    setClientUrlDraft(clientUrl);
+    setClientUrlError("");
+    setIsClientBlogUrlOpen(false);
+    setIsClientUrlOpen((prev) => !prev);
+  };
+
+  const handleSaveClientUrl = () => {
+    const finalUrl = normalizeValidUrl(clientUrlDraft);
+    if (!finalUrl) {
+      setClientUrlError("Please enter a valid URL (e.g., https://example.com).");
+      return;
+    }
+    setClientUrlOverride(finalUrl);
+    // TODO: Save client-side URL to DB/API when backend is functional.
+    window.localStorage.setItem(CLIENT_URL_STORAGE_KEY, finalUrl);
+    setClientUrlError("");
+    setIsClientUrlOpen(false);
+  };
+
+  const handleGoToClientBlog = () => {
+    if (clientBlogUrl.trim()) {
+      window.open(clientBlogUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    setClientBlogUrlDraft(clientBlogUrl);
+    setClientBlogUrlError("");
+    setIsClientUrlOpen(false);
+    setIsClientBlogUrlOpen((prev) => !prev);
+  };
+
+  const handleSaveClientBlogUrl = () => {
+    const finalUrl = normalizeValidUrl(clientBlogUrlDraft);
+    if (!finalUrl) {
+      setClientBlogUrlError("Please enter a valid URL (e.g., https://example.com/blog).");
+      return;
+    }
+    setClientBlogUrlOverride(finalUrl);
+    // TODO: Save client-side blog URL to DB/API when backend is functional.
+    window.localStorage.setItem(CLIENT_BLOG_URL_STORAGE_KEY, finalUrl);
+    setClientBlogUrlError("");
+    setIsClientBlogUrlOpen(false);
+  };
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchVal(e.target.value);
@@ -79,66 +187,106 @@ export const TopBar: React.FC<TopBarProps> = ({
     href === "/" ? pathname === "/" || pathname.startsWith("/statistics") : pathname.startsWith(href);
 
   return (
+    <>
     <header className="sticky top-0 z-40 w-full bg-[#0C3B79] select-none shadow-md">
-      {/* Tier 1: Primary Navigation & Utility Bar (75px) */}
-      <div className="h-[75px] w-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+      {/* Tier 1: Primary Navigation & Utility Bar (58px) */}
+      <div className="h-[58px] w-full px-3 sm:px-5 flex items-center justify-between gap-2 relative overflow-visible border-b border-[#1877F2]">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {onMobileMenuToggle && (
             <button
               type="button"
               onClick={onMobileMenuToggle}
-              className="lg:hidden p-2 rounded-lg text-[#F1F4F7] hover:bg-white/10 shrink-0 cursor-pointer"
+              className="lg:hidden p-1.5 rounded-lg text-[#F1F4F7] hover:bg-white/10 shrink-0 cursor-pointer"
               aria-label="Open sidebar navigation"
             >
-              <Menu size={22} />
+              <Menu size={20} />
             </button>
           )}
-
-          <Link
-            href="/"
-            className="w-[40px] h-[40px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-[#F1F4F7] hover:bg-white/10"
-            title="Home Dashboard"
-          >
-            <HomeIcon size={24} />
-          </Link>
 
           <div className="relative">
             <button
               type="button"
-              onClick={() => setIsQuickNotesOpen((prev) => !prev)}
-              className="w-[40px] h-[40px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-white hover:bg-white/10"
-              title="Quick Notes & Bookmarks"
+              onClick={handleGoToClient}
+              className="w-[34px] h-[34px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-[#F1F4F7] hover:bg-white/10 cursor-pointer"
+              title={clientUrl ? `Go to Client Side (${clientUrl})` : "Set Client Side URL"}
             >
-              <QuickNotesIcon size={22} />
+              <HomeIcon size={18} />
             </button>
-            {isQuickNotesOpen && <QuickNotesPopover note={quickNote} onChange={setQuickNote} />}
+            {isClientUrlOpen && (
+              <ClientUrlPopover
+                value={clientUrlDraft}
+                error={clientUrlError}
+                onChange={(val) => {
+                  setClientUrlDraft(val);
+                  if (clientUrlError) setClientUrlError("");
+                }}
+                onSave={handleSaveClientUrl}
+                onClose={() => {
+                  setIsClientUrlOpen(false);
+                  setClientUrlError("");
+                }}
+              />
+            )}
+          </div>
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={handleGoToClientBlog}
+              className="w-[34px] h-[34px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-white hover:bg-white/10 cursor-pointer"
+              title={
+                clientBlogUrl
+                  ? `Go to Client Side Blog (${clientBlogUrl})`
+                  : "Set Client Side Blog URL"
+              }
+            >
+              <QuickNotesIcon size={18} />
+            </button>
+            {isClientBlogUrlOpen && (
+              <ClientUrlPopover
+                title="Client Side Blog URL"
+                description="No client-side blog link is configured yet. Enter the URL below to save it."
+                placeholder="https://example.com/blog"
+                value={clientBlogUrlDraft}
+                error={clientBlogUrlError}
+                onChange={(val) => {
+                  setClientBlogUrlDraft(val);
+                  if (clientBlogUrlError) setClientBlogUrlError("");
+                }}
+                onSave={handleSaveClientBlogUrl}
+                onClose={() => {
+                  setIsClientBlogUrlOpen(false);
+                  setClientBlogUrlError("");
+                }}
+              />
+            )}
           </div>
 
           <Link
             href="/"
-            className={`h-[40px] px-4 rounded-[2px] flex items-center gap-2 font-semibold text-[16px] transition-colors ${
+            className={`h-[34px] px-3 rounded-[2px] flex items-center gap-1.5 font-semibold text-[14px] transition-colors ${
               isTabActive("/")
                 ? "bg-white text-[#1877F2] shadow-[0_0_0_1px_rgba(255,255,255,0.5)]"
                 : "bg-[#0C3B79] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10"
             }`}
           >
-            <DashboardGridIcon size={20} className={isTabActive("/") ? "text-[#1877F2]" : "text-white"} />
+            <DashboardGridIcon size={16} className={isTabActive("/") ? "text-[#1877F2]" : "text-white"} />
             <span>Dashboard</span>
           </Link>
 
           <div className="relative">
             <Link
               href="/blog-panel"
-              className={`h-[40px] px-3.5 rounded-[2px] flex items-center gap-2 font-semibold text-[16px] transition-colors ${
+              className={`h-[34px] px-3 rounded-[2px] flex items-center gap-1.5 font-semibold text-[14px] transition-colors ${
                 isTabActive("/blog-panel")
                   ? "bg-white text-[#1877F2] shadow-[0_0_0_1px_rgba(255,255,255,0.5)]"
                   : "bg-[#0C3B79] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10"
               }`}
             >
-              <BlogPanelDocIcon size={20} className={isTabActive("/blog-panel") ? "text-[#1877F2]" : "text-white"} />
+              <BlogPanelDocIcon size={16} className={isTabActive("/blog-panel") ? "text-[#1877F2]" : "text-white"} />
               <span>Blog Panel</span>
             </Link>
-            <span className="absolute -top-[5px] -right-[10px] min-w-[24.5px] h-[19.5px] px-1.5 rounded-[9.75px] bg-[#FF3B30] border-[0.5px] border-[#F1F4F7] shadow-[0_0_2px_rgba(0,0,0,0.25)] flex items-center justify-center font-bold text-[11px] text-white pointer-events-none">
+            <span className="absolute -top-[5px] -right-[8px] min-w-[22px] h-[18px] px-1 rounded-[9px] bg-[#FF3B30] border-[0.5px] border-[#F1F4F7] shadow-[0_0_2px_rgba(0,0,0,0.25)] flex items-center justify-center font-bold text-[10px] text-white pointer-events-none">
               13
             </span>
           </div>
@@ -147,50 +295,83 @@ export const TopBar: React.FC<TopBarProps> = ({
             <button
               type="button"
               onClick={() => setIsAddNewOpen((prev) => !prev)}
-              className="w-[149px] h-[39px] rounded-[19.5px] bg-[#0C3B79] border border-white flex items-center justify-center gap-2 text-white font-semibold text-[16px] hover:bg-white/10"
+              className="w-[126px] h-[34px] rounded-[17px] bg-[#0C3B79] border border-white flex items-center justify-center gap-1.5 text-white font-semibold text-[14px] hover:bg-white/10 cursor-pointer"
             >
-              <PlusIcon size={18} />
+              <PlusIcon size={15} />
               <span>Add New</span>
             </button>
-            {isAddNewOpen && <AddNewDropdown onClose={() => setIsAddNewOpen(false)} />}
+            {isAddNewOpen && (
+              <AddNewDropdown
+                onClose={() => setIsAddNewOpen(false)}
+                onCreateOrder={() => setIsCreateOrderOpen(true)}
+              />
+            )}
           </div>
 
           <Link
             href="/pos"
-            className={`h-[40px] px-3.5 rounded-[2px] flex items-center gap-2 font-bold text-[16px] transition-colors ${
+            className={`h-[34px] px-3 rounded-[2px] flex items-center gap-1.5 font-bold text-[14px] transition-colors ${
               isTabActive("/pos")
                 ? "bg-white text-[#1877F2] shadow-[0_0_0_1px_rgba(255,255,255,0.5)]"
                 : "bg-[#0C3B79] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10"
             }`}
           >
-            <PosTerminalIcon size={22} className={isTabActive("/pos") ? "text-[#1877F2]" : "text-white"} />
+            <PosTerminalIcon size={17} className={isTabActive("/pos") ? "text-[#1877F2]" : "text-white"} />
             <span>POS</span>
           </Link>
 
           <Link
             href="/transactions"
-            className={`h-[40px] px-3.5 rounded-[2px] flex items-center gap-2 font-semibold text-[16px] transition-colors ${
+            className={`h-[34px] px-3 rounded-[2px] flex items-center gap-1.5 font-semibold text-[14px] transition-colors ${
               isTabActive("/transactions")
                 ? "bg-white text-[#1877F2] shadow-[0_0_0_1px_rgba(255,255,255,0.5)]"
                 : "bg-[#0C3B79] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.5)] hover:bg-white/10"
             }`}
           >
-            <TransactionsLedgerIcon size={22} className={isTabActive("/transactions") ? "text-[#1877F2]" : "text-white"} />
+            <TransactionsLedgerIcon size={17} className={isTabActive("/transactions") ? "text-[#1877F2]" : "text-white"} />
             <span>Transactions</span>
           </Link>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowTier2((prev) => !prev)}
+            aria-pressed={showTier2}
+            className={`w-[34px] h-[34px] rounded-full border border-white/70 outline outline-1 outline-offset-2 outline-white/50 shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center transition-colors cursor-pointer ${
+              showTier2
+                ? "bg-white text-[#1877F2]"
+                : "bg-[#0C3B79] text-white hover:bg-white/10"
+            }`}
+            title={showTier2 ? "Hide Reminders & Channels" : "Show Reminders & Channels"}
+          >
+            <MessageSquare size={16} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowTier3((prev) => !prev)}
+            aria-pressed={showTier3}
+            className={`w-[34px] h-[34px] rounded-full border border-white/70 outline outline-1 outline-offset-2 outline-white/50 shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center transition-colors cursor-pointer ${
+              showTier3
+                ? "bg-white text-[#1877F2]"
+                : "bg-[#0C3B79] text-white hover:bg-white/10"
+            }`}
+            title={showTier3 ? "Hide Search & Filters" : "Show Search & Filters"}
+          >
+            <SearchMagnifierIcon size={16} />
+          </button>
+
           <div className="relative">
             <button
               type="button"
               onClick={() => setIsNotificationsOpen((prev) => !prev)}
-              className="w-[40px] h-[40px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-white hover:bg-white/10"
+              className="w-[34px] h-[34px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-white hover:bg-white/10 cursor-pointer"
               title="Notifications"
             >
-              <BellOutlineIcon size={22} />
+              <BellOutlineIcon size={18} />
             </button>
-            <span className="absolute -top-[5px] -right-[6px] min-w-[24.5px] h-[19.5px] px-1 rounded-[9.75px] bg-[#FF3B30] border-[0.5px] border-[#F1F4F7] flex items-center justify-center font-bold text-[11px] text-white pointer-events-none">
+            <span className="absolute -top-[5px] -right-[6px] min-w-[22px] h-[18px] px-1 rounded-[9px] bg-[#FF3B30] border-[0.5px] border-[#F1F4F7] flex items-center justify-center font-bold text-[10px] text-white pointer-events-none">
               17
             </span>
             {isNotificationsOpen && <NotificationsPopover />}
@@ -198,16 +379,17 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           <button
             type="button"
-            className="w-[40px] h-[40px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-white hover:bg-white/10"
+            className="w-[34px] h-[34px] rounded-full bg-[#0C3B79] shadow-[0_0_0_1px_rgba(255,255,255,0.5)] flex items-center justify-center text-white hover:bg-white/10 cursor-pointer"
             title="System Settings"
           >
-            <SettingsGearIcon size={22} />
+            <SettingsGearIcon size={18} />
           </button>
         </div>
       </div>
 
-      {/* Tier 2: Reminder & Omnichannel Communication Bar (60px) */}
-      <div className="h-[60px] w-full px-3 sm:px-6 bg-[#0C3B79] border-y border-[#1877F2] flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+      {/* Tier 2: Reminder & Omnichannel Communication Bar (56px — aligned with Sidebar Section B) */}
+      {showTier2 && (
+        <div className="h-[56px] w-full px-3 sm:px-6 bg-[#0C3B79] border-b border-[#1877F2] flex items-center justify-between gap-3 relative overflow-visible animate-in fade-in duration-200">
         <div className="relative shrink-0">
           <button
             type="button"
@@ -252,19 +434,20 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <button
           type="button"
-          onClick={() => setIsTiersCollapsed((prev) => !prev)}
+          onClick={() => setShowTier3((prev) => !prev)}
           className="w-[30px] h-[30px] shrink-0 rounded-full bg-[#EEEEEE] border-2 border-[#1877F2] flex items-center justify-center text-[#666666] hover:bg-white"
-          title={isTiersCollapsed ? "Expand Search & Filters" : "Collapse Filters"}
+          title={showTier3 ? "Collapse Filters" : "Expand Search & Filters"}
         >
-          <div className={`transition-transform duration-200 ${isTiersCollapsed ? "rotate-180" : ""}`}>
+          <div className={`transition-transform duration-200 ${!showTier3 ? "rotate-180" : ""}`}>
             <CollapseTrayIcon size={16} />
           </div>
         </button>
-      </div>
+        </div>
+      )}
 
       {/* Tier 3: Global Search & Date Preset Bar (60px) */}
-      {!isTiersCollapsed && (
-        <div className="h-[60px] w-full px-3 sm:px-6 bg-[#0C3B79] flex items-center justify-between gap-4 overflow-x-auto no-scrollbar animate-in fade-in duration-200">
+      {showTier3 && (
+        <div className="h-[60px] w-full px-3 sm:px-6 bg-[#0C3B79] flex items-center justify-between gap-4 relative overflow-visible animate-in fade-in duration-200">
           <div className="relative w-full max-w-[445px] h-[30px] rounded-[15px] bg-[#F2F2F2] flex items-center overflow-hidden shrink-0">
             <input
               type="text"
@@ -324,5 +507,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       )}
     </header>
+    <CreateOrderModal
+      isOpen={isCreateOrderOpen}
+      onClose={() => setIsCreateOrderOpen(false)}
+    />
+    </>
   );
 };

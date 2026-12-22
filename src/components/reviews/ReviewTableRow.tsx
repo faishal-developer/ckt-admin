@@ -1,4 +1,4 @@
-// admin/src/components/reviews/ReviewTableRow.tsx
+﻿// admin/src/components/reviews/ReviewTableRow.tsx
 'use client';
 
 import React from 'react';
@@ -62,7 +62,7 @@ export const ReviewTableRow: React.FC<ReviewTableRowProps> = ({
             type="checkbox"
             checked={isSelected}
             onChange={onToggleSelect}
-            className="w-4 h-4 rounded border-gray-300 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer shrink-0"
+            className="w-4 h-4 rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer shrink-0"
           />
         )}
 
@@ -71,7 +71,7 @@ export const ReviewTableRow: React.FC<ReviewTableRowProps> = ({
         </span>
 
         <div className="flex flex-col items-center">
-          <div className="w-[69px] h-[69px] rounded-md bg-[#F1F4F7] border border-[#4D4D4D] overflow-hidden relative shrink-0">
+          <div className="w-[69px] h-[69px] rounded-md bg-[#F1F4F7] border border-slate-300 overflow-hidden relative shrink-0">
             {product.thumbnail && !thumbError ? (
               <Image
                 src={product.thumbnail}

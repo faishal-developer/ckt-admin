@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -48,7 +48,7 @@ export function OrderCardHeader({
             e.stopPropagation();
             onToggleSelect(order.id);
           }}
-          className={`w-[24px] h-[24px] rounded-[5px] border border-[#4D4D4D] flex items-center justify-center transition-colors cursor-pointer ${
+          className={`w-[24px] h-[24px] rounded-[5px] border border-slate-300 flex items-center justify-center transition-colors cursor-pointer ${
             isSelected ? "bg-[#1877F2] border-[#1877F2] text-white" : "bg-white"
           }`}
         >
@@ -91,7 +91,7 @@ export function OrderCardHeader({
 
         {/* Delivery Location */}
         <div className="flex items-center gap-1.5 pl-1">
-          <div className="w-[25px] h-[25px] rounded-full border border-[#4D4D4D] flex items-center justify-center shrink-0">
+          <div className="w-[25px] h-[25px] rounded-full border border-slate-300 flex items-center justify-center shrink-0">
             <MapPin className="w-3 h-3 text-[#4D4D4D]" />
           </div>
           <span className="text-xs text-[#4D4D4D]">{order.address}</span>
@@ -150,7 +150,7 @@ export function OrderCardHeader({
             e.stopPropagation();
             onEdit(order);
           }}
-          className="w-[20px] h-[20px] rounded-full border border-[#4D4D4D] flex items-center justify-center text-[#4D4D4D] hover:bg-gray-100 transition-colors"
+          className="w-[20px] h-[20px] rounded-full border border-slate-300 flex items-center justify-center text-[#4D4D4D] hover:bg-gray-100 transition-colors"
         >
           <MoreVertical className="w-3 h-3" />
         </button>

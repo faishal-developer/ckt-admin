@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
@@ -6,7 +6,7 @@ import { CUSTOMER_KPIS } from "@/data/mock-customer-analytics";
 
 export const KpiHeroBanner: React.FC = () => {
   return (
-    <div className="w-full rounded-[10px] p-6 bg-gradient-to-br from-[#1877F2] to-[#822DFF] shadow-sm">
+    <div className="w-full rounded-[10px] px-4 sm:px-6 py-3.5 bg-gradient-to-br from-[#1877F2] to-[#822DFF] shadow-sm">
       {/* Centered Header */}
       <div className="text-center">
         <h1 className="text-[24px] font-bold text-white tracking-tight">
@@ -18,11 +18,11 @@ export const KpiHeroBanner: React.FC = () => {
       </div>
 
       {/* KPI Cards Grid */}
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {CUSTOMER_KPIS.map((kpi) => (
           <div
             key={kpi.id}
-            className="bg-white rounded-[5px] p-4 h-[75px] flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
+            className="bg-white rounded-[5px] px-3.5 py-1.5 h-[56px] flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
           >
             {/* Top Row: Label & Delta */}
             <div className="flex items-center justify-between">

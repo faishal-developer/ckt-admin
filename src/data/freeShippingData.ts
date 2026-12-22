@@ -73,20 +73,6 @@ export const FREE_SHIPPING_KPIS: FreeShippingKpiCard[] = [
 ];
 
 export const TIMEFRAME_CHART_DATA: Record<TimeframeId, ChartDataPoint[]> = {
-  Yearly: [
-    { label: "Jan", orderValue: 25, discountValue: 8, rawOrderValue: 25000, rawDiscountValue: 8000 },
-    { label: "Feb", orderValue: 45, discountValue: 14, rawOrderValue: 45000, rawDiscountValue: 14000 },
-    { label: "Mar", orderValue: 60, discountValue: 20, rawOrderValue: 60000, rawDiscountValue: 20000 },
-    { label: "Apr", orderValue: 50, discountValue: 16, rawOrderValue: 50000, rawDiscountValue: 16000 },
-    { label: "May", orderValue: 75, discountValue: 24, rawOrderValue: 75000, rawDiscountValue: 24000 },
-    { label: "Jun", orderValue: 85, discountValue: 28, rawOrderValue: 85000, rawDiscountValue: 28000 },
-    { label: "Jul", orderValue: 95, discountValue: 32, rawOrderValue: 95000, rawDiscountValue: 32000 },
-    { label: "Aug", orderValue: 80, discountValue: 26, rawOrderValue: 80000, rawDiscountValue: 26000 },
-    { label: "Sep", orderValue: 110, discountValue: 36, rawOrderValue: 110000, rawDiscountValue: 36000 },
-    { label: "Oct", orderValue: 125, discountValue: 40, rawOrderValue: 125000, rawDiscountValue: 40000 },
-    { label: "Nov", orderValue: 135, discountValue: 44, rawOrderValue: 135000, rawDiscountValue: 44000 },
-    { label: "Dec", orderValue: 150, discountValue: 52, rawOrderValue: 150000, rawDiscountValue: 52000 },
-  ],
   Monthly: [
     { label: "Week 1", orderValue: 35, discountValue: 12, rawOrderValue: 35000, rawDiscountValue: 12000 },
     { label: "Week 2", orderValue: 65, discountValue: 22, rawOrderValue: 65000, rawDiscountValue: 22000 },

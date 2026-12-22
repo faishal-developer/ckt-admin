@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Download } from 'lucide-react';
@@ -55,7 +55,7 @@ export const FinancialSummaryView: React.FC<FinancialSummaryViewProps> = ({
       {/* Two-Column Analytics Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left: Revenue vs Expense vs Profit Bar Chart (7 cols) */}
-        <div className="lg:col-span-7 bg-white rounded-[6px] border border-[#9CA3AF] p-5 shadow-xs space-y-4">
+        <div className="lg:col-span-7 bg-white rounded-[6px] border border-slate-200 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-[14px] font-bold text-[#333333]">
               Revenue vs. Expense vs. Net Profit
@@ -129,7 +129,7 @@ export const FinancialSummaryView: React.FC<FinancialSummaryViewProps> = ({
         </div>
 
         {/* Right: Expense Breakdown by Category (5 cols) */}
-        <div className="lg:col-span-5 bg-white rounded-[6px] border border-[#9CA3AF] p-5 shadow-xs space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-[6px] border border-slate-200 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-[14px] font-bold text-[#333333]">
               Expense Distribution by Category

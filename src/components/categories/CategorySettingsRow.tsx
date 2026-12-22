@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Sparkles } from 'lucide-react';
@@ -31,7 +31,7 @@ export const CategorySettingsRow: React.FC<CategorySettingsRowProps> = ({
           type="number"
           value={sortOrder}
           onChange={(e) => onSortOrderChange(parseInt(e.target.value, 10) || 0)}
-          className="w-full h-[40px] px-3 rounded-[4px] border border-gray-400 bg-[#F9FAFB] text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2]"
+          className="w-full h-[40px] px-3 rounded-[4px] border border-slate-300 bg-[#F9FAFB] text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2]"
         />
       </div>
 
@@ -44,7 +44,7 @@ export const CategorySettingsRow: React.FC<CategorySettingsRowProps> = ({
           className={`w-full h-[40px] px-3 rounded-[4px] border flex items-center justify-between text-xs font-bold transition-colors cursor-pointer ${
             isActive
               ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-              : 'bg-gray-100 border-gray-300 text-gray-500'
+              : 'bg-gray-100 border-slate-200 text-gray-500'
           }`}
         >
           <span>{isActive ? 'Active on Storefront' : 'Hidden / Inactive'}</span>
@@ -65,7 +65,7 @@ export const CategorySettingsRow: React.FC<CategorySettingsRowProps> = ({
           className={`w-full h-[40px] px-3 rounded-[4px] border flex items-center justify-between text-xs font-bold transition-colors cursor-pointer ${
             isFeatured
               ? 'bg-blue-50 border-blue-300 text-[#1877F2]'
-              : 'bg-gray-100 border-gray-300 text-gray-500'
+              : 'bg-gray-100 border-slate-200 text-gray-500'
           }`}
         >
           <span className="flex items-center gap-1.5">

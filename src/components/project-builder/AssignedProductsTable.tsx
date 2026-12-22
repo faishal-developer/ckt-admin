@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { ImageIcon, Layers, Trash2 } from "lucide-react";
@@ -46,7 +46,7 @@ export const AssignedProductsTable: React.FC<AssignedProductsTableProps> = ({
     <div className="w-full overflow-x-auto no-scrollbar">
       <div className="min-w-[1040px] flex flex-col gap-2">
         {/* Table Header */}
-        <div className="h-[40px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[4px] px-3 grid grid-cols-[40px_60px_85px_85px_1fr_220px_75px_95px_70px] items-center text-xs font-bold text-[#4D4D4D]">
+        <div className="h-[40px] bg-[#F9FAFB] border border-slate-200 rounded-[4px] px-3 grid grid-cols-[40px_60px_85px_85px_1fr_220px_75px_95px_70px] items-center text-xs font-bold text-[#4D4D4D]">
           <div className="flex items-center justify-center">
             <input
               type="checkbox"
@@ -148,7 +148,7 @@ export const AssignedProductsTable: React.FC<AssignedProductsTableProps> = ({
                         setSnDraft(String(item.serialNumber));
                       }}
                       title="Click to edit SN priority"
-                      className="w-[30px] h-[30px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[4px] flex items-center justify-center text-xs font-bold text-[#4D4D4D] hover:border-[#1877F2] cursor-pointer"
+                      className="w-[30px] h-[30px] bg-[#F9FAFB] border border-slate-200 rounded-[4px] flex items-center justify-center text-xs font-bold text-[#4D4D4D] hover:border-[#1877F2] cursor-pointer"
                     >
                       {item.serialNumber}
                     </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { ChevronDown, GripVertical, Pencil, Trash2 } from "lucide-react";
@@ -80,7 +80,7 @@ export const ProjectSlotsSection: React.FC<ProjectSlotsSectionProps> = ({
           </span>
         </div>
 
-        <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-3.5 flex flex-col gap-3">
+        <div className="bg-white border border-slate-200 rounded-[5px] p-3.5 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold text-[#4D4D4D]">
               {editingSlotId ? "Update Category:" : "Set New Category:"}
@@ -93,7 +93,7 @@ export const ProjectSlotsSection: React.FC<ProjectSlotsSectionProps> = ({
                 onChange={(e) => setSlotName(e.target.value)}
                 onFocus={() => setShowSlotDropdown(true)}
                 placeholder="Select or Type"
-                className="w-full h-[40px] px-3 pr-9 rounded-[4px] bg-white border border-[#9CA3AF] text-xs font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+                className="w-full h-[40px] px-3 pr-9 rounded-[4px] bg-white border border-slate-200 text-xs font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
               />
               <button
                 type="button"
@@ -103,7 +103,7 @@ export const ProjectSlotsSection: React.FC<ProjectSlotsSectionProps> = ({
                 <ChevronDown className="w-4 h-4" />
               </button>
               {showSlotDropdown && slotTemplates.length > 0 && (
-                <div className="absolute left-0 right-0 top-[42px] z-20 bg-white border border-[#9CA3AF] rounded-[4px] shadow-lg max-h-40 overflow-y-auto">
+                <div className="absolute left-0 right-0 top-[42px] z-20 bg-white border border-slate-200 rounded-[4px] shadow-lg max-h-40 overflow-y-auto">
                   {slotTemplates
                     .filter((t) => !slotName || t.name.toLowerCase().includes(slotName.toLowerCase()))
                     .map((tpl) => (
@@ -155,7 +155,7 @@ export const ProjectSlotsSection: React.FC<ProjectSlotsSectionProps> = ({
                   min={1}
                   value={slotDefaultQty}
                   onChange={(e) => setSlotDefaultQty(Number(e.target.value))}
-                  className="w-12 h-7 px-1.5 border border-[#9CA3AF] rounded text-center"
+                  className="w-12 h-7 px-1.5 border border-slate-200 rounded text-center"
                 />
                 <span>Max:</span>
                 <input
@@ -163,7 +163,7 @@ export const ProjectSlotsSection: React.FC<ProjectSlotsSectionProps> = ({
                   min={1}
                   value={slotMaxQty}
                   onChange={(e) => setSlotMaxQty(Number(e.target.value))}
-                  className="w-12 h-7 px-1.5 border border-[#9CA3AF] rounded text-center"
+                  className="w-12 h-7 px-1.5 border border-slate-200 rounded text-center"
                 />
               </div>
             )}
@@ -220,10 +220,10 @@ export const ProjectSlotsSection: React.FC<ProjectSlotsSectionProps> = ({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <GripVertical className="w-4 h-4 text-[#9CA3AF] cursor-grab shrink-0" />
-                <span className="w-[24.5px] h-[24.5px] border border-[#4D4D4D] rounded-[3px] flex items-center justify-center text-xs font-bold text-[#4D4D4D] shrink-0">
+                <span className="w-[24.5px] h-[24.5px] border border-slate-300 rounded-[3px] flex items-center justify-center text-xs font-bold text-[#4D4D4D] shrink-0">
                   {idx + 1}
                 </span>
-                <div className="w-[54px] h-[54px] bg-[#F9FAFB] border border-[#4D4D4D] rounded-[3px] overflow-hidden flex items-center justify-center shrink-0">
+                <div className="w-[54px] h-[54px] bg-[#F9FAFB] border border-slate-300 rounded-[3px] overflow-hidden flex items-center justify-center shrink-0">
                   {slot.iconUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={slot.iconUrl} alt={slot.name} className="w-full h-full object-cover" />

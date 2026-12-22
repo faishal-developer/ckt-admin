@@ -5,6 +5,30 @@ import {
   LatestQuestionItem,
 } from "@/types/dashboard";
 
+/**
+ * Metro-level mock rollup for Dhaka City (DNCC & DSCC).
+ * Displayed BEFORE "Dhaka Division" in CustomersDemographicCard without
+ * double-counting inside MOCK_DIVISION_ORDERS or the 8-division map.
+ *
+ * TODO (Backend Direction): See docs/DHAKA_CITY_BACKEND_DIRECTION.md.
+ * When backend/DB is implemented, auto-identify `is_dhaka_city` and
+ * `city_corporation` ("DNCC" | "DSCC" | null) from the user's selected
+ * district/upazila/thana/ward/postal code:
+ *  - Inside DNCC/DSCC metro thanas -> is_dhaka_city: true
+ *  - Outside upazilas (Savar, Keraniganj, Dhamrai, Nawabganj, Dohar) -> false
+ */
+export const MOCK_DHAKA_CITY_ORDERS: DivisionOrderStat = {
+  id: "city-dhaka",
+  name: "Dhaka City",
+  orderCount: 44,
+  percentage: 22,
+  pinCoordinates: { x: 250, y: 285 },
+  districts: [
+    { id: "cc-dncc", name: "Dhaka North (DNCC)", orderCount: 25, percentage: 12.5 },
+    { id: "cc-dscc", name: "Dhaka South (DSCC)", orderCount: 19, percentage: 9.5 },
+  ],
+};
+
 export const MOCK_DIVISION_ORDERS: DivisionOrderStat[] = [
   {
     id: "div-dhaka",

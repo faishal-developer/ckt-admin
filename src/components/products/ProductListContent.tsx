@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useRef } from "react";
 import { ProductItem, ProductFilterTab, ProductSortOption } from "./types";
@@ -270,7 +270,7 @@ export const ProductListContent: React.FC = () => {
               />
             ))
           ) : (
-            <div className="w-full h-64 bg-white border border-[#9CA3AF] rounded-[4px] flex flex-col items-center justify-center text-center p-6 space-y-2">
+            <div className="w-full h-64 bg-white border border-slate-200 rounded-[4px] flex flex-col items-center justify-center text-center p-6 space-y-2">
               <PackageX className="w-10 h-10 text-gray-300" />
               <h4 className="text-sm font-bold text-[#1E293B]">No products found</h4>
               <p className="text-xs text-[#64748B] max-w-sm">

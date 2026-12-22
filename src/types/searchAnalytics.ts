@@ -8,19 +8,23 @@ export interface SearchKpiCard {
   trendColor: string;
 }
 
-export type TimeGranularity = "daily" | "weekly" | "monthly" | "yearly";
+export type TimeGranularity = "daily" | "weekly" | "monthly";
 
 export interface SplineDataPoint {
   timeLabel: string;
-  totalSearch: number;
-  uniqueUser: number;
   totalKeywords: number;
+  totalHit: number;
+  matchSearched: number;
+  notMatchedSearch: number;
+  uniqueUser: number;
 }
 
 export interface SeriesVisibilityState {
-  totalSearch: boolean;
-  uniqueUser: boolean;
   totalKeywords: boolean;
+  totalHit: boolean;
+  matchSearched: boolean;
+  notMatchedSearch: boolean;
+  uniqueUser: boolean;
 }
 
 export type SearchPillTabId =

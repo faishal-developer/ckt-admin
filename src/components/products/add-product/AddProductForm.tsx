@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/AddProductForm.tsx
+﻿// admin/src/components/products/add-product/AddProductForm.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -189,8 +189,8 @@ export const AddProductForm: React.FC<AddProductFormProps> = ({
         </Link>
       </div>
 
-      {/* Top Centered Pill Badge (max-w-[500px] h-[50px] mx-auto bg-white border border-[#9CA3AF] rounded-full) */}
-      <div className="max-w-[500px] h-[50px] mx-auto bg-white border border-[#9CA3AF] rounded-full flex items-center justify-center shadow-xs">
+      {/* Top Centered Pill Badge (max-w-[500px] h-[50px] mx-auto bg-white border border-slate-200 rounded-full) */}
+      <div className="max-w-[500px] h-[50px] mx-auto bg-white border border-slate-200 rounded-full flex items-center justify-center shadow-xs">
         <h1 className="font-semibold text-[#4D4D4D] text-lg sm:text-xl">
           {mode === "edit" ? "Edit Product" : "Add New Product"}
         </h1>
@@ -342,7 +342,7 @@ export const AddProductForm: React.FC<AddProductFormProps> = ({
       {/* Payload Inspection Modal */}
       {showPayloadModal && submittedPayload && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-[8px] border border-[#9CA3AF] max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+          <div className="bg-white rounded-[8px] border border-slate-200 max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="text-sm font-bold text-[#4D4D4D]">Submitted Product API Payload</h3>
               <button

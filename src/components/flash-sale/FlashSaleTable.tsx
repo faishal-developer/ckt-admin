@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Check, Eye, Minus } from "lucide-react";
@@ -28,13 +28,13 @@ export const FlashSaleTable: React.FC<FlashSaleTableProps> = ({
     <div className="w-full overflow-x-auto mt-3">
       <div className="min-w-[1040px]">
         {/* Table Header Bar */}
-        <div className="bg-[#F9FAFB] border border-[#9CA3AF] rounded-[2px] h-[42px] px-5 grid grid-cols-[40px_45px_160px_200px_120px_95px_75px_105px_115px_110px_60px] items-center text-xs font-bold text-[#4D4D4D]">
+        <div className="bg-[#F9FAFB] border border-slate-200 rounded-[2px] h-[42px] px-5 grid grid-cols-[40px_45px_160px_200px_120px_95px_75px_105px_115px_110px_60px] items-center text-xs font-bold text-[#4D4D4D]">
           {/* 1. Master Checkbox */}
           <div className="flex items-center">
             <button
               type="button"
               onClick={onToggleSelectAll}
-              className="w-[24px] h-[25px] rounded-[5px] bg-white border border-[#4D4D4D] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-[24px] h-[25px] rounded-[5px] bg-white border border-slate-300 flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Select all campaigns"
             >
               {allSelected ? (
@@ -120,7 +120,7 @@ export const FlashSaleTable: React.FC<FlashSaleTableProps> = ({
                   <button
                     type="button"
                     onClick={() => onToggleSelect(cmp.id)}
-                    className="w-[24px] h-[25px] rounded-[5px] bg-white border border-[#4D4D4D] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-[24px] h-[25px] rounded-[5px] bg-white border border-slate-300 flex items-center justify-center transition-colors cursor-pointer"
                     aria-label={`Select campaign ${cmp.name}`}
                   >
                     {isSelected && (

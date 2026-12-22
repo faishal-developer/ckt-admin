@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
@@ -6,9 +6,9 @@ import { ENGAGEMENT_KPIS } from "@/services/engagementAnalyticsService";
 
 export const EngagementHeroBanner: React.FC = () => {
   return (
-    <div className="w-full rounded-[10px] p-6 text-white shadow-md bg-gradient-to-br from-[#1877F2] to-[#822DFF]">
+    <div className="w-full rounded-[10px] px-4 sm:px-6 py-3.5 text-white shadow-md bg-gradient-to-br from-[#1877F2] to-[#822DFF]">
       {/* Top Header Row with Left Badge and Centered Title/Subtitle */}
-      <div className="relative flex flex-col md:flex-row items-center justify-between pb-6 border-b border-white/15 gap-4">
+      <div className="relative flex flex-col md:flex-row items-center justify-between pb-3 border-b border-white/15 gap-2.5">
         {/* Left Badge */}
         <div className="md:absolute md:left-0 top-0 flex items-center">
           <span className="px-3.5 py-1 rounded-[9px] bg-white/10 text-xs font-semibold text-white tracking-wide border border-white/15 shadow-xs">
@@ -28,11 +28,11 @@ export const EngagementHeroBanner: React.FC = () => {
       </div>
 
       {/* KPI Metric Grid (2 Rows x 4 Columns = 8 White Cards) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-3">
         {ENGAGEMENT_KPIS.map((metric) => (
           <div
             key={metric.id}
-            className="h-[75px] bg-white rounded-[5px] px-4 py-2.5 flex items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 duration-150"
+            className="h-[56px] bg-white rounded-[5px] px-3.5 py-1.5 flex items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 duration-150"
           >
             {/* Left: Label & Main Value */}
             <div className="flex flex-col justify-center">

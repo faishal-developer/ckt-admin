@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Sparkles } from "lucide-react";
@@ -53,7 +53,7 @@ export const ComboFormPricingCard: React.FC<ComboFormPricingCardProps> = ({
             className={`h-8 rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer ${
               bundleDiscountType === "fixed"
                 ? "bg-[#1877F2] text-white border-[#1877F2]"
-                : "bg-[#F9FAFB] text-[#4D4D4D] border-[#9CA3AF] hover:bg-white"
+                : "bg-[#F9FAFB] text-[#4D4D4D] border-slate-200 hover:bg-white"
             }`}
           >
             Fixed (৳)
@@ -64,7 +64,7 @@ export const ComboFormPricingCard: React.FC<ComboFormPricingCardProps> = ({
             className={`h-8 rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer ${
               bundleDiscountType === "percentage"
                 ? "bg-[#1877F2] text-white border-[#1877F2]"
-                : "bg-[#F9FAFB] text-[#4D4D4D] border-[#9CA3AF] hover:bg-white"
+                : "bg-[#F9FAFB] text-[#4D4D4D] border-slate-200 hover:bg-white"
             }`}
           >
             Percentage (%)
@@ -83,7 +83,7 @@ export const ComboFormPricingCard: React.FC<ComboFormPricingCardProps> = ({
           max={bundleDiscountType === "percentage" ? 100 : financials.regularTotal}
           value={bundleDiscountValue}
           onChange={(e) => onDiscountValueChange(Math.max(0, Number(e.target.value)))}
-          className="w-full h-9 px-3 rounded-[5px] border border-[#9CA3AF] bg-white text-sm font-bold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+          className="w-full h-9 px-3 rounded-[5px] border border-slate-200 bg-white text-sm font-bold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
         />
       </div>
 
@@ -123,7 +123,7 @@ export const ComboFormPricingCard: React.FC<ComboFormPricingCardProps> = ({
             placeholder="No limit override"
             value={manualStockCap}
             onChange={(e) => onManualStockCapChange(e.target.value)}
-            className="w-full h-8 px-3 rounded-[4px] border border-[#9CA3AF] bg-white text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+            className="w-full h-8 px-3 rounded-[4px] border border-slate-200 bg-white text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
           />
         </div>
 

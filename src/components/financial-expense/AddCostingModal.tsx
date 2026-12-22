@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { Plus, X } from 'lucide-react';
@@ -90,7 +90,7 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-[10px] w-full max-w-[540px] shadow-2xl border border-[#9CA3AF] overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white rounded-[10px] w-full max-w-[540px] shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="p-4 bg-[#F9FAFB] border-b border-[#E2E8F0] flex items-center justify-between">
           <div>
@@ -137,13 +137,13 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
                 value={customCatName}
                 onChange={(e) => setCustomCatName(e.target.value)}
                 placeholder="e.g. Generator Fuel, Legal & Audit, Warehouse A/C"
-                className="w-full px-3 py-2 bg-white border border-[#9CA3AF] rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
               />
             ) : (
               <select
                 value={selectedCatId}
                 onChange={(e) => setSelectedCatId(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-[#9CA3AF] rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2] cursor-pointer"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2] cursor-pointer"
               >
                 {expenseCategories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -162,7 +162,7 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Bashundhara Central Hub Space Rent (March)"
-              className="w-full px-3 py-2 bg-white border border-[#9CA3AF] rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
+              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
             />
           </div>
 
@@ -177,7 +177,7 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="12035"
-                className="w-full px-3 py-2 bg-white border border-[#9CA3AF] rounded-[4px] text-[#333333] font-mono focus:outline-none focus:border-[#1877F2]"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-[4px] text-[#333333] font-mono focus:outline-none focus:border-[#1877F2]"
               />
             </div>
 
@@ -187,7 +187,7 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-[#9CA3AF] rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-[4px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
               />
             </div>
           </div>
@@ -196,7 +196,7 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
           <div className="space-y-1.5">
             <label className="font-semibold text-[#4D4D4D]">Payment Status</label>
             <div className="grid grid-cols-2 gap-3">
-              <label className="flex items-center gap-2 p-2.5 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] cursor-pointer hover:bg-gray-100">
+              <label className="flex items-center gap-2 p-2.5 rounded-[5px] border border-slate-200 bg-[#F9FAFB] cursor-pointer hover:bg-gray-100">
                 <input
                   type="radio"
                   name="status"
@@ -209,7 +209,7 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
                 <span className="text-[10.5px] text-[#808080]">(Disbursed)</span>
               </label>
 
-              <label className="flex items-center gap-2 p-2.5 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] cursor-pointer hover:bg-gray-100">
+              <label className="flex items-center gap-2 p-2.5 rounded-[5px] border border-slate-200 bg-[#F9FAFB] cursor-pointer hover:bg-gray-100">
                 <input
                   type="radio"
                   name="status"
@@ -243,7 +243,7 @@ export const AddCostingModal: React.FC<AddCostingModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-full border border-[#9CA3AF] bg-white text-[#4D4D4D] font-medium hover:bg-gray-100 cursor-pointer"
+              className="px-4 py-2 rounded-full border border-slate-200 bg-white text-[#4D4D4D] font-medium hover:bg-gray-100 cursor-pointer"
             >
               Cancel
             </button>

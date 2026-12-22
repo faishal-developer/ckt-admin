@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -52,7 +52,7 @@ export function OrderPagination({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="h-8 px-2.5 rounded border border-gray-300 text-xs font-semibold bg-[#F9FAFB] cursor-pointer focus:outline-none focus:border-[#1877F2]"
+            className="h-8 px-2.5 rounded border border-slate-200 text-xs font-semibold bg-[#F9FAFB] cursor-pointer focus:outline-none focus:border-[#1877F2]"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -68,7 +68,7 @@ export function OrderPagination({
           type="button"
           disabled={currentPage === 1}
           onClick={() => onPageChange(currentPage - 1)}
-          className="h-8 px-3 rounded border border-gray-300 flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+          className="h-8 px-3 rounded border border-slate-200 flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           <span>Previous</span>
@@ -84,7 +84,7 @@ export function OrderPagination({
               className={`w-8 h-8 rounded font-bold transition-colors ${
                 currentPage === p
                   ? "bg-[#1877F2] text-white shadow-xs"
-                  : "border border-gray-300 hover:bg-gray-100 text-[#4D4D4D]"
+                  : "border border-slate-200 hover:bg-gray-100 text-[#4D4D4D]"
               }`}
             >
               {p}
@@ -101,7 +101,7 @@ export function OrderPagination({
           type="button"
           disabled={currentPage === totalPages || totalPages === 0}
           onClick={() => onPageChange(currentPage + 1)}
-          className="h-8 px-3 rounded border border-gray-300 flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+          className="h-8 px-3 rounded border border-slate-200 flex items-center gap-1 font-medium hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition-colors"
         >
           <span>Next</span>
           <ChevronRight className="w-3.5 h-3.5" />

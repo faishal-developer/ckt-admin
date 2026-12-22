@@ -1,5 +1,6 @@
 // admin/src/components/combos/builder/comboBuilderApi.ts
 import { ComboBuilderItem, ComboStatus, ComboDiscountType, ComboSummaryRecord } from "./types";
+import { comboAdminService } from "@/services/comboAdminService";
 
 export interface ComboSavePayload {
   title: string;
@@ -16,12 +17,7 @@ export interface ComboSavePayload {
 }
 
 export async function fetchExistingCombosApi(): Promise<ComboSummaryRecord[]> {
-  const res = await fetch("/api/admin/combos?limit=50");
-  const json = await res.json();
-  if (json.success && json.data?.items) {
-    return json.data.items;
-  }
-  return [];
+  return comboAdminService.listCombos({ limit: 50 }).items;
 }
 
 interface ServerApiItem {
@@ -46,11 +42,9 @@ export async function fetchComboDetailApi(comboId: string): Promise<{
   discountValue: number;
   items: ComboBuilderItem[];
 } | null> {
-  const res = await fetch(`/api/admin/combos/${comboId}`);
-  const json = await res.json();
-  if (!json.success || !json.data) return null;
+  const c = comboAdminService.getComboById(comboId);
+  if (!c) return null;
 
-  const c = json.data;
   const items: ComboBuilderItem[] = Array.isArray(c.items)
     ? (c.items as ServerApiItem[]).map((it) => ({
         id: it.id || `item-${it.productId}`,
@@ -85,20 +79,22 @@ export async function saveComboApi(
   comboId: string | undefined,
   payload: ComboSavePayload
 ): Promise<{ success: boolean; message: string; id?: string }> {
-  const endpoint = comboId
-    ? `/api/admin/combos/${comboId}`
-    : "/api/admin/combos";
-  const method = comboId ? "PATCH" : "POST";
-
-  const res = await fetch(endpoint, {
-    method,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const json = await res.json();
-  return {
-    success: Boolean(json.success),
-    message: json.message || (json.success ? "Saved successfully" : "Error"),
-    id: json.data?.id,
-  };
+  try {
+    const saved = comboId
+      ? comboAdminService.updateCombo(comboId, payload)
+      : comboAdminService.createCombo(payload);
+    if (!saved) {
+      return { success: false, message: "Combo not found." };
+    }
+    return {
+      success: true,
+      message: "Saved successfully",
+      id: saved.id,
+    };
+  } catch (err) {
+    return {
+      success: false,
+      message: err instanceof Error ? err.message : "Error",
+    };
+  }
 }

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
@@ -11,7 +11,7 @@ interface FreeShippingHeroProps {
 export const FreeShippingHero: React.FC<FreeShippingHeroProps> = ({ cards }) => {
   return (
     <div
-      className="w-full rounded-[10px] p-6 md:p-[24px_30px] shadow-sm text-white"
+      className="w-full rounded-[10px] px-4 sm:px-6 py-3.5 shadow-sm text-white"
       style={{
         background: "linear-gradient(135deg, #1877F2 0%, #822DFF 100%)",
       }}
@@ -50,14 +50,14 @@ export const FreeShippingHero: React.FC<FreeShippingHeroProps> = ({ cards }) => 
       </div>
 
       {/* 8 KPI Metric Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-3">
         {cards.map((card) => {
           const isUp = card.trendDirection === "up";
 
           return (
             <div
               key={card.id}
-              className="bg-white rounded-[5px] p-4 h-[78px] flex flex-col justify-between shadow-xs transition-transform hover:-translate-y-0.5 duration-150"
+              className="bg-white rounded-[5px] px-3.5 py-1.5 h-[56px] flex flex-col justify-between shadow-xs transition-transform hover:-translate-y-0.5 duration-150"
             >
               {/* Top Row: Label + Trend */}
               <div className="flex items-center justify-between">

@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/VariantPricingMatrix.tsx
+﻿// admin/src/components/products/add-product/VariantPricingMatrix.tsx
 "use client";
 
 import React from "react";
@@ -78,7 +78,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs">
+    <div className="bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs">
       <h2 className="text-base font-bold text-[#4D4D4D] mb-4">
         Product Description, Basic Price & Stock, and Quantity Price & Time
       </h2>
@@ -104,7 +104,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                 )
               }
               placeholder="e.g. 3000"
-              className="w-full h-[45px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors font-semibold"
+              className="w-full h-[45px] bg-white border border-slate-200 rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors font-semibold"
             />
           </div>
 
@@ -123,7 +123,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                 )
               }
               placeholder="e.g. 2500"
-              className="w-full h-[45px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-sm text-[#1877F2] focus:outline-none focus:border-[#1877F2] transition-colors font-bold"
+              className="w-full h-[45px] bg-white border border-slate-200 rounded-[5px] px-3 text-sm text-[#1877F2] focus:outline-none focus:border-[#1877F2] transition-colors font-bold"
             />
           </div>
 
@@ -142,7 +142,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                 )
               }
               placeholder="e.g. 150"
-              className="w-full h-[45px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+              className="w-full h-[45px] bg-white border border-slate-200 rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
             />
           </div>
 
@@ -155,7 +155,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
               value={sellerSku}
               onChange={(e) => onChangeField("sellerSku", e.target.value)}
               placeholder="e.g. CPBD-UNO-R3-01"
-              className="w-full h-[45px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+              className="w-full h-[45px] bg-white border border-slate-200 rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
             />
           </div>
         </div>
@@ -190,7 +190,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                   type="button"
                   onClick={handleAddVariantGroup}
                   title="Add Variant Row"
-                  className="w-[24px] h-[24px] rounded-[5px] bg-white border border-[#9CA3AF] flex items-center justify-center hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] text-[#4D4D4D] transition-colors cursor-pointer shadow-2xs"
+                  className="w-[24px] h-[24px] rounded-[5px] bg-white border border-slate-200 flex items-center justify-center hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] text-[#4D4D4D] transition-colors cursor-pointer shadow-2xs"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -218,7 +218,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                 {variants.map((v) => (
                   <div
                     key={v.id}
-                    className="p-3 bg-white rounded-[5px] border border-[#9CA3AF] flex items-center gap-3 relative shadow-2xs group"
+                    className="p-3 bg-white rounded-[5px] border border-slate-200 flex items-center gap-3 relative shadow-2xs group"
                   >
                     {/* Delete Variant Button */}
                     <button
@@ -231,12 +231,12 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                     </button>
 
                     {/* Attribute button 'A' */}
-                    <div className="w-[24px] h-[24px] rounded-[5px] bg-[#F1F4F7] border border-[#9CA3AF] flex items-center justify-center text-xs font-bold text-[#4D4D4D]">
+                    <div className="w-[24px] h-[24px] rounded-[5px] bg-[#F1F4F7] border border-slate-200 flex items-center justify-center text-xs font-bold text-[#4D4D4D]">
                       {v.attributeLabel}
                     </div>
 
                     {/* Variant Thumbnail Uploader (59x59) */}
-                    <label className="relative w-[59px] h-[59px] rounded-[5px] bg-[#E5E5E5] border border-[#9CA3AF] hover:border-[#1877F2] flex items-center justify-center cursor-pointer overflow-hidden shrink-0">
+                    <label className="relative w-[59px] h-[59px] rounded-[5px] bg-[#E5E5E5] border border-slate-200 hover:border-[#1877F2] flex items-center justify-center cursor-pointer overflow-hidden shrink-0">
                       {v.imageUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={v.imageUrl} alt="Variant" className="w-full h-full object-cover" />
@@ -255,7 +255,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                     </label>
 
                     {/* Variant Value Box (60x60) */}
-                    <div className="w-[60px] h-[60px] rounded-[5px] bg-white border border-[#9CA3AF] flex flex-col items-center justify-center p-1 shrink-0">
+                    <div className="w-[60px] h-[60px] rounded-[5px] bg-white border border-slate-200 flex flex-col items-center justify-center p-1 shrink-0">
                       <span className="text-[10px] text-[#9CA3AF]">Value</span>
                       <input
                         type="text"
@@ -298,7 +298,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                           onChange={(e) =>
                             handleUpdateTier(v.id, 1, "minQuantity", Number(e.target.value))
                           }
-                          className="w-[100px] h-[25px] rounded-[4px] bg-white border border-[#9CA3AF] text-center text-xs text-[#4D4D4D] focus:outline-none"
+                          className="w-[100px] h-[25px] rounded-[4px] bg-white border border-slate-200 text-center text-xs text-[#4D4D4D] focus:outline-none"
                         />
                         <input
                           type="number"
@@ -306,7 +306,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                           onChange={(e) =>
                             handleUpdateTier(v.id, 1, "discountPrice", Number(e.target.value))
                           }
-                          className="w-[100px] h-[25px] rounded-full bg-white border border-[#9CA3AF] text-center text-xs text-[#4D4D4D] focus:outline-none"
+                          className="w-[100px] h-[25px] rounded-full bg-white border border-slate-200 text-center text-xs text-[#4D4D4D] focus:outline-none"
                         />
                         <span className="text-[10px] text-[#9CA3AF]">Tier 2</span>
                       </div>
@@ -320,7 +320,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                           onChange={(e) =>
                             handleUpdateTier(v.id, 2, "minQuantity", Number(e.target.value))
                           }
-                          className="w-[100px] h-[25px] rounded-[4px] bg-white border border-[#9CA3AF] text-center text-xs text-[#4D4D4D] focus:outline-none"
+                          className="w-[100px] h-[25px] rounded-[4px] bg-white border border-slate-200 text-center text-xs text-[#4D4D4D] focus:outline-none"
                         />
                         <input
                           type="number"
@@ -328,7 +328,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                           onChange={(e) =>
                             handleUpdateTier(v.id, 2, "discountPrice", Number(e.target.value))
                           }
-                          className="w-[100px] h-[25px] rounded-full bg-white border border-[#9CA3AF] text-center text-xs text-[#4D4D4D] focus:outline-none"
+                          className="w-[100px] h-[25px] rounded-full bg-white border border-slate-200 text-center text-xs text-[#4D4D4D] focus:outline-none"
                         />
                         <span className="text-[10px] text-[#9CA3AF]">Tier 3</span>
                       </div>
@@ -345,7 +345,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                           value={v.startDate}
                           onChange={(e) => handleUpdateVariant(v.id, { startDate: e.target.value })}
                           placeholder="MM/DD/YYYY"
-                          className="w-[125px] h-[25px] bg-white border border-[#9CA3AF] rounded-[5px] px-2 text-[11px] text-[#4D4D4D] focus:outline-none"
+                          className="w-[125px] h-[25px] bg-white border border-slate-200 rounded-[5px] px-2 text-[11px] text-[#4D4D4D] focus:outline-none"
                         />
                         <span className="text-xs text-[#9CA3AF]">to</span>
                         <input
@@ -353,7 +353,7 @@ export const VariantPricingMatrix: React.FC<VariantPricingMatrixProps> = ({
                           value={v.endDate}
                           onChange={(e) => handleUpdateVariant(v.id, { endDate: e.target.value })}
                           placeholder="MM/DD/YYYY"
-                          className="w-[125px] h-[25px] bg-white border border-[#9CA3AF] rounded-[5px] px-2 text-[11px] text-[#4D4D4D] focus:outline-none"
+                          className="w-[125px] h-[25px] bg-white border border-slate-200 rounded-[5px] px-2 text-[11px] text-[#4D4D4D] focus:outline-none"
                         />
                       </div>
                     </div>

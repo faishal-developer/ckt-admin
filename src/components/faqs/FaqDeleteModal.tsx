@@ -1,4 +1,4 @@
-// admin/src/components/faqs/FaqDeleteModal.tsx
+﻿// admin/src/components/faqs/FaqDeleteModal.tsx
 'use client';
 
 import React from 'react';
@@ -63,7 +63,7 @@ export const FaqDeleteModal: React.FC<FaqDeleteModalProps> = ({
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-4 py-2 text-xs font-semibold rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold rounded-md border border-slate-200 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
           >
             Cancel
           </button>

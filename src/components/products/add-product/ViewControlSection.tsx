@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/ViewControlSection.tsx
+﻿// admin/src/components/products/add-product/ViewControlSection.tsx
 "use client";
 
 import React from "react";
@@ -53,7 +53,7 @@ export const ViewControlSection: React.FC<ViewControlSectionProps> = ({
   ];
 
   return (
-    <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs">
+    <div className="bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs">
       <h2 className="text-base font-bold text-[#4D4D4D] mb-4">View Control</h2>
 
       <div className="bg-[#F1F4F7] rounded-[5px] p-5 space-y-3">

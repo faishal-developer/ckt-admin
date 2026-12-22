@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { Check, X } from 'lucide-react';
@@ -137,7 +137,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                           Number(e.target.value)
                         )
                       }
-                      className="w-full bg-white px-2 py-1 border border-[#9CA3AF]/60 rounded text-[12px]"
+                      className="w-full bg-white px-2 py-1 border border-slate-200/60 rounded text-[12px]"
                     />
                   </div>
 
@@ -155,7 +155,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                           Number(e.target.value)
                         )
                       }
-                      className="w-full bg-white px-2 py-1 border border-[#9CA3AF]/60 rounded text-[12px]"
+                      className="w-full bg-white px-2 py-1 border border-slate-200/60 rounded text-[12px]"
                     />
                   </div>
 
@@ -170,7 +170,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                           Number(e.target.value)
                         )
                       }
-                      className="w-full bg-white px-2 py-1 border border-[#9CA3AF]/60 rounded text-[12px]"
+                      className="w-full bg-white px-2 py-1 border border-slate-200/60 rounded text-[12px]"
                     />
                   </div>
 
@@ -181,7 +181,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                       onChange={(e) =>
                         handleTierChange(idx, 'isActive', e.target.checked)
                       }
-                      className="rounded border-[#9CA3AF] text-[#1877F2] cursor-pointer"
+                      className="rounded border-slate-200 text-[#1877F2] cursor-pointer"
                     />
                   </div>
                 </div>
@@ -202,7 +202,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                   type="checkbox"
                   checked={tempRules.enableGlobally}
                   onChange={() => handleRuleToggle('enableGlobally')}
-                  className="rounded border-[#9CA3AF] text-[#1877F2] cursor-pointer"
+                  className="rounded border-slate-200 text-[#1877F2] cursor-pointer"
                 />
               </div>
 
@@ -219,7 +219,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                   type="checkbox"
                   checked={tempRules.excludeFlashSale}
                   onChange={() => handleRuleToggle('excludeFlashSale')}
-                  className="rounded border-[#9CA3AF] text-[#1877F2] cursor-pointer"
+                  className="rounded border-slate-200 text-[#1877F2] cursor-pointer"
                 />
               </div>
 
@@ -236,7 +236,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                   type="checkbox"
                   checked={tempRules.excludePackageBundle}
                   onChange={() => handleRuleToggle('excludePackageBundle')}
-                  className="rounded border-[#9CA3AF] text-[#1877F2] cursor-pointer"
+                  className="rounded border-slate-200 text-[#1877F2] cursor-pointer"
                 />
               </div>
 
@@ -253,7 +253,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                   type="checkbox"
                   checked={tempRules.excludePromoCoupon}
                   onChange={() => handleRuleToggle('excludePromoCoupon')}
-                  className="rounded border-[#9CA3AF] text-[#1877F2] cursor-pointer"
+                  className="rounded border-slate-200 text-[#1877F2] cursor-pointer"
                 />
               </div>
 
@@ -272,7 +272,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
                   onChange={() =>
                     handleRuleToggle('countPromotionalOrdersForUpgrade')
                   }
-                  className="rounded border-[#9CA3AF] text-[#1877F2] cursor-pointer"
+                  className="rounded border-slate-200 text-[#1877F2] cursor-pointer"
                 />
               </div>
             </div>
@@ -295,7 +295,7 @@ export const LoyaltyTierRulesModal: React.FC<LoyaltyTierRulesModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 rounded-[4px] border border-[#9CA3AF]/60 bg-white text-[#4D4D4D] font-medium hover:bg-gray-100 cursor-pointer"
+              className="px-4 py-1.5 rounded-[4px] border border-slate-200/60 bg-white text-[#4D4D4D] font-medium hover:bg-gray-100 cursor-pointer"
             >
               Cancel
             </button>

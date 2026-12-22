@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import {
@@ -35,12 +35,12 @@ export const ComboEngagementStrip: React.FC<ComboEngagementStripProps> = ({
     <div className="w-full min-h-[40px] bg-[#E2E8F0] rounded-t-[5px] px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 select-none">
       {/* Left: 30x30px white checkbox */}
       <div className="flex items-center gap-2">
-        <div className="w-[30px] h-[30px] rounded-[3px] bg-white border border-[#9CA3AF] flex items-center justify-center shrink-0 shadow-2xs">
+        <div className="w-[30px] h-[30px] rounded-[3px] bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs">
           <input
             type="checkbox"
             checked={isSelected}
             onChange={onToggleSelect}
-            className="w-4 h-4 rounded border-[#9CA3AF] text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
+            className="w-4 h-4 rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
             aria-label={`Select combo ${cId}`}
           />
         </div>

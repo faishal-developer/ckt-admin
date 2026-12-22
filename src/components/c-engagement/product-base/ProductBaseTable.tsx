@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Check, X, MessageSquare, Phone, Info } from "lucide-react";
@@ -33,13 +33,13 @@ export const ProductBaseTable: React.FC<ProductBaseTableProps> = ({
     <div className="w-full max-w-[1340px] mt-[48px] overflow-x-auto">
       <div className="min-w-[1200px]">
         {/* Table Header Bar */}
-        <div className="w-full h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[2px] px-1 flex items-center mb-2">
+        <div className="w-full h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-1 flex items-center mb-2">
           {/* 1. Checkbox Column */}
           <div className="w-[48px] shrink-0 flex items-center justify-center">
             <button
               type="button"
               onClick={onToggleSelectAll}
-              className={`w-[24px] h-[26px] bg-white border border-[#4D4D4D] rounded-[5px] flex items-center justify-center cursor-pointer transition-colors ${
+              className={`w-[24px] h-[26px] bg-white border border-slate-300 rounded-[5px] flex items-center justify-center cursor-pointer transition-colors ${
                 isAllSelected || isPartiallySelected ? "bg-[#1877F2] border-[#1877F2] text-white" : ""
               }`}
               aria-label="Select all products"
@@ -130,7 +130,7 @@ export const ProductBaseTable: React.FC<ProductBaseTableProps> = ({
       {/* Message/Call Details Modal */}
       {activeMessageItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-[8px] border border-[#9CA3AF] max-w-md w-full p-5 shadow-2xl space-y-4">
+          <div className="bg-white rounded-[8px] border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center">
@@ -194,7 +194,7 @@ export const ProductBaseTable: React.FC<ProductBaseTableProps> = ({
       {/* Action / Full Details Modal */}
       {activeActionItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <div className="bg-white rounded-[8px] border border-[#9CA3AF] max-w-lg w-full p-5 shadow-2xl space-y-4">
+          <div className="bg-white rounded-[8px] border border-slate-200 max-w-lg w-full p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center">

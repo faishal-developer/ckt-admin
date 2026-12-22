@@ -65,11 +65,11 @@ export const ProductAnalyticsPagination: React.FC<ProductAnalyticsPaginationProp
   const pageSizeOptions = [10, 20, 50];
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto mt-5 min-h-[60px] bg-[#E2EDF4] rounded-[5px] px-7 py-2.5 flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full max-w-[1080px] mx-auto min-h-[60px] bg-[#E2EDF4] rounded-[5px] px-7 py-2.5 flex flex-wrap items-center justify-between gap-4">
       {/* Left Controls */}
       <div className="flex items-center gap-3">
         {/* Selected Counter Box */}
-        <div className="w-[150px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] flex items-center justify-center text-[15px] font-bold text-[#808080] shadow-2xs">
+        <div className="w-[150px] h-[42px] bg-white border border-slate-200 rounded-[5px] flex items-center justify-center text-[15px] font-bold text-[#808080] shadow-2xs">
           {selectedCount} Select
         </div>
 
@@ -78,14 +78,14 @@ export const ProductAnalyticsPagination: React.FC<ProductAnalyticsPaginationProp
           <button
             type="button"
             onClick={() => setIsSizeDropdownOpen((prev) => !prev)}
-            className="w-[100px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] px-3.5 flex items-center justify-between text-[15px] font-bold text-[#808080] cursor-pointer shadow-2xs"
+            className="w-[100px] h-[42px] bg-white border border-slate-200 rounded-[5px] px-3.5 flex items-center justify-between text-[15px] font-bold text-[#808080] cursor-pointer shadow-2xs"
           >
             <span>{pageSize}</span>
             <ChevronDown className="w-[18px] h-[18px] text-[#808080]" />
           </button>
 
           {isSizeDropdownOpen && (
-            <div className="absolute top-[48px] left-0 w-full bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg py-1 z-30">
+            <div className="absolute top-[48px] left-0 w-full bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-30">
               {pageSizeOptions.map((size) => (
                 <button
                   key={size}
@@ -179,7 +179,7 @@ export const ProductAnalyticsPagination: React.FC<ProductAnalyticsPaginationProp
       {/* Right Controls */}
       <div className="flex items-center gap-3">
         {/* Current / Total Page Box */}
-        <div className="w-[100px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] flex items-center justify-center text-[15px] font-bold text-[#808080] shadow-2xs">
+        <div className="w-[100px] h-[42px] bg-white border border-slate-200 rounded-[5px] flex items-center justify-center text-[15px] font-bold text-[#808080] shadow-2xs">
           {currentPage}/{totalPages}
         </div>
 
@@ -197,7 +197,7 @@ export const ProductAnalyticsPagination: React.FC<ProductAnalyticsPaginationProp
             max={totalPages}
             value={goToInput}
             onChange={(e) => setGoToInput(e.target.value)}
-            className="w-[75px] h-[42px] bg-white border-[0.5px] border-[#9CA3AF] rounded-[5px] px-2 text-center font-bold text-[#4D4D4D] outline-hidden focus:border-[#1877F2] shadow-2xs"
+            className="w-[75px] h-[42px] bg-white border border-slate-200 rounded-[5px] px-2 text-center font-bold text-[#4D4D4D] outline-hidden focus:border-[#1877F2] shadow-2xs"
           />
         </form>
 

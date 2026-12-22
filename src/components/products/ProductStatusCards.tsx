@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -30,7 +30,7 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
   return (
     <div className="w-full flex flex-col xl:flex-row items-stretch xl:items-start justify-between gap-4">
       {/* Left/Main Panel (max-w-[1080px]) */}
-      <div className="w-full xl:max-w-[1080px] bg-white border border-[#9CA3AF] rounded-[5px] p-2.5 shadow-xs space-y-2.5">
+      <div className="w-full xl:max-w-[1080px] bg-white border border-slate-200 rounded-[5px] p-2.5 shadow-xs space-y-2.5">
         {/* Status KPI Filter Bar */}
         <div className="w-full bg-[#F9FAFB] rounded-[5px] p-2.5 flex items-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar">
           {/* 1. All Product (Default Active) */}
@@ -40,7 +40,7 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
             className={`w-[150px] h-[80px] rounded-[5px] p-3 flex flex-col justify-between shrink-0 transition-all text-left cursor-pointer ${
               activeTab === "ALL"
                 ? "bg-[#1877F2] text-white border border-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
             className={`w-[150px] h-[80px] rounded-[5px] p-3 flex flex-col justify-between shrink-0 transition-all text-left cursor-pointer ${
               activeTab === "ACTIVE"
                 ? "bg-[#1877F2] text-white border border-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
             className={`w-[150px] h-[80px] rounded-[5px] p-3 flex flex-col justify-between shrink-0 transition-all text-left cursor-pointer ${
               activeTab === "INACTIVE"
                 ? "bg-[#1877F2] text-white border border-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
             className={`w-[150px] h-[80px] rounded-[5px] p-3 flex flex-col justify-between shrink-0 transition-all text-left cursor-pointer ${
               activeTab === "DRAFT"
                 ? "bg-[#1877F2] text-white border border-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -124,7 +124,7 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
             className={`w-[150px] h-[80px] rounded-[5px] p-3 flex flex-col justify-between shrink-0 transition-all text-left cursor-pointer ${
               activeTab === "DELETE"
                 ? "bg-[#1877F2] text-white border border-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -145,7 +145,7 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
             className={`w-[150px] h-[80px] rounded-[5px] p-3 flex flex-col items-center justify-center shrink-0 transition-all text-center cursor-pointer ${
               activeTab === "VIEW_STOCK"
                 ? "bg-[#1877F2] text-white border border-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
             }`}
           >
             <span className={`text-[13px] font-semibold ${activeTab === "VIEW_STOCK" ? "text-white" : "text-[#4D4D4D]"}`}>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { AlertTriangle, X, Loader2 } from 'lucide-react';
@@ -121,7 +121,7 @@ export const CategorySafeDeleteModal: React.FC<CategorySafeDeleteModalProps> = (
                 setReassignToId(e.target.value);
                 setErrorMsg(null);
               }}
-              className="w-full h-[40px] px-3 bg-[#F9FAFB] border border-gray-300 rounded-[4px] text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-[40px] px-3 bg-[#F9FAFB] border border-slate-200 rounded-[4px] text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
             >
               <option value="">-- Select Target Category --</option>
               {validTargets.map((target) => (

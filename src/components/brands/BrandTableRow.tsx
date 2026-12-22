@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Check, Trash2, Eye, Pencil, Image as ImageIcon } from 'lucide-react';
@@ -60,7 +60,7 @@ export const BrandTableRow: React.FC<BrandTableRowProps> = ({
         <button
           type="button"
           onClick={() => onToggleSelect(brand.id)}
-          className={`w-[24.5px] h-[25.7px] rounded-[5px] border-[0.5px] border-[#4D4D4D] flex items-center justify-center transition-colors cursor-pointer ${
+          className={`w-[24.5px] h-[25.7px] rounded-[5px] border border-slate-200 flex items-center justify-center transition-colors cursor-pointer ${
             isSelected ? 'bg-[#1877F2] text-white border-[#1877F2]' : 'bg-white'
           }`}
           aria-label={`Select ${brand.name}`}
@@ -78,7 +78,7 @@ export const BrandTableRow: React.FC<BrandTableRowProps> = ({
 
       {/* 3. Logo Thumbnail (69px × 69px) */}
       <div className="w-[85px] shrink-0 flex items-center justify-center">
-        <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-[#4D4D4D] overflow-hidden flex items-center justify-center p-1">
+        <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-slate-300 overflow-hidden flex items-center justify-center p-1">
           {brand.logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -128,7 +128,7 @@ export const BrandTableRow: React.FC<BrandTableRowProps> = ({
         <button
           type="button"
           onClick={() => onToggleStatus(brand.id)}
-          className={`w-[74.5px] h-[29.5px] rounded-full bg-white border-[0.5px] border-[#4D4D4D] p-0.5 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
+          className={`w-[74.5px] h-[29.5px] rounded-full bg-white border border-slate-200 p-0.5 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
             brand.isActive ? 'justify-end' : 'justify-start'
           }`}
           aria-label={`Toggle status for ${brand.name}`}

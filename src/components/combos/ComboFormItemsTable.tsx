@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Image from "next/image";
@@ -112,7 +112,7 @@ export const ComboFormItemsTable: React.FC<ComboFormItemsTableProps> = ({
                     </td>
 
                     <td className="py-2.5 text-center">
-                      <div className="inline-flex items-center border border-[#9CA3AF] rounded-[4px] bg-white">
+                      <div className="inline-flex items-center border border-slate-200 rounded-[4px] bg-white">
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.productId, -1)}
@@ -167,7 +167,7 @@ export const ComboFormItemsTable: React.FC<ComboFormItemsTableProps> = ({
               value={catalogSearch}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search catalog products..."
-              className="w-full h-8 pl-3 pr-8 rounded-full border border-[#9CA3AF] bg-[#F9FAFB] text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-8 pl-3 pr-8 rounded-full border border-slate-200 bg-[#F9FAFB] text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
             />
             <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>

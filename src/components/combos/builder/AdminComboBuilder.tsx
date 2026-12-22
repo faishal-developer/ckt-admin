@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { Plus, AlertCircle, CheckCircle } from "lucide-react";
@@ -266,7 +266,7 @@ export const AdminComboBuilder: React.FC<AdminComboBuilderProps> = ({
   const existingItemIds = items.map((it) => it.productId);
 
   return (
-    <div className="w-full max-w-[1000px] mx-auto bg-white border border-gray-400 rounded-[5px] p-4 sm:p-6 space-y-6 shadow-sm">
+    <div className="w-full max-w-[1000px] mx-auto bg-white border border-slate-300 rounded-[5px] p-4 sm:p-6 space-y-6 shadow-sm">
       <ComboHeaderPill
         isEditMode={Boolean(selectedComboId)}
         activeComboTitle={title}
@@ -309,7 +309,7 @@ export const AdminComboBuilder: React.FC<AdminComboBuilderProps> = ({
         <button
           type="button"
           onClick={() => setIsSearchModalOpen(true)}
-          className="w-full max-w-[500px] h-[40px] rounded-[5px] bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold text-sm flex items-center justify-center gap-2 border border-gray-400 cursor-pointer shadow-xs transition-colors"
+          className="w-full max-w-[500px] h-[40px] rounded-[5px] bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold text-sm flex items-center justify-center gap-2 border border-slate-300 cursor-pointer shadow-xs transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add Product</span>
@@ -318,7 +318,7 @@ export const AdminComboBuilder: React.FC<AdminComboBuilderProps> = ({
 
       <div className="space-y-3.5">
         {computedItems.length === 0 ? (
-          <div className="py-12 border-2 border-dashed border-gray-300 rounded-[5px] text-center text-xs text-[#9CA3AF]">
+          <div className="py-12 border-2 border-dashed border-slate-200 rounded-[5px] text-center text-xs text-[#9CA3AF]">
             No products added to this combo yet. Click &quot;Add Product&quot; to build your bundle package.
           </div>
         ) : (

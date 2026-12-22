@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/CategoryTreeSelector.tsx
+﻿// admin/src/components/products/add-product/CategoryTreeSelector.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -59,7 +59,7 @@ export const CategoryTreeSelector: React.FC<CategoryTreeSelectorProps> = ({
         {/* Connector Line for Sub-nodes */}
         {node.level > 0 && (
           <div
-            className="absolute -left-3.5 top-2.5 w-3 h-2 border-l border-b border-[#4D4D4D] pointer-events-none"
+            className="absolute -left-3.5 top-2.5 w-3 h-2 border-l border-b border-slate-300 pointer-events-none"
             aria-hidden="true"
           />
         )}
@@ -90,7 +90,7 @@ export const CategoryTreeSelector: React.FC<CategoryTreeSelectorProps> = ({
               className={`w-[19px] h-[19px] rounded-[3px] border flex items-center justify-center shrink-0 transition-colors ${
                 isChecked
                   ? "bg-[#00CF83] border-[#00CF83] text-white"
-                  : "bg-[#F9FAFB] border-[#9CA3AF] hover:border-[#4D4D4D]"
+                  : "bg-[#F9FAFB] border-slate-200 hover:border-slate-300"
               }`}
             >
               {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -109,7 +109,7 @@ export const CategoryTreeSelector: React.FC<CategoryTreeSelectorProps> = ({
           {/* 4. Right-aligned quick-action/reorder square (19x19) */}
           <div
             title="Reorder/Quick View"
-            className="w-[19px] h-[19px] rounded-[3px] bg-[#F9FAFB] border border-[#9CA3AF] flex items-center justify-center shrink-0 text-[#9CA3AF] hover:text-[#4D4D4D] hover:border-[#4D4D4D]"
+            className="w-[19px] h-[19px] rounded-[3px] bg-[#F9FAFB] border border-slate-200 flex items-center justify-center shrink-0 text-[#9CA3AF] hover:text-[#4D4D4D] hover:border-slate-300"
           >
             <span className="text-[10px] leading-none font-bold">⋮⋮</span>
           </div>
@@ -117,7 +117,7 @@ export const CategoryTreeSelector: React.FC<CategoryTreeSelectorProps> = ({
 
         {/* Children Render */}
         {hasChildren && isExpanded && (
-          <div className="ml-5 pl-2 border-l border-dashed border-[#9CA3AF]/60 space-y-0.5">
+          <div className="ml-5 pl-2 border-l border-dashed border-slate-200/60 space-y-0.5">
             {node.children!.map((child) => renderCategoryNode(child))}
           </div>
         )}
@@ -138,7 +138,7 @@ export const CategoryTreeSelector: React.FC<CategoryTreeSelectorProps> = ({
               {selectedCategoryIds.length} Selected
             </span>
           </label>
-          <div className="h-[420px] bg-white border border-[#9CA3AF] rounded-[5px] p-3 overflow-y-auto space-y-1 custom-scrollbar shadow-2xs">
+          <div className="h-[420px] bg-white border border-slate-200 rounded-[5px] p-3 overflow-y-auto space-y-1 custom-scrollbar shadow-2xs">
             {MOCK_CATEGORY_TREE.map((rootNode) => renderCategoryNode(rootNode))}
           </div>
         </div>
@@ -146,7 +146,7 @@ export const CategoryTreeSelector: React.FC<CategoryTreeSelectorProps> = ({
         {/* Right Column (Select Main) */}
         <div className="w-full md:w-1/2 flex flex-col">
           <label className="text-xs font-semibold text-[#4D4D4D] mb-1.5">Select Main *</label>
-          <div className="h-[420px] bg-white border border-[#9CA3AF] rounded-[5px] p-4 flex flex-col justify-between overflow-y-auto shadow-2xs">
+          <div className="h-[420px] bg-white border border-slate-200 rounded-[5px] p-4 flex flex-col justify-between overflow-y-auto shadow-2xs">
             {selectedCategoryIds.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center p-6 text-[#9CA3AF]">
                 <FolderCheck className="w-12 h-12 stroke-[1.25] mb-2 text-[#9CA3AF]" />

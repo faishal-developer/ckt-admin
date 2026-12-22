@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import { QuickAlertTask } from "@/types/dashboard";
 import { MOCK_ALERT_TASKS } from "@/data/mockDashboardData";
 
@@ -8,16 +9,26 @@ interface DashboardHeaderProps {
   onAlertClick?: (task: QuickAlertTask) => void;
 }
 
+const ALERT_ROUTE_MAP: Record<string, { href: string; source: string }> = {
+  "today-task": {
+    href: "/dashboard/today-tasks",
+    source: "Admin defined",
+  },
+  "low-stock": {
+    href: "/dashboard/stock-report?status=low-stock",
+    source: "System alert",
+  },
+  "out-stock": {
+    href: "/dashboard/stock-report?status=stock-out",
+    source: "System warning",
+  },
+  "pick-list": {
+    href: "/dashboard/pick-list",
+    source: "System generated",
+  },
+};
+
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onAlertClick }) => {
-  const [activeAlertId, setActiveAlertId] = useState<string | null>(null);
-
-  const handleCardClick = (task: QuickAlertTask) => {
-    setActiveAlertId(activeAlertId === task.id ? null : task.id);
-    if (onAlertClick) {
-      onAlertClick(task);
-    }
-  };
-
   return (
     <div className="w-full min-h-[70px] bg-white rounded-[5px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
       {/* Left Date & Time Block */}
@@ -34,21 +45,26 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onAlertClick }
       {/* 4 Alert / Task Summary Cards */}
       <div className="flex-1 flex flex-wrap items-center justify-end gap-3.5">
         {MOCK_ALERT_TASKS.map((task) => {
-          const isActive = activeAlertId === task.id;
+          const meta = ALERT_ROUTE_MAP[task.id] || {
+            href: "/",
+            source: "System",
+          };
           return (
-            <button
+            <Link
               key={task.id}
-              type="button"
-              onClick={() => handleCardClick(task)}
-              className={`w-[200px] h-[50px] rounded-[5px] bg-[#F1F4F7] border-l-2 border-[#0C3B79] px-3.5 flex items-center justify-between transition-all duration-150 cursor-pointer hover:shadow-sm ${
-                isActive
-                  ? "ring-2 ring-[#1877F2] bg-[#E2EDF4]"
-                  : "hover:bg-[#E9EEF4]"
-              }`}
+              href={meta.href}
+              onClick={() => onAlertClick?.(task)}
+              title={`${task.label} (${meta.source})`}
+              className="w-[200px] h-[50px] rounded-[5px] bg-[#F1F4F7] border-l-2 border-[#0C3B79] px-3.5 flex items-center justify-between transition-all duration-150 cursor-pointer hover:shadow-sm hover:bg-[#E9EEF4]"
             >
-              <span className="text-xs font-semibold text-[#0C3B79] tracking-tight">
-                {task.label}
-              </span>
+              <div className="flex flex-col min-w-0 leading-tight">
+                <span className="text-xs font-semibold text-[#0C3B79] tracking-tight truncate">
+                  {task.label}
+                </span>
+                <span className="text-[10px] text-[#64748B] font-medium">
+                  {meta.source}
+                </span>
+              </div>
               <span
                 className={`${
                   task.width || "w-[35px]"
@@ -56,7 +72,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onAlertClick }
               >
                 {task.badge}
               </span>
-            </button>
+            </Link>
           );
         })}
       </div>

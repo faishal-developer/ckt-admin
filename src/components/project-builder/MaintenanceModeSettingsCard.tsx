@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, Copy, Eye, ShieldCheck, Wrench, X } from "lucide-react";
 import { MaintenanceScope, SiteMaintenanceConfig } from "./types";
+import { getAdminMaintenanceConfig, updateMaintenanceConfig } from "@/services/maintenanceService";
 
 export const MaintenanceModeSettingsCard: React.FC = () => {
   const [config, setConfig] = useState<SiteMaintenanceConfig | null>(null);
@@ -16,12 +17,7 @@ export const MaintenanceModeSettingsCard: React.FC = () => {
   };
 
   useEffect(() => {
-    fetch("/api/admin/project-builder/maintenance-mode")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d) setConfig(d);
-      })
-      .catch(() => {});
+    setConfig(getAdminMaintenanceConfig());
   }, []);
 
   if (!config) return null;
@@ -39,30 +35,23 @@ export const MaintenanceModeSettingsCard: React.FC = () => {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const res = await fetch("/api/admin/project-builder/maintenance-mode", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(config),
-      });
-      if (res.ok) {
-        const updated = await res.json();
-        setConfig(updated);
-        showToast(
-          updated.isMaintenanceMode
-            ? "Maintenance Mode ENABLED & cached cleared!"
-            : "Maintenance Mode settings saved!"
-        );
-      }
+      const updated = updateMaintenanceConfig(config);
+      setConfig(updated);
+      showToast(
+        updated.isMaintenanceMode
+          ? "Maintenance Mode ENABLED & cached cleared!"
+          : "Maintenance Mode settings saved!"
+      );
     } finally {
       setSaving(false);
     }
   };
 
   const inputCls =
-    "w-full h-[44px] px-3 rounded-[5px] bg-white border border-[#9CA3AF] text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]";
+    "w-full h-[44px] px-3 rounded-[5px] bg-white border border-slate-200 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]";
 
   return (
-    <div className="mt-6 bg-[#F9FAFB] border border-[#9CA3AF] rounded-[10px] p-5 flex flex-col gap-4">
+    <div className="mt-6 bg-[#F9FAFB] border border-slate-200 rounded-[10px] p-5 flex flex-col gap-4">
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 bg-[#1877F2] text-white px-4 py-2.5 rounded-[5px] shadow-lg text-xs font-bold flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" />
@@ -184,7 +173,7 @@ export const MaintenanceModeSettingsCard: React.FC = () => {
             rows={2}
             value={config.message}
             onChange={(e) => setConfig({ ...config, message: e.target.value })}
-            className="w-full p-3 rounded-[5px] bg-white border border-[#9CA3AF] text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+            className="w-full p-3 rounded-[5px] bg-white border border-slate-200 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
           />
         </div>
       </div>
@@ -225,7 +214,7 @@ export const MaintenanceModeSettingsCard: React.FC = () => {
                     .catch(() => {});
                   showToast("Bypass query param copied!");
                 }}
-                className="h-[44px] px-3 rounded-[5px] bg-white border border-[#9CA3AF] text-xs font-bold text-[#4D4D4D] flex items-center gap-1 cursor-pointer shrink-0"
+                className="h-[44px] px-3 rounded-[5px] bg-white border border-slate-200 text-xs font-bold text-[#4D4D4D] flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy</span>
@@ -251,7 +240,7 @@ export const MaintenanceModeSettingsCard: React.FC = () => {
         <button
           type="button"
           onClick={() => setPreviewOpen(true)}
-          className="h-[40px] px-4 rounded-[6px] bg-white border border-[#9CA3AF] hover:border-[#1877F2] text-xs font-bold text-[#4D4D4D] flex items-center gap-1.5 cursor-pointer"
+          className="h-[40px] px-4 rounded-[6px] bg-white border border-slate-200 hover:border-[#1877F2] text-xs font-bold text-[#4D4D4D] flex items-center gap-1.5 cursor-pointer"
         >
           <Eye className="w-4 h-4 text-[#1877F2]" />
           <span>Preview Maintenance Page</span>
@@ -269,7 +258,7 @@ export const MaintenanceModeSettingsCard: React.FC = () => {
       {/* Live Preview Modal */}
       {previewOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-[#F8FAFC] w-full max-w-[600px] rounded-[8px] border border-[#9CA3AF] shadow-2xl p-8 text-center relative flex flex-col items-center gap-4">
+          <div className="bg-[#F8FAFC] w-full max-w-[600px] rounded-[8px] border border-slate-200 shadow-2xl p-8 text-center relative flex flex-col items-center gap-4">
             <button
               type="button"
               onClick={() => setPreviewOpen(false)}

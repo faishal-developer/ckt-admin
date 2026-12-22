@@ -61,7 +61,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
   onOpenCreateModal,
 }) => {
   return (
-    <div className="w-full max-w-[1340px] mx-auto bg-white border border-[#9CA3AF] rounded-[5px] p-4 space-y-4">
+    <div className="w-full max-w-[1340px] mx-auto bg-white border border-slate-200 rounded-[5px] p-4 space-y-4">
       {/* Row 1: Search, Sort, Export & Create CTA */}
       <div className="flex items-center gap-3 flex-wrap">
         {/* Search Input Pill (max-w-[660px]) */}
@@ -71,7 +71,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search By Name, Number, ID, Keyword"
-            className="w-full h-full rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-10 text-xs font-medium text-[#4D4D4D] placeholder-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+            className="w-full h-full rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs font-medium text-[#4D4D4D] placeholder-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#1877F2] hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]"
           />
           <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#4D4D4D]">
             <Search className="w-4 h-4" />
@@ -83,7 +83,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
           <select
             value={sortBy}
             onChange={(e) => onSortByChange(e.target.value as FaqSortOption)}
-            className="w-full h-full rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-4 text-xs font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer"
+            className="w-full h-full rounded-full bg-[#F9FAFB] border border-slate-200 px-4 text-xs font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]"
           >
             {sortOptions.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -100,7 +100,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
         <button
           type="button"
           onClick={onExport}
-          className="w-[110px] h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="w-[110px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center gap-1.5 transition-colors cursor-pointer hover:border-[#1877F2]/70 focus-within:border-[#1877F2]"
         >
           <Download className="w-4 h-4 text-[#9CA3AF]" />
           <span>Export</span>
@@ -130,8 +130,8 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
               onClick={() => onStatusFilterChange(tab.id)}
               className={`w-[150px] h-[45px] shrink-0 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#1877F2] text-white border-[0.5px] border-[#9CA3AF] shadow-xs'
-                  : 'bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]'
+                  ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
+                  : 'bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]'
               }`}
             >
               <span>{tab.label}</span>
@@ -154,7 +154,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
           <select
             value={productId}
             onChange={(e) => onProductIdChange(e.target.value)}
-            className="w-full h-full rounded-full bg-[#1877F2] text-white border-[0.5px] border-[#4D4D4D] px-3.5 pr-8 text-xs font-semibold appearance-none focus:outline-none focus:ring-2 focus:ring-[#1877F2]/50 cursor-pointer"
+            className="w-full h-full rounded-full bg-[#1877F2] text-white border border-slate-200 px-3.5 pr-8 text-xs font-semibold appearance-none focus:outline-none focus:ring-2 focus:ring-[#1877F2]/50 cursor-pointer"
           >
             <option value="" className="bg-white text-[#4D4D4D]">
               All Product ({products.length})
@@ -182,7 +182,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
           className={`w-[180px] h-[35px] rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             questionVolume === 'MAX'
               ? 'bg-[#1877F2] text-white border border-[#1877F2] shadow-xs'
-              : 'bg-[#F9FAFB] text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-100'
+              : 'bg-[#F9FAFB] text-[#4D4D4D] border border-slate-200 hover:bg-gray-100'
           }`}
         >
           {questionVolume === 'MAX' && <Check className="w-3.5 h-3.5" />}
@@ -198,7 +198,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
           className={`w-[180px] h-[35px] rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             questionVolume === 'MIN'
               ? 'bg-[#1877F2] text-white border border-[#1877F2] shadow-xs'
-              : 'bg-[#F9FAFB] text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-100'
+              : 'bg-[#F9FAFB] text-[#4D4D4D] border border-slate-200 hover:bg-gray-100'
           }`}
         >
           {questionVolume === 'MIN' && <Check className="w-3.5 h-3.5" />}

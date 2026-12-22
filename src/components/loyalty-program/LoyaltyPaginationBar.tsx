@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -48,7 +48,7 @@ export const LoyaltyPaginationBar: React.FC<LoyaltyPaginationBarProps> = ({
                 onBulkExport();
               }
             }}
-            className="appearance-none pl-3 pr-7 py-1.5 bg-white text-[#4D4D4D] font-medium border border-[#9CA3AF]/60 rounded-[4px] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-[12px]"
+            className="appearance-none pl-3 pr-7 py-1.5 bg-white text-[#4D4D4D] font-medium border border-slate-200/60 rounded-[4px] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-[12px]"
           >
             <option value="">
               Bulk Actions {selectedCount > 0 ? `(${selectedCount})` : ''}
@@ -63,7 +63,7 @@ export const LoyaltyPaginationBar: React.FC<LoyaltyPaginationBarProps> = ({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="appearance-none pl-3 pr-7 py-1.5 bg-white text-[#4D4D4D] font-medium border border-[#9CA3AF]/60 rounded-[4px] cursor-pointer text-[12px]"
+            className="appearance-none pl-3 pr-7 py-1.5 bg-white text-[#4D4D4D] font-medium border border-slate-200/60 rounded-[4px] cursor-pointer text-[12px]"
           >
             <option value={10}>10 / Page</option>
             <option value={20}>20 / Page</option>
@@ -90,7 +90,7 @@ export const LoyaltyPaginationBar: React.FC<LoyaltyPaginationBarProps> = ({
         </button>
 
         {/* Current / Total Indicator Badge */}
-        <div className="bg-white px-2.5 py-1 rounded-[4px] font-mono text-[11.5px] font-semibold text-[#1877F2] border border-[#9CA3AF]/30">
+        <div className="bg-white px-2.5 py-1 rounded-[4px] font-mono text-[11.5px] font-semibold text-[#1877F2] border border-slate-200/30">
           {currentPage} / {Math.max(1, totalPages)}
         </div>
 
@@ -113,7 +113,7 @@ export const LoyaltyPaginationBar: React.FC<LoyaltyPaginationBarProps> = ({
             max={totalPages}
             value={jumpPage}
             onChange={(e) => setJumpPage(e.target.value)}
-            className="w-12 py-1 px-1.5 text-center text-[12px] bg-white border border-[#9CA3AF]/60 rounded-[4px] focus:outline-none focus:border-[#1877F2]"
+            className="w-12 py-1 px-1.5 text-center text-[12px] bg-white border border-slate-200/60 rounded-[4px] focus:outline-none focus:border-[#1877F2]"
             placeholder="1"
           />
           <button

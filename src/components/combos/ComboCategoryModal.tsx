@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, Plus, Edit2, Trash2, Check } from "lucide-react";
@@ -123,7 +123,7 @@ export const ComboCategoryModal: React.FC<ComboCategoryModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Raspberry Pi Starter Kits"
-                  className="w-full h-8 px-3 rounded-[4px] border border-[#9CA3AF] bg-white text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  className="w-full h-8 px-3 rounded-[4px] border border-slate-200 bg-white text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
                 />
               </div>
 
@@ -136,7 +136,7 @@ export const ComboCategoryModal: React.FC<ComboCategoryModalProps> = ({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Short description of bundles in this category"
-                  className="w-full h-8 px-3 rounded-[4px] border border-[#9CA3AF] bg-white text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  className="w-full h-8 px-3 rounded-[4px] border border-slate-200 bg-white text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
                 />
               </div>
 
@@ -144,7 +144,7 @@ export const ComboCategoryModal: React.FC<ComboCategoryModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCancelForm}
-                  className="h-7 px-3 rounded-[4px] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 cursor-pointer"
+                  className="h-7 px-3 rounded-[4px] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 cursor-pointer"
                 >
                   Cancel
                 </button>

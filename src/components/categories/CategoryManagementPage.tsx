@@ -7,6 +7,7 @@ import { CategoryTopActionHeader } from './CategoryTopActionHeader';
 import { CategoryFormPanel } from './CategoryFormPanel';
 import { CategorySafeDeleteModal } from './CategorySafeDeleteModal';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 
 interface CategoryManagementPageProps {
   initialCategoryId?: string;
@@ -58,45 +59,25 @@ export const CategoryManagementPage: React.FC<CategoryManagementPageProps> = ({
   };
 
   useEffect(() => {
-    let isMounted = true;
-    async function fetchInitialData() {
-      try {
-        const [treeRes, flatRes] = await Promise.all([
-          fetch('/api/admin/categories/tree'),
-          fetch('/api/admin/categories'),
-        ]);
+    try {
+      const loadedTree = CategoryAdminService.getHierarchyTree();
+      const { categories: loadedFlat } = CategoryAdminService.getAllCategories();
+      setTree(loadedTree);
+      setFlatCategories(loadedFlat);
 
-        if (treeRes.ok && flatRes.ok) {
-          const treeData = await treeRes.json();
-          const flatData = await flatRes.json();
-          if (isMounted) {
-            if (treeData.tree) setTree(treeData.tree);
-            if (flatData.categories) setFlatCategories(flatData.categories);
-
-            // If initialCategoryId was provided, select it
-            if (initialCategoryId && flatData.categories) {
-              const matched = flatData.categories.find(
-                (c: CategoryItem) => c.id === initialCategoryId
-              );
-              if (matched) {
-                setSelectedCategory(matched);
-                setIsCreateMode(false);
-              }
-            }
-          }
+      if (initialCategoryId && loadedFlat.length > 0) {
+        const matched = loadedFlat.find((c) => c.id === initialCategoryId);
+        if (matched) {
+          setSelectedCategory(matched);
+          setIsCreateMode(false);
         }
-      } catch (err) {
-        console.warn('Failed to load categories:', err);
-        if (isMounted) showToast('error', 'Failed to load category hierarchy.');
-      } finally {
-        if (isMounted) setIsLoading(false);
       }
+    } catch (err) {
+      console.warn('Failed to load categories:', err);
+      showToast('error', 'Failed to load category hierarchy.');
+    } finally {
+      setIsLoading(false);
     }
-
-    fetchInitialData();
-    return () => {
-      isMounted = false;
-    };
   }, [refreshToken, initialCategoryId]);
 
   // Action handlers
@@ -122,37 +103,22 @@ export const CategoryManagementPage: React.FC<CategoryManagementPageProps> = ({
     setIsSubmitting(true);
     try {
       const isEditing = Boolean(selectedCategory && !isCreateMode);
-      const url = isEditing
-        ? `/api/admin/categories/${selectedCategory!.id}`
-        : '/api/admin/categories';
-      const method = isEditing ? 'PATCH' : 'POST';
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-      if (!res.ok || (!data.success && !data.category)) {
-        throw new Error(data.message || 'Failed to save category.');
-      }
+      const savedCategory = isEditing
+        ? CategoryAdminService.updateCategory(selectedCategory!.id, formData)
+        : CategoryAdminService.createCategory(formData);
 
       showToast(
         'success',
         isEditing
-          ? `Category "${data.category?.name || formData.name}" updated successfully.`
-          : `Category "${data.category?.name || formData.name}" created successfully.`
+          ? `Category "${savedCategory.name || formData.name}" updated successfully.`
+          : `Category "${savedCategory.name || formData.name}" created successfully.`
       );
 
-      await refreshData();
+      refreshData();
 
-      // If created, select the newly created category for inspection
-      if (data.category) {
-        setSelectedCategory(data.category);
-        setIsCreateMode(false);
-        setParentForSubcategory(null);
-      }
+      setSelectedCategory(savedCategory);
+      setIsCreateMode(false);
+      setParentForSubcategory(null);
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'An error occurred.');
       throw err;
@@ -164,18 +130,12 @@ export const CategoryManagementPage: React.FC<CategoryManagementPageProps> = ({
   const handleExecuteDelete = async (categoryId: string, reassignToId?: string) => {
     setIsDeleting(true);
     try {
-      const url = reassignToId
-        ? `/api/admin/categories/${categoryId}?reassignToCategoryId=${encodeURIComponent(reassignToId)}`
-        : `/api/admin/categories/${categoryId}`;
-
-      const res = await fetch(url, { method: 'DELETE' });
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.message || 'Cannot delete category with dependent records.');
+      const result = CategoryAdminService.deleteCategory(categoryId, reassignToId);
+      if (!result.success) {
+        throw new Error(result.message || 'Cannot delete category with dependent records.');
       }
 
-      showToast('success', data.message || 'Category deleted successfully.');
+      showToast('success', result.message || 'Category deleted successfully.');
       if (selectedCategory?.id === categoryId) {
         handleResetToCreate();
       }

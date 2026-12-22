@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
@@ -14,6 +14,10 @@ import {
   SocialPlatformKey,
 } from "./types";
 import { MediaIconPicker } from "./MediaIconPicker";
+import {
+  createSocialLink,
+  updateSocialLink,
+} from "@/services/projectBuilderSocialService";
 
 interface AddEditSocialLinkModalProps {
   isOpen: boolean;
@@ -108,22 +112,16 @@ export const AddEditSocialLinkModal: React.FC<AddEditSocialLinkModalProps> = ({
         rawUrlOrHandle: rawUrlOrHandle.trim(),
         logoUrl,
         projectId: projectId || null,
-        placements: placements.length ? placements : ["footer"],
+        placements: placements.length ? placements : (["footer"] as SocialPlacement[]),
         serialNumber: Math.max(1, Number(serialNumber) || 1),
         isActive,
         openInNewTab: true,
       };
-      const url = editingLink
-        ? `/api/admin/project-builder/social-links/${editingLink.id}`
-        : "/api/admin/project-builder/social-links";
-      const res = await fetch(url, {
-        method: editingLink ? "PATCH" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) {
-        const d = await res.json();
-        throw new Error(d.error || "Failed to save social link");
+      if (editingLink) {
+        const updated = updateSocialLink(editingLink.id, payload);
+        if (!updated) throw new Error("Failed to save social link");
+      } else {
+        createSocialLink(payload);
       }
       await onSaved();
       onClose();
@@ -138,7 +136,7 @@ export const AddEditSocialLinkModal: React.FC<AddEditSocialLinkModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-[680px] rounded-[6px] border border-[#9CA3AF] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
+        className="bg-white w-full max-w-[680px] rounded-[6px] border border-slate-200 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
       >
         <div className="px-5 py-3.5 bg-[#F1F4F7] border-b border-[#E2E8F0] flex items-center justify-between">
           <h3 className="text-base font-bold text-[#1877F2]">
@@ -168,7 +166,7 @@ export const AddEditSocialLinkModal: React.FC<AddEditSocialLinkModalProps> = ({
               <select
                 value={platformKey}
                 onChange={(e) => handlePlatformChange(e.target.value as SocialPlatformKey)}
-                className="w-full h-[40px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D]"
+                className="w-full h-[40px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs font-semibold text-[#4D4D4D]"
               >
                 {SOCIAL_PLATFORM_PRESETS.map((p) => (
                   <option key={p.key} value={p.key}>
@@ -186,7 +184,7 @@ export const AddEditSocialLinkModal: React.FC<AddEditSocialLinkModalProps> = ({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full h-[40px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+                className="w-full h-[40px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
               />
             </div>
           </div>
@@ -201,7 +199,7 @@ export const AddEditSocialLinkModal: React.FC<AddEditSocialLinkModalProps> = ({
               value={rawUrlOrHandle}
               onChange={(e) => setRawUrlOrHandle(e.target.value)}
               placeholder={currentPreset.urlHint}
-              className="w-full h-[40px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+              className="w-full h-[40px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
             />
             {normalizedPreview && (
               <p className="text-[11px] text-[#1877F2] mt-1 truncate">
@@ -221,7 +219,7 @@ export const AddEditSocialLinkModal: React.FC<AddEditSocialLinkModalProps> = ({
                   <select
                     value={projectId}
                     onChange={(e) => setProjectId(e.target.value)}
-                    className="w-full h-[36px] px-2.5 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+                    className="w-full h-[36px] px-2.5 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
                   >
                     <option value="">Global (All Projects)</option>
                     {projects.map((p) => (
@@ -240,7 +238,7 @@ export const AddEditSocialLinkModal: React.FC<AddEditSocialLinkModalProps> = ({
                     min={1}
                     value={serialNumber}
                     onChange={(e) => setSerialNumber(Number(e.target.value))}
-                    className="w-full h-[36px] px-2.5 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+                    className="w-full h-[36px] px-2.5 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
                   />
                 </div>
               </div>

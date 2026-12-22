@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Search, ChevronDown, Download, Plus } from 'lucide-react';
 import { AttributeStatusFilter, AttributeSortOption } from './types';
-import { INITIAL_MOCK_CATEGORIES } from '../categories/mockCategories';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 import { CategoryItem } from '../categories/types';
 
 interface AttributeFilterBarProps {
@@ -39,7 +39,7 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
   onOpenAddModal,
   onExport,
 }) => {
-  const [categories, setCategories] = useState<CategoryItem[]>(INITIAL_MOCK_CATEGORIES);
+  const [categories, setCategories] = useState<CategoryItem[]>(() => CategoryAdminService.getAllCategories().categories);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
 
@@ -54,22 +54,10 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
   }, []);
 
   useEffect(() => {
-    let mounted = true;
-    async function loadCategories() {
-      try {
-        const res = await fetch('/api/admin/categories');
-        if (res.ok) {
-          const data = await res.json();
-          if (mounted && data.categories?.length > 0) {
-            setCategories(data.categories);
-          }
-        }
-      } catch {
-        // Fallback to INITIAL_MOCK_CATEGORIES
-      }
+    const { categories: loaded } = CategoryAdminService.getAllCategories();
+    if (loaded.length > 0) {
+      setCategories(loaded);
     }
-    loadCategories();
-    return () => { mounted = false; };
   }, []);
 
   const currentSortLabel =
@@ -78,11 +66,11 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
   return (
     <div className="space-y-4">
       {/* Top Filter & Status Card (max-w-[1080px]) */}
-      <div className="w-full max-w-[1080px] min-h-[155px] bg-white border border-[#9CA3AF] rounded-[5px] p-[10px] shadow-xs space-y-4">
+      <div className="w-full max-w-[1080px] min-h-[155px] bg-white border border-slate-200 rounded-[5px] p-[10px] shadow-xs space-y-4">
         {/* Row 1 — Search, Dropdowns & Export */}
         <div className="flex flex-col lg:flex-row items-center gap-[15px]">
           {/* 1. Search Input */}
-          <div className="w-full lg:w-[515px] h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors">
+          <div className="w-full lg:w-[515px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
             <input
               type="text"
               value={searchQuery}
@@ -94,7 +82,7 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
           </div>
 
           {/* 2. Category Filter Select */}
-          <div className="w-full sm:w-[200px] h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-3 flex items-center justify-between relative cursor-pointer">
+          <div className="w-full sm:w-[200px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-3 flex items-center justify-between relative cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
             <select
               value={selectedCategoryId}
               onChange={(e) => onCategoryChange(e.target.value)}
@@ -115,14 +103,14 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
             <button
               type="button"
               onClick={() => setIsSortOpen(!isSortOpen)}
-              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-4 flex items-center justify-between text-xs sm:text-sm text-[#4D4D4D] font-medium hover:border-[#1877F2] transition-colors cursor-pointer"
+              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between text-xs sm:text-sm text-[#4D4D4D] font-medium hover:border-[#1877F2] transition-colors cursor-pointer"
             >
               <span className="truncate">{currentSortLabel}</span>
               <ChevronDown className="w-4 h-4 text-[#4D4D4D] shrink-0 ml-1" />
             </button>
 
             {isSortOpen && (
-              <div className="absolute top-[44px] left-0 w-full bg-white border border-[#9CA3AF] rounded-[8px] shadow-lg py-1 z-30">
+              <div className="absolute top-[44px] left-0 w-full bg-white border border-slate-200 rounded-[8px] shadow-lg py-1 z-30">
                 {SORT_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
@@ -131,11 +119,10 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
                       onSortChange(opt.value);
                       setIsSortOpen(false);
                     }}
-                    className={`w-full text-left px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${
-                      sortBy === opt.value
-                        ? 'bg-blue-50 text-[#1877F2] font-bold'
-                        : 'text-[#4D4D4D] hover:bg-gray-50'
-                    }`}
+                    className={`w-full text-left px-4 py-2 text-xs sm:text-sm transition-colors cursor-pointer ${sortBy === opt.value
+                      ? 'bg-blue-50 text-[#1877F2] font-bold'
+                      : 'text-[#4D4D4D] hover:bg-gray-50'
+                      }`}
                   >
                     {opt.label}
                   </button>
@@ -148,7 +135,7 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
           <button
             type="button"
             onClick={onExport}
-            className="w-full sm:w-[100px] h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-3 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-[#4D4D4D] hover:bg-gray-100 hover:border-[#1877F2] transition-colors cursor-pointer"
+            className="w-full sm:w-[100px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-3 flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-[#4D4D4D] hover:bg-gray-100 hover:border-[#1877F2] transition-colors cursor-pointer"
           >
             <span>Export</span>
             <Download className="w-4 h-4 text-[#4D4D4D]" />
@@ -161,11 +148,10 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('all')}
-            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
-              statusFilter === 'all'
-                ? 'bg-[#1877F2] text-white border-[0.5px] border-[#9CA3AF] shadow-xs'
-                : 'bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-50'
-            }`}
+            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${statusFilter === 'all'
+              ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
+              : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50'
+              }`}
           >
             All Attribute
           </button>
@@ -174,11 +160,10 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('active')}
-            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
-              statusFilter === 'active'
-                ? 'bg-[#1877F2] text-white border-[0.5px] border-[#9CA3AF] shadow-xs'
-                : 'bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-50'
-            }`}
+            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${statusFilter === 'active'
+              ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
+              : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50'
+              }`}
           >
             Active
           </button>
@@ -187,11 +172,10 @@ export const AttributeFilterBar: React.FC<AttributeFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('inactive')}
-            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
-              statusFilter === 'inactive'
-                ? 'bg-[#1877F2] text-white border-[0.5px] border-[#9CA3AF] shadow-xs'
-                : 'bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-50'
-            }`}
+            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${statusFilter === 'inactive'
+              ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
+              : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50'
+              }`}
           >
             In-Active
           </button>

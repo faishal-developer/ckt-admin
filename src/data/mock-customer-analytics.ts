@@ -53,6 +53,15 @@ export const MOCK_WEEKLY_TIME_SERIES: CustomerTimeGraphPoint[] = [
   { timestamp: "Fri", totalView: 3800, totalOrder: 490, totalOrderValue: 588000 },
 ];
 
+export const MOCK_HOURLY_TIME_SERIES: CustomerTimeGraphPoint[] = [
+  { timestamp: "10m", totalView: 180, totalOrder: 18, totalOrderValue: 21600 },
+  { timestamp: "20m", totalView: 240, totalOrder: 24, totalOrderValue: 28800 },
+  { timestamp: "30m", totalView: 310, totalOrder: 32, totalOrderValue: 38400 },
+  { timestamp: "40m", totalView: 275, totalOrder: 27, totalOrderValue: 32400 },
+  { timestamp: "50m", totalView: 360, totalOrder: 39, totalOrderValue: 46800 },
+  { timestamp: "Now", totalView: 410, totalOrder: 45, totalOrderValue: 54000 },
+];
+
 export const MOCK_MONTHLY_TIME_SERIES: CustomerTimeGraphPoint[] = [
   { timestamp: "01 Nov", totalView: 1200, totalOrder: 140, totalOrderValue: 168000 },
   { timestamp: "04 Nov", totalView: 1450, totalOrder: 180, totalOrderValue: 216000 },

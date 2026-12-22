@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef, useState } from 'react';
 import { Image as ImageIcon, Trash2, Eye, X } from 'lucide-react';
@@ -100,7 +100,7 @@ export const CategoryMediaCard: React.FC<CategoryMediaCardProps> = ({
               {/* 50x50 Preview Box */}
               <div
                 onClick={() => hasImage && setPreviewModalUrl(slot.value)}
-                className={`w-[50px] h-[50px] rounded-[5px] bg-[#F2F2F2] border border-[#9CA3AF] flex items-center justify-center overflow-hidden relative select-none ${
+                className={`w-[50px] h-[50px] rounded-[5px] bg-[#F2F2F2] border border-slate-200 flex items-center justify-center overflow-hidden relative select-none ${
                   hasImage ? 'cursor-pointer hover:ring-2 hover:ring-[#1877F2]' : 'cursor-default'
                 }`}
                 title={hasImage ? 'Click to inspect full image' : 'No image uploaded'}
@@ -136,7 +136,7 @@ export const CategoryMediaCard: React.FC<CategoryMediaCardProps> = ({
                   <button
                     type="button"
                     onClick={() => inputRef.current?.click()}
-                    className="w-[100px] h-[30px] rounded-[5px] bg-[#F2F2F2] hover:bg-gray-200 text-xs font-medium text-[#4D4D4D] border border-gray-300 transition-colors shadow-sm active:scale-95 flex items-center justify-center"
+                    className="w-[100px] h-[30px] rounded-[5px] bg-[#F2F2F2] hover:bg-gray-200 text-xs font-medium text-[#4D4D4D] border border-slate-200 transition-colors shadow-sm active:scale-95 flex items-center justify-center"
                   >
                     Browse
                   </button>

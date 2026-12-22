@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { FlashSaleSummaryTotals } from "./types";
@@ -55,7 +55,7 @@ export const FlashSaleSummaryFooter: React.FC<FlashSaleSummaryFooterProps> = ({
       </div>
 
       {/* 1px Horizontal Divider */}
-      <div className="border-t border-[#4D4D4D]/40 my-2.5" />
+      <div className="border-t border-slate-300/40 my-2.5" />
 
       {/* Bottom Metric Boxes Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 items-center">

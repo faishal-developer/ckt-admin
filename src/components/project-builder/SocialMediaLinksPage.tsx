@@ -6,6 +6,16 @@ import { CheckCircle2, Download, Plus, Search } from "lucide-react";
 import { BuildProject, ProjectSocialLink } from "./types";
 import { AddEditSocialLinkModal } from "./AddEditSocialLinkModal";
 import { SocialLinksTable } from "./SocialLinksTable";
+import { getProjects } from "@/services/projectBuilderService";
+import {
+  bulkActionSocialLinks,
+  createSocialLink,
+  deleteSocialLink,
+  exportSocialLinksCsv,
+  getSocialLinks,
+  updateSocialLink,
+} from "@/services/projectBuilderSocialService";
+import { downloadCsvFile } from "@/lib/downloadCsv";
 
 export const SocialMediaLinksPage: React.FC = () => {
   const searchParams = useSearchParams();
@@ -35,25 +45,17 @@ export const SocialMediaLinksPage: React.FC = () => {
   }, [searchQuery]);
 
   const fetchProjects = useCallback(async () => {
-    const res = await fetch("/api/admin/project-builder/projects");
-    if (res.ok) {
-      const d = await res.json();
-      setProjects(d.projects ?? []);
-    }
+    setProjects(getProjects(true) ?? []);
   }, []);
 
   const fetchLinks = useCallback(async () => {
     setLoading(true);
     try {
-      const qs = new URLSearchParams({
+      const d = getSocialLinks({
         search: debouncedSearch,
         projectId: scopeFilter,
       });
-      const res = await fetch(`/api/admin/project-builder/social-links?${qs}`);
-      if (res.ok) {
-        const d = await res.json();
-        setLinks(d.items ?? []);
-      }
+      setLinks(d ?? []);
     } finally {
       setLoading(false);
     }
@@ -70,19 +72,11 @@ export const SocialMediaLinksPage: React.FC = () => {
   const handleToggleStatus = async (link: ProjectSocialLink) => {
     const next = !link.isActive;
     setLinks((prev) => prev.map((l) => (l.id === link.id ? { ...l, isActive: next } : l)));
-    await fetch(`/api/admin/project-builder/social-links/${link.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isActive: next }),
-    });
+    updateSocialLink(link.id, { isActive: next });
   };
 
   const handleCommitSn = async (link: ProjectSocialLink, nextSn: number) => {
-    await fetch(`/api/admin/project-builder/social-links/${link.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ serialNumber: nextSn }),
-    });
+    updateSocialLink(link.id, { serialNumber: nextSn });
     fetchLinks();
   };
 
@@ -91,11 +85,7 @@ export const SocialMediaLinksPage: React.FC = () => {
     if (action === "delete" && !window.confirm(`Delete ${selectedIds.length} selected link(s)?`)) {
       return;
     }
-    await fetch("/api/admin/project-builder/social-links/bulk-action", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: selectedIds, action }),
-    });
+    bulkActionSocialLinks(selectedIds, action);
     setSelectedIds([]);
     fetchLinks();
     showToast(`Bulk ${action} completed.`);
@@ -103,23 +93,19 @@ export const SocialMediaLinksPage: React.FC = () => {
 
   const handleDeleteSingle = async (link: ProjectSocialLink) => {
     if (!window.confirm(`Delete "${link.name}"?`)) return;
-    await fetch(`/api/admin/project-builder/social-links/${link.id}`, { method: "DELETE" });
+    deleteSocialLink(link.id);
     fetchLinks();
   };
 
   const handleDuplicate = async (link: ProjectSocialLink) => {
-    await fetch("/api/admin/project-builder/social-links", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        projectId: link.projectId,
-        platformKey: link.platformKey,
-        name: `${link.name} (Copy)`,
-        rawUrlOrHandle: link.rawHandleOrNumber || link.url,
-        logoUrl: link.logoUrl,
-        placements: link.placements,
-        isActive: false,
-      }),
+    createSocialLink({
+      projectId: link.projectId,
+      platformKey: link.platformKey,
+      name: `${link.name} (Copy)`,
+      rawUrlOrHandle: link.rawHandleOrNumber || link.url,
+      logoUrl: link.logoUrl,
+      placements: link.placements,
+      isActive: false,
     });
     fetchLinks();
     showToast("Link duplicated.");
@@ -141,7 +127,7 @@ export const SocialMediaLinksPage: React.FC = () => {
           <select
             value={scopeFilter}
             onChange={(e) => setScopeFilter(e.target.value)}
-            className="h-[40px] px-3 rounded-[5px] bg-[#F9FAFB] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D]"
+            className="h-[40px] px-3 rounded-[5px] bg-[#F9FAFB] border border-slate-200 text-xs font-semibold text-[#4D4D4D]"
           >
             <option value="">All Scopes (Global + Projects)</option>
             <option value="global">Global Storefront Only</option>
@@ -155,7 +141,7 @@ export const SocialMediaLinksPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setModalState({ isOpen: true, editing: null })}
-            className="w-full sm:w-[300px] h-[40px] rounded-[5px] bg-[#F1F4F7] border-[0.5px] border-[#9CA3AF] hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full sm:w-[300px] h-[40px] rounded-[5px] bg-[#F1F4F7] border border-slate-200 hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add new Link</span>
@@ -164,14 +150,14 @@ export const SocialMediaLinksPage: React.FC = () => {
       </div>
 
       {/* Search, Bulk Action & Export Toolbar */}
-      <div className="w-full min-h-[70px] bg-white border border-[#9CA3AF] rounded-[5px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="w-full min-h-[70px] bg-white border border-slate-200 rounded-[5px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="relative w-full max-w-[660px]">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search By Name, Number, ID, Keyword"
-            className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-10 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2]"
+            className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] hover:border-[#1877F2]/70 transition-colors"
           />
           <Search className="w-4 h-4 text-[#4D4D4D] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -208,13 +194,14 @@ export const SocialMediaLinksPage: React.FC = () => {
 
           <button
             type="button"
-            onClick={() =>
-              window.open(
-                `/api/admin/project-builder/social-links/export?search=${encodeURIComponent(debouncedSearch)}&projectId=${encodeURIComponent(scopeFilter)}`,
-                "_blank"
-              )
-            }
-            className="w-[110px] h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] hover:border-[#1877F2] text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer"
+            onClick={() => {
+              const csv = exportSocialLinksCsv({
+                search: debouncedSearch,
+                projectId: scopeFilter,
+              });
+              downloadCsvFile("social-links.csv", csv);
+            }}
+            className="w-[110px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 hover:border-[#1877F2] text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>Export</span>
             <Download className="w-3.5 h-3.5" />
@@ -239,7 +226,7 @@ export const SocialMediaLinksPage: React.FC = () => {
         onToggleStatus={handleToggleStatus}
         onCommitSn={handleCommitSn}
         onCopyUrl={(url) => {
-          navigator.clipboard?.writeText(url).catch(() => {});
+          navigator.clipboard?.writeText(url).catch(() => { });
           showToast("Link copied to clipboard!");
         }}
         onEdit={(link) => setModalState({ isOpen: true, editing: link })}

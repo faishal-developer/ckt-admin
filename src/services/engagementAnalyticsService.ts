@@ -276,6 +276,15 @@ export const MOCK_ENGAGEMENT_COHORTS: EngagementCustomerCohort[] = [
   },
 ];
 
+const HOURLY_SERIES_DATA: EngagementSplinePoint[] = [
+  { label: "10m", uniqueVisitor: 22, totalOrder: 6, loveLikeCount: 14 },
+  { label: "20m", uniqueVisitor: 34, totalOrder: 9, loveLikeCount: 19 },
+  { label: "30m", uniqueVisitor: 41, totalOrder: 12, loveLikeCount: 26 },
+  { label: "40m", uniqueVisitor: 38, totalOrder: 10, loveLikeCount: 23 },
+  { label: "50m", uniqueVisitor: 49, totalOrder: 15, loveLikeCount: 31 },
+  { label: "Now", uniqueVisitor: 56, totalOrder: 18, loveLikeCount: 37 },
+];
+
 export function getEngagementTimeSeries(
   timeframe: EngagementTimeframe,
   filterTab: EngagementFilterTabId = "time-graph"
@@ -289,11 +298,8 @@ export function getEngagementTimeSeries(
       baseData = WEEKLY_SERIES_DATA;
       break;
     case "Monthly":
-      baseData = MONTHLY_SERIES_DATA;
-      break;
-    case "Yearly":
     default:
-      baseData = YEARLY_SERIES_DATA;
+      baseData = MONTHLY_SERIES_DATA;
       break;
   }
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Check, Search, X } from "lucide-react";
 import { CatalogProductOption } from "./types";
+import { getCatalogProducts } from "@/services/projectBuilderSlotService";
 
 interface AssignProductsModalProps {
   isOpen: boolean;
@@ -28,19 +29,9 @@ export const AssignProductsModal: React.FC<AssignProductsModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     setSelectedIds([]);
-    const timer = setTimeout(async () => {
-      setLoading(true);
-      try {
-        const res = await fetch(
-          `/api/admin/project-builder/catalog-products?search=${encodeURIComponent(search)}`
-        );
-        const data = await res.json();
-        setCatalog(data.products ?? []);
-      } finally {
-        setLoading(false);
-      }
-    }, 200);
-    return () => clearTimeout(timer);
+    setLoading(true);
+    setCatalog(getCatalogProducts(search));
+    setLoading(false);
   }, [isOpen, search]);
 
   if (!isOpen) return null;
@@ -64,7 +55,7 @@ export const AssignProductsModal: React.FC<AssignProductsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-      <div className="bg-white w-full max-w-[720px] rounded-[6px] border border-[#9CA3AF] shadow-xl flex flex-col max-h-[85vh] overflow-hidden">
+      <div className="bg-white w-full max-w-[720px] rounded-[6px] border border-slate-200 shadow-xl flex flex-col max-h-[85vh] overflow-hidden">
         {/* Header */}
         <div className="px-5 py-3.5 bg-[#F1F4F7] border-b border-[#E2E8F0] flex items-center justify-between">
           <div>
@@ -92,7 +83,7 @@ export const AssignProductsModal: React.FC<AssignProductsModalProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search catalog by product name, SKU, #P-ID, or category..."
-              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-10 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] hover:border-[#1877F2]/70 transition-colors"
             />
             <Search className="w-4 h-4 text-[#9CA3AF] absolute right-3.5 top-1/2 -translate-y-1/2" />
           </div>
@@ -126,7 +117,7 @@ export const AssignProductsModal: React.FC<AssignProductsModalProps> = ({
                     className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${
                       alreadyLinked || isChecked
                         ? "bg-[#1877F2] border-[#1877F2] text-white"
-                        : "border-[#9CA3AF] bg-white"
+                        : "border-slate-200 bg-white"
                     }`}
                   >
                     {(alreadyLinked || isChecked) && <Check className="w-3.5 h-3.5" />}
@@ -147,7 +138,7 @@ export const AssignProductsModal: React.FC<AssignProductsModalProps> = ({
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-xs font-bold text-[#4D4D4D]">{p.salePrice} ৳</p>
+                    <p className="text-xs font-bold text-[#4D4D4D]">{p.salePrice} ?</p>
                     <p className={`text-[11px] font-semibold ${p.stockQty > 0 ? "text-[#25D366]" : "text-[#FF3300]"}`}>
                       {alreadyLinked ? "Linked" : `Stock: ${p.stockQty}`}
                     </p>
@@ -167,7 +158,7 @@ export const AssignProductsModal: React.FC<AssignProductsModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-[38px] px-5 rounded-full bg-white border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] cursor-pointer"
+              className="h-[38px] px-5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#4D4D4D] cursor-pointer"
             >
               Cancel
             </button>

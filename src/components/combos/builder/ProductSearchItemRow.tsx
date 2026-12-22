@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Image from "next/image";
@@ -27,7 +27,7 @@ export const ProductSearchItemRow: React.FC<ProductSearchItemRowProps> = ({
       className={`border rounded-[6px] p-3 transition-colors ${
         isSelected
           ? "border-[#1877F2] bg-blue-50/20"
-          : "border-gray-200 bg-white hover:border-gray-300"
+          : "border-gray-200 bg-white hover:border-slate-200"
       }`}
     >
       <div className="flex items-start justify-between gap-3">

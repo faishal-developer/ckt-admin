@@ -16,6 +16,7 @@ import { ProofLightboxModal } from "./ProofLightboxModal";
 import { LogManualPaymentModal } from "./LogManualPaymentModal";
 import { BulkActionBar } from "./BulkActionBar";
 import { exportTransactionsToCsv } from "./exportUtils";
+import { TablePaginationFooter } from "@/components/dashboard/TablePaginationFooter";
 
 export const TransactionManagementContent: React.FC = () => {
   const [transactions, setTransactions] = useState<TransactionRecord[]>(INITIAL_TRANSACTIONS);
@@ -24,6 +25,8 @@ export const TransactionManagementContent: React.FC = () => {
   const [activeChannel, setActiveChannel] = useState<ChannelTabId>("all");
   const [activeStatus, setActiveStatus] = useState<VerificationStatus | "all">("all");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(10);
 
   // Modals state
   const [auditModalTx, setAuditModalTx] = useState<TransactionRecord | null>(null);
@@ -97,12 +100,26 @@ export const TransactionManagementContent: React.FC = () => {
     return result;
   }, [transactionsWithDuplicates, activeChannel, activeStatus, searchTerm, sortBy]);
 
+  // Pagination calculations
+  const totalRecords = filteredTransactions.length;
+  const totalPages = Math.max(1, Math.ceil(totalRecords / pageSize));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+
+  const paginatedTransactions = useMemo(() => {
+    const start = (safeCurrentPage - 1) * pageSize;
+    return filteredTransactions.slice(start, start + pageSize);
+  }, [filteredTransactions, safeCurrentPage, pageSize]);
+
   // Handlers for Selection
   const handleToggleSelectAll = () => {
-    if (selectedIds.length === filteredTransactions.length) {
-      setSelectedIds([]);
+    const visibleIds = paginatedTransactions.map((t) => t.id);
+    const allVisibleSelected =
+      visibleIds.length > 0 && visibleIds.every((id) => selectedIds.includes(id));
+
+    if (allVisibleSelected) {
+      setSelectedIds((prev) => prev.filter((id) => !visibleIds.includes(id)));
     } else {
-      setSelectedIds(filteredTransactions.map((t) => t.id));
+      setSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
     }
   };
 
@@ -172,6 +189,7 @@ export const TransactionManagementContent: React.FC = () => {
     } else if (status) {
       setActiveStatus((prev) => (prev === status ? "all" : status));
     }
+    setCurrentPage(1);
   };
 
   // Bulk Actions
@@ -209,13 +227,17 @@ export const TransactionManagementContent: React.FC = () => {
       {/* 2. Search, Filter & Channel Tabs Panel */}
       <TransactionFilterBar
         searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
+        onSearchChange={(term) => {
+          setSearchTerm(term);
+          setCurrentPage(1);
+        }}
         sortBy={sortBy}
         onSortChange={setSortBy}
         activeChannel={activeChannel}
         onChannelChange={(ch) => {
           setActiveChannel(ch);
           setActiveStatus("all");
+          setCurrentPage(1);
         }}
         onExport={() => exportTransactionsToCsv(filteredTransactions)}
         onOpenLogManual={() => setIsLogManualOpen(true)}
@@ -223,13 +245,30 @@ export const TransactionManagementContent: React.FC = () => {
 
       {/* 3. Transactions Data Table */}
       <TransactionTable
-        transactions={filteredTransactions}
+        transactions={paginatedTransactions}
         selectedIds={selectedIds}
         onToggleSelectAll={handleToggleSelectAll}
         onToggleSelectOne={handleToggleSelectOne}
         onStatusChange={handleStatusChange}
         onOpenAudit={handleOpenAudit}
         onOpenProof={handleOpenProof}
+      />
+
+      {/* 3b. Common Pagination Footer */}
+      <TablePaginationFooter
+        selectedCount={selectedIds.length}
+        currentPage={safeCurrentPage}
+        totalPages={totalPages}
+        pageSize={pageSize}
+        totalRecords={totalRecords}
+        onPageChange={(page) =>
+          setCurrentPage(Math.min(Math.max(1, page), totalPages))
+        }
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setCurrentPage(1);
+        }}
+        onExportClick={() => exportTransactionsToCsv(filteredTransactions)}
       />
 
       {/* 4. Transaction Verification & Audit Modal */}

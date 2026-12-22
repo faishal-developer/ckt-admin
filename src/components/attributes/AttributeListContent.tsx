@@ -15,6 +15,8 @@ import {
   AttributePaginationMeta,
 } from './types';
 import { INITIAL_MOCK_ATTRIBUTES } from './mockAttributes';
+import { AttributeAdminService } from '@/services/attributeAdminService';
+import { downloadCsvFile } from '@/lib/downloadCsv';
 
 export const AttributeListContent: React.FC = () => {
   const [attributes, setAttributes] = useState<AttributeItem[]>(INITIAL_MOCK_ATTRIBUTES);
@@ -43,34 +45,16 @@ export const AttributeListContent: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    let isMounted = true;
-    async function loadAttributes() {
-      try {
-        const params = new URLSearchParams();
-        params.set('page', String(paginationMeta.page));
-        params.set('limit', String(paginationMeta.limit));
-        if (searchQuery.trim()) params.set('search', searchQuery.trim());
-        if (selectedCategoryId) params.set('categoryId', selectedCategoryId);
-        if (statusFilter !== 'all') params.set('status', statusFilter);
-        if (sortBy) params.set('sortBy', sortBy);
-
-        const res = await fetch(`/api/admin/attributes?${params.toString()}`);
-        if (res.ok) {
-          const json = await res.json();
-          if (isMounted && json.data) {
-            setAttributes(json.data);
-            setPaginationMeta(json.meta);
-          }
-        }
-      } catch (err) {
-        console.warn('Failed to fetch attributes:', err);
-      }
-    }
-
-    loadAttributes();
-    return () => {
-      isMounted = false;
-    };
+    const result = AttributeAdminService.getAttributes({
+      page: paginationMeta.page,
+      limit: paginationMeta.limit,
+      search: searchQuery.trim() || undefined,
+      categoryId: selectedCategoryId || undefined,
+      status: statusFilter,
+      sortBy,
+    });
+    setAttributes(result.data);
+    setPaginationMeta(result.meta);
   }, [
     paginationMeta.page,
     paginationMeta.limit,
@@ -127,24 +111,16 @@ export const AttributeListContent: React.FC = () => {
       current.map((a) => (a.id === id ? { ...a, isActive: !a.isActive } : a))
     );
 
-    try {
-      const res = await fetch(`/api/admin/attributes/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ field: 'isActive' }),
-      });
-      if (!res.ok) {
-        setAttributes(prevAttributes);
-      }
-    } catch {
+    const updated = AttributeAdminService.toggleAttributeStatus(id, 'isActive');
+    if (!updated) {
       setAttributes(prevAttributes);
     }
   };
 
   // Delete confirm handler
   const handleDeleteConfirm = async (id: string) => {
-    const res = await fetch(`/api/admin/attributes/${id}`, { method: 'DELETE' });
-    if (res.ok) {
+    const deleted = AttributeAdminService.deleteAttribute(id);
+    if (deleted) {
       setAttributes((prev) => prev.filter((a) => a.id !== id));
       setSelectedIds((prev) => {
         const next = new Set(prev);
@@ -157,13 +133,13 @@ export const AttributeListContent: React.FC = () => {
 
   // Export CSV handler
   const handleExport = () => {
-    const params = new URLSearchParams();
-    if (searchQuery.trim()) params.set('search', searchQuery.trim());
-    if (selectedCategoryId) params.set('categoryId', selectedCategoryId);
-    if (statusFilter !== 'all') params.set('status', statusFilter);
-    if (sortBy) params.set('sortBy', sortBy);
-
-    window.open(`/api/admin/attributes/export?${params.toString()}`, '_blank');
+    const csv = AttributeAdminService.exportAttributesCsv({
+      search: searchQuery.trim() || undefined,
+      categoryId: selectedCategoryId || undefined,
+      status: statusFilter,
+      sortBy,
+    });
+    downloadCsvFile(`attributes-${new Date().toISOString().split('T')[0]}.csv`, csv);
   };
 
   // Modal open triggers

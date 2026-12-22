@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -60,7 +60,7 @@ export const AttributeGeneralInfoCard: React.FC<AttributeGeneralInfoCardProps> =
               value={attributeSetName}
               onChange={(e) => onAttributeSetNameChange(e.target.value)}
               placeholder="e.g. Shirt Size, Circuit Color, Shoe Size"
-              className="w-full h-[50px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+              className="w-full h-[50px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
               required
             />
             <p className="text-[11px] text-[#9CA3AF] font-medium">Attribute Name</p>
@@ -81,7 +81,7 @@ export const AttributeGeneralInfoCard: React.FC<AttributeGeneralInfoCardProps> =
                 }}
                 onFocus={() => setIsDropdownOpen(true)}
                 placeholder="e.g. Size, Color, Voltage, Material"
-                className="w-full h-[50px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] pl-4 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+                className="w-full h-[50px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] pl-4 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
                 required
               />
               <button
@@ -96,7 +96,7 @@ export const AttributeGeneralInfoCard: React.FC<AttributeGeneralInfoCardProps> =
 
             {/* Dropdown Options */}
             {isDropdownOpen && (
-              <div className="absolute top-[72px] left-0 w-full bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg py-1 z-30 max-h-48 overflow-y-auto">
+              <div className="absolute top-[72px] left-0 w-full bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-30 max-h-48 overflow-y-auto">
                 {filteredSuggestions.map((name) => (
                   <button
                     key={name}
@@ -124,7 +124,7 @@ export const AttributeGeneralInfoCard: React.FC<AttributeGeneralInfoCardProps> =
             <select
               value={categoryId}
               onChange={(e) => onCategoryIdChange(e.target.value)}
-              className="w-full h-[50px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors appearance-none cursor-pointer pr-10"
+              className="w-full h-[50px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors appearance-none cursor-pointer pr-10"
             >
               <option value="">All Categories (Global Attribute)</option>
               {categories.map((c) => (

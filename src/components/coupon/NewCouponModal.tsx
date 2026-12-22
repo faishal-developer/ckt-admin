@@ -7,6 +7,7 @@ import { NewCouponHeader } from './NewCouponHeader';
 import { CouponGeneralInfoSection } from './CouponGeneralInfoSection';
 import { CouponUseCaseSection } from './CouponUseCaseSection';
 import { CouponProductControlSection } from './CouponProductControlSection';
+import { CouponAdminService } from '@/services/couponAdminService';
 
 interface NewCouponModalProps {
   isOpen: boolean;
@@ -120,21 +121,12 @@ export const NewCouponModal: React.FC<NewCouponModalProps> = ({
 
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/admin/coupons', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || 'Failed to create coupon');
-      }
+      const created = CouponAdminService.createCoupon(formData);
 
       setFormData(DEFAULT_FORM_DATA);
       setErrors({});
-      if (onCouponCreated && data.coupon) {
-        onCouponCreated(data.coupon);
+      if (onCouponCreated) {
+        onCouponCreated(created);
       }
       onClose();
     } catch (err: unknown) {

@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/WarrantySection.tsx
+﻿// admin/src/components/products/add-product/WarrantySection.tsx
 "use client";
 
 import React from "react";
@@ -22,7 +22,7 @@ export const WarrantySection: React.FC<WarrantySectionProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs">
+    <div className="bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs">
       {/* Header Row: Label + Pill Toggle Switch */}
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-base font-bold text-[#4D4D4D]">Warranty</h2>
@@ -40,7 +40,7 @@ export const WarrantySection: React.FC<WarrantySectionProps> = ({
       {/* Inner Card (bg-[#F1F4F7] -> white sub-card) */}
       {warranty.enabled ? (
         <div className="bg-[#F1F4F7] rounded-[5px] p-5">
-          <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 flex flex-col md:flex-row gap-5 shadow-2xs">
+          <div className="bg-white border border-slate-200 rounded-[5px] p-5 flex flex-col md:flex-row gap-5 shadow-2xs">
             {/* Left Column (w-[400px]) */}
             <div className="w-full md:w-[400px] space-y-3 shrink-0">
               {/* Dropdown 1: Warranty Type */}
@@ -55,7 +55,7 @@ export const WarrantySection: React.FC<WarrantySectionProps> = ({
                       type: e.target.value as ProductWarrantyConfig["type"],
                     })
                   }
-                  className="w-full h-[40px] bg-[#F1F4F7] border border-[#9CA3AF] rounded-[5px] px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
+                  className="w-full h-[40px] bg-[#F1F4F7] border border-slate-200 rounded-[5px] px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
                 >
                   <option value="No Warranty">No Warranty</option>
                   <option value="Brand Warranty">Brand Warranty</option>
@@ -76,7 +76,7 @@ export const WarrantySection: React.FC<WarrantySectionProps> = ({
                       duration: e.target.value as ProductWarrantyConfig["duration"],
                     })
                   }
-                  className="w-full h-[40px] bg-[#F1F4F7] border border-[#9CA3AF] rounded-[5px] px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
+                  className="w-full h-[40px] bg-[#F1F4F7] border border-slate-200 rounded-[5px] px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
                 >
                   <option value="7 Days">7 Days</option>
                   <option value="1 Month">1 Month</option>
@@ -98,7 +98,7 @@ export const WarrantySection: React.FC<WarrantySectionProps> = ({
                 value={warranty.policy}
                 onChange={(e) => handleUpdate({ policy: e.target.value })}
                 placeholder="Enter specific warranty claim conditions, e.g.:&#10;• Original receipt and intact box required&#10;• Does not cover physical, electrical burn, or water damage"
-                className="w-full h-[100px] bg-[#F1F4F7] border border-[#9CA3AF] rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
+                className="w-full h-[100px] bg-[#F1F4F7] border border-slate-200 rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
               />
             </div>
           </div>

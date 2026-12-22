@@ -38,6 +38,7 @@ export const MOCK_KPI_ORDER: KpiStripConfig = {
       amount: "1547 Tk",
       amountColor: "#4D4D4D",
       pillVariant: "solid",
+      href: "/orders",
     },
     {
       id: "ord-pending",
@@ -49,6 +50,7 @@ export const MOCK_KPI_ORDER: KpiStripConfig = {
       amount: "1547 Tk",
       amountColor: "#22B573",
       pillVariant: "solid",
+      href: "/orders/pending",
     },
     {
       id: "ord-approved",
@@ -60,6 +62,7 @@ export const MOCK_KPI_ORDER: KpiStripConfig = {
       amount: "1547 Tk",
       amountColor: "#22B573",
       pillVariant: "solid",
+      href: "/orders/approved",
     },
     {
       id: "ord-hold",
@@ -71,6 +74,7 @@ export const MOCK_KPI_ORDER: KpiStripConfig = {
       amount: "1547 Tk",
       amountColor: "#F15A24",
       pillVariant: "solid",
+      href: "/orders/hold",
     },
   ],
 };

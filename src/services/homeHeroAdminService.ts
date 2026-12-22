@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import {
   AdminHeroBanner,
   AdminHeroVideo,
@@ -19,45 +17,20 @@ interface HomeHeroStore {
   videos: AdminHeroVideo[];
 }
 
-const STORE_FILE = path.join(process.cwd(), ".data", "home-hero.json");
-
 const globalForHero = globalThis as unknown as {
   __cktHomeHeroStore?: HomeHeroStore;
 };
 
-function readPersistedStore(): HomeHeroStore | null {
-  try {
-    if (!fs.existsSync(STORE_FILE)) return null;
-    const raw = fs.readFileSync(STORE_FILE, "utf-8");
-    const parsed = JSON.parse(raw) as Partial<HomeHeroStore>;
-    if (Array.isArray(parsed.banners) && Array.isArray(parsed.videos)) {
-      return { banners: parsed.banners, videos: parsed.videos };
-    }
-  } catch {
-    // Ignore corrupt or unavailable cache and fall back to seed
-  }
-  return null;
-}
-
-function persistStore(store: HomeHeroStore): void {
-  try {
-    fs.mkdirSync(path.dirname(STORE_FILE), { recursive: true });
-    fs.writeFileSync(STORE_FILE, JSON.stringify(store, null, 2), "utf-8");
-  } catch {
-    // Safe fallback if filesystem is read-only
-  }
+function persistStore(_store: HomeHeroStore): void {
+  void _store;
 }
 
 function getStore(): HomeHeroStore {
   if (!globalForHero.__cktHomeHeroStore) {
-    const persisted = readPersistedStore();
-    globalForHero.__cktHomeHeroStore = persisted ?? {
+    globalForHero.__cktHomeHeroStore = {
       banners: [...INITIAL_HERO_BANNERS],
       videos: [...INITIAL_HERO_VIDEOS],
     };
-    if (!persisted) {
-      persistStore(globalForHero.__cktHomeHeroStore);
-    }
   }
   return globalForHero.__cktHomeHeroStore;
 }

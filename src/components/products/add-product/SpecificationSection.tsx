@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/SpecificationSection.tsx
+﻿// admin/src/components/products/add-product/SpecificationSection.tsx
 "use client";
 
 import React from "react";
@@ -51,9 +51,9 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs space-y-6">
+    <div className="bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs space-y-6">
       {/* Centered Pill Header */}
-      <div className="max-w-[499px] h-[39px] mx-auto bg-white border border-[#9CA3AF] rounded-full flex items-center justify-center shadow-2xs">
+      <div className="max-w-[499px] h-[39px] mx-auto bg-white border border-slate-200 rounded-full flex items-center justify-center shadow-2xs">
         <span className="text-sm font-semibold text-[#4D4D4D]">
           Product Attribute, Specification
         </span>
@@ -75,7 +75,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
                 unit: e.target.value as ProductDimensions["unit"],
               })
             }
-            className="w-[300px] max-w-full h-[30px] rounded-full bg-white border border-[#9CA3AF] px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
+            className="w-[300px] max-w-full h-[30px] rounded-full bg-white border border-slate-200 px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
           >
             <option value="mm">Product Dimension: mm</option>
             <option value="cm">Product Dimension: cm</option>
@@ -84,7 +84,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
           </select>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-white border border-[#9CA3AF] rounded-[5px] px-2 h-[30px] w-[180px]">
+            <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-[5px] px-2 h-[30px] w-[180px]">
               <span className="text-[11px] font-semibold text-[#9CA3AF]">Length:</span>
               <input
                 type="number"
@@ -96,7 +96,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
               />
             </div>
 
-            <div className="flex items-center gap-1.5 bg-white border border-[#9CA3AF] rounded-[5px] px-2 h-[30px] w-[180px]">
+            <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-[5px] px-2 h-[30px] w-[180px]">
               <span className="text-[11px] font-semibold text-[#9CA3AF]">Width:</span>
               <input
                 type="number"
@@ -108,7 +108,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
               />
             </div>
 
-            <div className="flex items-center gap-1.5 bg-white border border-[#9CA3AF] rounded-[5px] px-2 h-[30px] w-[180px]">
+            <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-[5px] px-2 h-[30px] w-[180px]">
               <span className="text-[11px] font-semibold text-[#9CA3AF]">Height:</span>
               <input
                 type="number"
@@ -132,7 +132,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
                 unit: e.target.value as ProductWeight["unit"],
               })
             }
-            className="w-[300px] max-w-full h-[30px] rounded-full bg-white border border-[#9CA3AF] px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
+            className="w-[300px] max-w-full h-[30px] rounded-full bg-white border border-slate-200 px-3 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] font-semibold"
           >
             <option value="gram">Product Weight: gram</option>
             <option value="kg">Product Weight: kg</option>
@@ -140,7 +140,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
             <option value="oz">Product Weight: oz</option>
           </select>
 
-          <div className="flex items-center gap-1.5 bg-white border border-[#9CA3AF] rounded-[5px] px-2 h-[30px] w-[180px]">
+          <div className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-[5px] px-2 h-[30px] w-[180px]">
             <span className="text-[11px] font-semibold text-[#9CA3AF]">Weight:</span>
             <input
               type="number"
@@ -175,7 +175,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
               value={specificationsEn}
               onChange={(e) => onChangeField("specificationsEn", e.target.value)}
               placeholder="• Microcontroller: ATmega328P&#10;• Operating Voltage: 5V&#10;• Input Voltage (recommended): 7-12V&#10;• Digital I/O Pins: 14 (of which 6 provide PWM output)"
-              className="w-full h-[200px] bg-white border border-[#9CA3AF] rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors font-mono"
+              className="w-full h-[200px] bg-white border border-slate-200 rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors font-mono"
             />
           </div>
 
@@ -189,7 +189,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleTranslateSpecs}
-                  className="h-6 px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors cursor-pointer"
+                  className="h-6 px-3 rounded-[4px] bg-white border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors cursor-pointer"
                 >
                   Translate
                 </button>
@@ -197,7 +197,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
                   type="button"
                   onClick={handleSwapSpecs}
                   title="Swap English and Bangla Specs"
-                  className="w-[24px] h-[24px] rounded-[4px] bg-white border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] transition-colors cursor-pointer"
+                  className="w-[24px] h-[24px] rounded-[4px] bg-white border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] transition-colors cursor-pointer"
                 >
                   <ArrowUpDown className="w-3.5 h-3.5" />
                 </button>
@@ -207,7 +207,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
               value={specificationsBn}
               onChange={(e) => onChangeField("specificationsBn", e.target.value)}
               placeholder="• মাইক্রোকন্ট্রোলার: এটিমেগা৩২৮পি&#10;• অপারেটিং ভোল্টেজ: ৫ ভোল্ট&#10;• ইনপুট ভোল্টেজ (সুপারিশকৃত): ৭-১২ ভোল্ট"
-              className="w-full h-[200px] bg-white border border-[#9CA3AF] rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors font-mono"
+              className="w-full h-[200px] bg-white border border-slate-200 rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors font-mono"
             />
           </div>
         </div>
@@ -229,7 +229,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
               value={descriptionEn}
               onChange={(e) => onChangeField("descriptionEn", e.target.value)}
               placeholder="Comprehensive product description, pinout details, application notes, setup tutorials, and troubleshooting tips."
-              className="w-full h-[200px] bg-white border border-[#9CA3AF] rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
+              className="w-full h-[200px] bg-white border border-slate-200 rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
             />
           </div>
 
@@ -243,7 +243,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleTranslateDesc}
-                  className="h-6 px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors cursor-pointer"
+                  className="h-6 px-3 rounded-[4px] bg-white border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors cursor-pointer"
                 >
                   Translate
                 </button>
@@ -251,7 +251,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
                   type="button"
                   onClick={handleSwapDesc}
                   title="Swap English and Bangla Description"
-                  className="w-[24px] h-[24px] rounded-[4px] bg-white border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] transition-colors cursor-pointer"
+                  className="w-[24px] h-[24px] rounded-[4px] bg-white border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] transition-colors cursor-pointer"
                 >
                   <ArrowUpDown className="w-3.5 h-3.5" />
                 </button>
@@ -261,7 +261,7 @@ export const SpecificationSection: React.FC<SpecificationSectionProps> = ({
               value={descriptionBn}
               onChange={(e) => onChangeField("descriptionBn", e.target.value)}
               placeholder="পণ্যের বিস্তারিত বিবরণ, সংযোগ চিত্র, ব্যবহারের নিয়মাবলী এবং প্রয়োজনীয় সতর্কতা।"
-              className="w-full h-[200px] bg-white border border-[#9CA3AF] rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
+              className="w-full h-[200px] bg-white border border-slate-200 rounded-[5px] p-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
             />
           </div>
         </div>

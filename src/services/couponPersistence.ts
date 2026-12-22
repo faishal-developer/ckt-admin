@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { CouponRecord } from "../components/coupon/types";
 
 export const INITIAL_COUPONS: CouponRecord[] = [
@@ -74,49 +72,18 @@ export const INITIAL_COUPONS: CouponRecord[] = [
   },
 ];
 
-export interface CouponDiskSnapshot {
-  coupons: CouponRecord[];
-  usages: Record<string, string[]>;
-}
-
-const COUPONS_STORE_FILE = path.join(process.cwd(), ".data", "coupons.json");
-
 export function syncCouponsFromDisk(
-  coupons: CouponRecord[],
-  usages: Record<string, string[]>
+  _coupons: CouponRecord[],
+  _usages: Record<string, string[]>
 ): void {
-  try {
-    if (!fs.existsSync(COUPONS_STORE_FILE)) return;
-    const raw = fs.readFileSync(COUPONS_STORE_FILE, "utf-8");
-    const parsed = JSON.parse(raw) as Partial<CouponDiskSnapshot> | CouponRecord[];
-    if (Array.isArray(parsed)) {
-      coupons.splice(0, coupons.length, ...parsed);
-      return;
-    }
-    if (Array.isArray(parsed?.coupons)) {
-      coupons.splice(0, coupons.length, ...parsed.coupons);
-    }
-    if (parsed?.usages && typeof parsed.usages === "object") {
-      Object.keys(usages).forEach((k) => delete usages[k]);
-      Object.assign(usages, parsed.usages);
-    }
-  } catch {
-    // Safe fallback to in-memory seed
-  }
+  void _coupons;
+  void _usages;
 }
 
 export function persistCouponsToDisk(
-  coupons: CouponRecord[],
-  usages: Record<string, string[]>
+  _coupons: CouponRecord[],
+  _usages: Record<string, string[]>
 ): void {
-  try {
-    fs.mkdirSync(path.dirname(COUPONS_STORE_FILE), { recursive: true });
-    fs.writeFileSync(
-      COUPONS_STORE_FILE,
-      JSON.stringify({ coupons, usages }, null, 2),
-      "utf-8"
-    );
-  } catch {
-    // Ignore if filesystem is read-only
-  }
+  void _coupons;
+  void _usages;
 }

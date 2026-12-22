@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -19,6 +19,19 @@ import { AssignedProductsTable } from "./AssignedProductsTable";
 import { ProjectBuilderFooter } from "./ProjectBuilderFooter";
 import { AddEditProjectModal } from "./AddEditProjectModal";
 import { AssignProductsModal } from "./AssignProductsModal";
+import {
+  getProjects,
+  getProjectStructure,
+} from "@/services/projectBuilderService";
+import {
+  assignProductsToSlot,
+  bulkRemoveSlotProducts,
+  exportSlotProductsCsv,
+  getSlotProducts,
+  removeSlotProduct,
+  updateSlotProduct,
+} from "@/services/projectBuilderSlotService";
+import { downloadCsvFile } from "@/lib/downloadCsv";
 
 export const ProjectBuilderPage: React.FC = () => {
   const router = useRouter();
@@ -57,9 +70,7 @@ export const ProjectBuilderPage: React.FC = () => {
   const fetchProjects = useCallback(async (selectId?: string) => {
     setLoadingProjects(true);
     try {
-      const res = await fetch("/api/admin/project-builder/projects");
-      const data = await res.json();
-      const list: BuildProject[] = data.projects ?? [];
+      const list: BuildProject[] = getProjects(true) ?? [];
       setProjects(list);
       setActiveProjectId((prev) => selectId || prev || list[0]?.id || null);
     } finally {
@@ -68,9 +79,8 @@ export const ProjectBuilderPage: React.FC = () => {
   }, []);
 
   const fetchStructure = useCallback(async (projectId: string) => {
-    const res = await fetch(`/api/admin/project-builder/projects/${projectId}/structure`);
-    if (!res.ok) return;
-    const data = await res.json();
+    const data = getProjectStructure(projectId);
+    if (!data) return;
     const types: ProjectComponentType[] = data.componentTypes ?? [];
     const slots: ProjectComponentSlot[] = data.componentSlots ?? [];
     setComponentTypes(types);
@@ -117,14 +127,13 @@ export const ProjectBuilderPage: React.FC = () => {
     }
     setLoadingTable(true);
     try {
-      const qs = new URLSearchParams({
+      const data = getSlotProducts({
+        slotId: activeSlotId,
         search: debouncedSearch,
         status: statusFilter,
-        page: String(page),
-        limit: String(limit),
+        page,
+        limit,
       });
-      const res = await fetch(`/api/admin/project-builder/slots/${activeSlotId}/products?${qs}`);
-      const data = await res.json();
       setTableData(data);
     } finally {
       setLoadingTable(false);
@@ -177,26 +186,18 @@ export const ProjectBuilderPage: React.FC = () => {
       ...prev,
       items: prev.items.map((x) => (x.id === item.id ? { ...x, isActive: nextState } : x)),
     }));
-    await fetch(`/api/admin/project-builder/slot-products/${item.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isActive: nextState }),
-    });
+    updateSlotProduct(item.id, { isActive: nextState });
     fetchSlotProducts();
   };
 
   const handleUpdateSn = async (item: ProjectComponentProduct, nextSn: number) => {
-    await fetch(`/api/admin/project-builder/slot-products/${item.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ serialNumber: nextSn }),
-    });
+    updateSlotProduct(item.id, { serialNumber: nextSn });
     fetchSlotProducts();
   };
 
   const handleRemoveItem = async (item: ProjectComponentProduct) => {
     if (!window.confirm(`Unlink "${item.product.name}" from this component slot?`)) return;
-    await fetch(`/api/admin/project-builder/slot-products/${item.id}`, { method: "DELETE" });
+    removeSlotProduct(item.id);
     setSelectedIds((prev) => prev.filter((id) => id !== item.id));
     fetchSlotProducts();
     if (activeProjectId) fetchStructure(activeProjectId);
@@ -205,11 +206,7 @@ export const ProjectBuilderPage: React.FC = () => {
   const handleBulkRemove = async () => {
     if (!activeSlotId || selectedIds.length === 0) return;
     if (!window.confirm(`Unlink ${selectedIds.length} selected product(s) from this slot?`)) return;
-    await fetch(`/api/admin/project-builder/slots/${activeSlotId}/products/bulk-remove`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: selectedIds }),
-    });
+    bulkRemoveSlotProducts(activeSlotId, selectedIds);
     setSelectedIds([]);
     fetchSlotProducts();
     if (activeProjectId) fetchStructure(activeProjectId);
@@ -217,11 +214,7 @@ export const ProjectBuilderPage: React.FC = () => {
 
   const handleAssignProducts = async (productIds: string[]) => {
     if (!activeSlotId) return;
-    await fetch(`/api/admin/project-builder/slots/${activeSlotId}/products`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ productIds }),
-    });
+    assignProductsToSlot(activeSlotId, productIds);
     fetchSlotProducts();
     if (activeProjectId) fetchStructure(activeProjectId);
   };
@@ -243,7 +236,7 @@ export const ProjectBuilderPage: React.FC = () => {
                 focus: "top",
               })
             }
-            className="h-[40px] px-4 rounded-[5px] bg-[#F1F4F7] border border-[#9CA3AF] hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center gap-1.5 cursor-pointer"
+            className="h-[40px] px-4 rounded-[5px] bg-[#F1F4F7] border border-slate-200 hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add New/Edit Project</span>
@@ -253,14 +246,14 @@ export const ProjectBuilderPage: React.FC = () => {
               type="button"
               disabled={!activeProject}
               onClick={() => setIsFrontMenuOpen((v) => !v)}
-              className="h-[40px] px-4 rounded-[5px] bg-[#F1F4F7] border border-[#9CA3AF] hover:border-[#1877F2] disabled:opacity-50 text-xs font-bold text-[#1877F2] flex items-center gap-1.5 cursor-pointer"
+              className="h-[40px] px-4 rounded-[5px] bg-[#F1F4F7] border border-slate-200 hover:border-[#1877F2] disabled:opacity-50 text-xs font-bold text-[#1877F2] flex items-center gap-1.5 cursor-pointer"
             >
               <Edit3 className="w-3.5 h-3.5" />
               <span>Edit Front Side</span>
               <ChevronDown className="w-3.5 h-3.5" />
             </button>
             {isFrontMenuOpen && activeProjectId && (
-              <div className="absolute right-0 top-[44px] z-30 w-52 bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg overflow-hidden">
+              <div className="absolute right-0 top-[44px] z-30 w-52 bg-white border border-slate-200 rounded-[5px] shadow-lg overflow-hidden">
                 {[
                   { label: "Project General Settings", path: "/settings/project-builder" },
                   { label: "Appearance Design (Theme)", path: "/settings/appearance-design" },
@@ -356,7 +349,8 @@ export const ProjectBuilderPage: React.FC = () => {
           }}
           onExportCsv={() => {
             if (activeSlotId) {
-              window.open(`/api/admin/project-builder/slots/${activeSlotId}/products/export`, "_blank");
+              const csv = exportSlotProductsCsv(activeSlotId);
+              downloadCsvFile(`slot-${activeSlotId}-products.csv`, csv);
             }
           }}
         />

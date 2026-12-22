@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { StockProductItem, StockMode } from "@/types/stockReport";
 import {
   MOCK_STOCK_PRODUCTS,
@@ -13,11 +14,22 @@ import { StockRowCard } from "./StockRowCard";
 import { StockPaginationFooter } from "./StockPaginationFooter";
 
 export const StockReportPageContent: React.FC = () => {
+  const searchParams = useSearchParams();
+  const initialStatusParam = searchParams.get("status");
+  const initialStatusFilter =
+    initialStatusParam === "in-stock" ||
+    initialStatusParam === "low-stock" ||
+    initialStatusParam === "stock-out"
+      ? initialStatusParam
+      : null;
+
   const [products, setProducts] =
     useState<StockProductItem[]>(MOCK_STOCK_PRODUCTS);
   const [belowQty, setBelowQty] = useState<string>("");
   const [aboveQty, setAboveQty] = useState<string>("");
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string | null>(
+    initialStatusFilter
+  );
 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeMode, setActiveMode] = useState<StockMode>("all-product");

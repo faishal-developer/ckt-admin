@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Eye } from 'lucide-react';
@@ -43,7 +43,7 @@ export const LoyaltyCustomerTable: React.FC<LoyaltyCustomerTableProps> = ({
                   type="checkbox"
                   checked={isAllSelected}
                   onChange={onToggleSelectAll}
-                  className="rounded border-[#9CA3AF] text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
+                  className="rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
                 />
               </th>
               <th className="py-3 px-2 w-[52px]">SN</th>
@@ -92,7 +92,7 @@ export const LoyaltyCustomerTable: React.FC<LoyaltyCustomerTableProps> = ({
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => onToggleSelectRow(cust.id)}
-                        className="rounded border-[#9CA3AF] text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
+                        className="rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
                       />
                     </td>
 

@@ -1,8 +1,8 @@
-'use client';
+﻿'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { CouponFormData, CouponFormErrors } from './types';
-import { INITIAL_MOCK_CATEGORIES } from '../categories/mockCategories';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 import { CategoryItem } from '../categories/types';
 import { ProductSelectSearchInput, SearchProductItem } from './ProductSelectSearchInput';
 import { CategorySelectDropdown } from './CategorySelectDropdown';
@@ -18,7 +18,7 @@ export const CouponProductControlSection: React.FC<CouponProductControlSectionPr
   errors,
   onChange,
 }) => {
-  const [categories, setCategories] = useState<CategoryItem[]>(INITIAL_MOCK_CATEGORIES);
+  const [categories] = useState<CategoryItem[]>(() => CategoryAdminService.getAllCategories().categories);
   const [productDetailsCache, setProductDetailsCache] = useState<Record<string, SearchProductItem>>({
     'prod-2026': {
       id: 'prod-2026',
@@ -35,27 +35,6 @@ export const CouponProductControlSection: React.FC<CouponProductControlSectionPr
       thumbnailUrl: '/images/products/esp32.png',
     },
   });
-
-  useEffect(() => {
-    let mounted = true;
-    async function loadCats() {
-      try {
-        const res = await fetch('/api/admin/categories');
-        if (res.ok) {
-          const data = await res.json();
-          if (mounted && data.categories?.length > 0) {
-            setCategories(data.categories);
-          }
-        }
-      } catch (err) {
-        console.warn('Using fallback categories:', err);
-      }
-    }
-    loadCats();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const handleCacheProducts = (items: SearchProductItem[]) => {
     setProductDetailsCache((prev) => {
@@ -116,7 +95,7 @@ export const CouponProductControlSection: React.FC<CouponProductControlSectionPr
       {/* Section Header with Thick 5px Solid Divider */}
       <div>
         <h3 className="text-lg font-bold text-[#4D4D4D] mb-2">Product Control</h3>
-        <div className="w-full border-t-[5px] border-[#9CA3AF]" />
+        <div className="w-full border-t-[5px] border-slate-200" />
       </div>
 
       {errors.productControl && (
@@ -149,7 +128,7 @@ export const CouponProductControlSection: React.FC<CouponProductControlSectionPr
       </div>
 
       {/* 5px Solid Divider */}
-      <div className="w-full border-t-[5px] border-[#9CA3AF] my-6" />
+      <div className="w-full border-t-[5px] border-slate-200 my-6" />
 
       {/* Sub-block B: Exclusion Rules */}
       <div className="space-y-5">
@@ -175,7 +154,7 @@ export const CouponProductControlSection: React.FC<CouponProductControlSectionPr
       </div>
 
       {/* Bottom 5px Solid Divider */}
-      <div className="w-full border-t-[5px] border-[#9CA3AF] my-6" />
+      <div className="w-full border-t-[5px] border-slate-200 my-6" />
     </div>
   );
 };

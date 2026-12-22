@@ -33,7 +33,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search By Name, SKU, ID, Keyword..."
-          className="w-full h-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-10 text-xs sm:text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] transition-all"
+          className="w-full h-10 rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs sm:text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] transition-all hover:border-[#1877F2]/70"
         />
         {searchQuery ? (
           <button
@@ -54,7 +54,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
         <select
           value={selectedCategory}
           onChange={(e) => onCategoryChange(e.target.value)}
-          className="w-full h-10 appearance-none rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-4 pr-9 text-xs sm:text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] cursor-pointer transition-all truncate"
+          className="w-full h-10 appearance-none rounded-full bg-[#F9FAFB] border border-slate-200 px-4 pr-9 text-xs sm:text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] cursor-pointer transition-all truncate hover:border-[#1877F2]/70"
         >
           {CATEGORIES_LIST.map((cat) => (
             <option key={cat} value={cat}>
@@ -70,7 +70,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
         <select
           value={selectedSort}
           onChange={(e) => onSortChange(e.target.value as ProductSortOption)}
-          className="w-full h-10 appearance-none rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-4 pr-9 text-xs sm:text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] cursor-pointer transition-all"
+          className="w-full h-10 appearance-none rounded-full bg-[#F9FAFB] border border-slate-200 px-4 pr-9 text-xs sm:text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2] cursor-pointer transition-all hover:border-[#1877F2]/70"
         >
           <option value="recently_added">Recently Added</option>
           <option value="oldest">Oldest Added</option>
@@ -86,7 +86,7 @@ export const ProductFilterBar: React.FC<ProductFilterBarProps> = ({
       <button
         type="button"
         onClick={onExportClick}
-        className="w-full md:w-[100px] h-10 shrink-0 rounded-full bg-white border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] hover:bg-gray-50 hover:text-[#1877F2] hover:border-[#1877F2] transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+        className="w-full md:w-[100px] h-10 shrink-0 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-50 hover:text-[#1877F2] hover:border-[#1877F2] transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
         title="Export filtered products to CSV"
       >
         <Download className="w-3.5 h-3.5 text-[#1877F2]" />

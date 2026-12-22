@@ -10,6 +10,18 @@ import {
 import { PaymentWalletTable } from "./PaymentWalletTable";
 import { PaymentTransactionsTab } from "./PaymentTransactionsTab";
 import { AddEditPaymentAccountModal } from "./AddEditPaymentAccountModal";
+import {
+  bulkActionWalletAccounts,
+  createWalletAccount,
+  deleteWalletAccount,
+  exportWalletCsv,
+  getWalletAccounts,
+  getWalletTransactions,
+  toggleWalletVisibility,
+  updateWalletAccount,
+  verifyWalletTransaction,
+} from "@/services/projectBuilderWalletService";
+import { downloadCsvFile } from "@/lib/downloadCsv";
 
 type ActiveTab = "all" | "wallet" | "transaction" | "cash";
 
@@ -44,26 +56,17 @@ export const PaymentWalletPage: React.FC = () => {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const trxRes = await fetch(
-        `/api/admin/project-builder/payment-transactions?search=${encodeURIComponent(debouncedSearch)}`
-      );
-      if (trxRes.ok) {
-        const trxData = await trxRes.json();
-        setTransactions(trxData.items ?? []);
-        setPendingCount(trxData.pendingCount ?? 0);
-      }
+      const trxData = getWalletTransactions({ search: debouncedSearch });
+      setTransactions(trxData.items ?? []);
+      setPendingCount(trxData.pendingCount ?? 0);
 
       if (activeTab !== "transaction") {
-        const qs = new URLSearchParams({
+        const accData = getWalletAccounts({
           tab: activeTab,
           search: debouncedSearch,
           sort: sortBy,
         });
-        const accRes = await fetch(`/api/admin/project-builder/payment-wallet?${qs}`);
-        if (accRes.ok) {
-          const accData = await accRes.json();
-          setAccounts(accData.items ?? []);
-        }
+        setAccounts(accData ?? []);
       }
     } finally {
       setLoading(false);
@@ -77,30 +80,18 @@ export const PaymentWalletPage: React.FC = () => {
   const handleToggleStatus = async (acc: PaymentWalletAccount) => {
     const next = !acc.isActive;
     setAccounts((prev) => prev.map((a) => (a.id === acc.id ? { ...a, isActive: next } : a)));
-    await fetch(`/api/admin/project-builder/payment-wallet/${acc.id}/visibility`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isActive: next }),
-    });
+    toggleWalletVisibility(acc.id, { isActive: next });
   };
 
   const handleToggleFrontView = async (acc: PaymentWalletAccount) => {
     const next = !acc.showOnClient;
     setAccounts((prev) => prev.map((a) => (a.id === acc.id ? { ...a, showOnClient: next } : a)));
-    await fetch(`/api/admin/project-builder/payment-wallet/${acc.id}/visibility`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ showOnClient: next }),
-    });
+    toggleWalletVisibility(acc.id, { showOnClient: next });
     showToast(`${acc.name} Front View ${next ? "enabled" : "hidden"} on storefront.`);
   };
 
   const handleCommitSn = async (acc: PaymentWalletAccount, nextSn: number) => {
-    await fetch(`/api/admin/project-builder/payment-wallet/${acc.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ serialNumber: nextSn }),
-    });
+    updateWalletAccount(acc.id, { serialNumber: nextSn });
     fetchData();
   };
 
@@ -109,35 +100,27 @@ export const PaymentWalletPage: React.FC = () => {
     if (action === "delete" && !window.confirm(`Delete ${selectedIds.length} selected account(s)?`)) {
       return;
     }
-    await fetch("/api/admin/project-builder/payment-wallet/bulk-action", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: selectedIds, action }),
-    });
+    bulkActionWalletAccounts(selectedIds, action);
     setSelectedIds([]);
     fetchData();
     showToast(`Bulk ${action} completed.`);
   };
 
   const handleDuplicate = async (acc: PaymentWalletAccount) => {
-    await fetch("/api/admin/project-builder/payment-wallet", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        categoryType: acc.categoryType,
-        providerKey: acc.providerKey,
-        name: `${acc.name} (2)`,
-        accountType: acc.accountType,
-        accountNumber: acc.accountNumber,
-        accountHolderInfo: acc.accountHolderInfo,
-        logoUrl: acc.logoUrl,
-        qrCodeUrl: acc.qrCodeUrl,
-        instructions: acc.instructions,
-        minAmount: acc.minAmount,
-        maxAmount: acc.maxAmount,
-        advancePercent: acc.advancePercent,
-        isActive: false,
-      }),
+    createWalletAccount({
+      categoryType: acc.categoryType,
+      providerKey: acc.providerKey,
+      name: `${acc.name} (2)`,
+      accountType: acc.accountType,
+      accountNumber: acc.accountNumber,
+      accountHolderInfo: acc.accountHolderInfo,
+      logoUrl: acc.logoUrl,
+      qrCodeUrl: acc.qrCodeUrl,
+      instructions: acc.instructions,
+      minAmount: acc.minAmount,
+      maxAmount: acc.maxAmount,
+      advancePercent: acc.advancePercent,
+      isActive: false,
     });
     fetchData();
     showToast("Payment account duplicated.");
@@ -145,16 +128,12 @@ export const PaymentWalletPage: React.FC = () => {
 
   const handleDelete = async (acc: PaymentWalletAccount) => {
     if (!window.confirm(`Delete "${acc.name} (${acc.accountNumber})"?`)) return;
-    await fetch(`/api/admin/project-builder/payment-wallet/${acc.id}`, { method: "DELETE" });
+    deleteWalletAccount(acc.id);
     fetchData();
   };
 
   const handleVerifyTransaction = async (trxId: string, status: WalletTransactionStatus) => {
-    await fetch(`/api/admin/project-builder/payment-transactions/${trxId}/verify`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
+    verifyWalletTransaction(trxId, status);
     fetchData();
     showToast(`Transaction marked as ${status}.`);
   };
@@ -181,7 +160,7 @@ export const PaymentWalletPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setModalState({ isOpen: true, editing: null })}
-          className="w-full sm:w-[300px] h-[40px] rounded-[5px] bg-[#F1F4F7] border-[0.5px] border-[#9CA3AF] hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full sm:w-[300px] h-[40px] rounded-[5px] bg-[#F1F4F7] border border-slate-200 hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add new</span>
@@ -189,7 +168,7 @@ export const PaymentWalletPage: React.FC = () => {
       </div>
 
       {/* Search, Sort, Export & 4 Pill Filter Tabs Card */}
-      <div className="w-full bg-white border border-[#9CA3AF] rounded-[5px] p-3 flex flex-col gap-3">
+      <div className="w-full bg-white border border-slate-200 rounded-[5px] p-3 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative w-full max-w-[660px]">
             <input
@@ -197,7 +176,7 @@ export const PaymentWalletPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search By Name, Number, ID, Keyword"
-              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-10 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] hover:border-[#1877F2]/70 transition-colors"
             />
             <Search className="w-4 h-4 text-[#4D4D4D] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -207,7 +186,7 @@ export const PaymentWalletPage: React.FC = () => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="w-[220px] sm:w-[250px] h-[40px] px-4 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] focus:outline-none"
+                className="w-[220px] sm:w-[250px] h-[40px] px-4 rounded-full bg-[#F9FAFB] border border-slate-200 text-xs font-semibold text-[#4D4D4D] focus:outline-none hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]"
               >
                 <option value="sn">Sort By: Sort Order (S.N)</option>
                 <option value="status">Sort By: Active First</option>
@@ -218,13 +197,11 @@ export const PaymentWalletPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() =>
-                window.open(
-                  `/api/admin/project-builder/payment-wallet/export?tab=${activeTab}&search=${encodeURIComponent(debouncedSearch)}&sort=${sortBy}`,
-                  "_blank"
-                )
-              }
-              className="w-[110px] h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] hover:border-[#1877F2] text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer"
+              onClick={() => {
+                const csv = exportWalletCsv(activeTab, debouncedSearch, sortBy);
+                downloadCsvFile(`payment-${activeTab}.csv`, csv);
+              }}
+              className="w-[110px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 hover:border-[#1877F2] text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>Export</span>
               <Download className="w-3.5 h-3.5" />
@@ -274,18 +251,16 @@ export const PaymentWalletPage: React.FC = () => {
                   setActiveTab(tab.key);
                   setSelectedIds([]);
                 }}
-                className={`w-[200px] h-[45px] rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
-                  isActive
-                    ? "bg-[#1877F2] text-white shadow-xs"
-                    : "bg-white border border-[#9CA3AF] text-[#4D4D4D] hover:border-[#1877F2]"
-                }`}
+                className={`w-[200px] h-[45px] rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${isActive
+                  ? "bg-[#1877F2] text-white shadow-xs"
+                  : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2]"
+                  }`}
               >
                 <span>{tab.label}</span>
                 {typeof tab.badge === "number" && tab.badge > 0 && (
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                      isActive ? "bg-white text-[#1877F2]" : "bg-[#FF3300] text-white"
-                    }`}
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isActive ? "bg-white text-[#1877F2]" : "bg-[#FF3300] text-white"
+                      }`}
                   >
                     {tab.badge}
                   </span>
@@ -321,7 +296,7 @@ export const PaymentWalletPage: React.FC = () => {
           onCommitSn={handleCommitSn}
           onCopyAccount={(acc) => {
             const text = `${acc.name} (${acc.accountType}): ${acc.accountNumber}`;
-            navigator.clipboard?.writeText(text).catch(() => {});
+            navigator.clipboard?.writeText(text).catch(() => { });
             showToast(`Copied: ${text}`);
           }}
           onEdit={(acc) => setModalState({ isOpen: true, editing: acc })}

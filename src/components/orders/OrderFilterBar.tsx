@@ -60,7 +60,7 @@ export function OrderFilterBar({
   lockedStatus,
 }: OrderFilterBarProps) {
   return (
-    <div className="bg-white border border-gray-300 rounded-md p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+    <div className="bg-white border border-slate-200 rounded-md p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
       {/* 1. Search Input */}
       <div className="relative flex-1 min-w-0 sm:min-w-[220px] max-w-xl">
         <input
@@ -68,7 +68,7 @@ export function OrderFilterBar({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search By Name, Number, ID, Keyword"
-          className="w-full h-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-10 text-xs sm:text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
+          className="w-full h-10 rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs sm:text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors hover:border-[#1877F2]/70"
         />
         <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4D4D4D] pointer-events-none" />
       </div>
@@ -84,7 +84,7 @@ export function OrderFilterBar({
           <select
             value={selectedStatus}
             onChange={(e) => onStatusChange(e.target.value as OrderStatus)}
-            className="w-full sm:w-auto appearance-none h-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-9 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer hover:bg-gray-100 transition-colors"
+            className="w-full sm:w-auto appearance-none h-10 rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-9 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer hover:bg-gray-100 transition-colors hover:border-[#1877F2]/70"
           >
             {STATUS_OPTIONS.map((status) => (
               <option key={status} value={status}>
@@ -101,7 +101,7 @@ export function OrderFilterBar({
         <select
           value={selectedPaymentType}
           onChange={(e) => onPaymentTypeChange(e.target.value as PaymentTypeFilter)}
-          className="w-full sm:w-auto appearance-none h-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-9 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer hover:bg-gray-100 transition-colors"
+          className="w-full sm:w-auto appearance-none h-10 rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-9 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer hover:bg-gray-100 transition-colors hover:border-[#1877F2]/70"
         >
           {PAYMENT_TYPE_OPTIONS.map((type) => (
             <option key={type} value={type}>
@@ -117,7 +117,7 @@ export function OrderFilterBar({
         <select
           value={selectedSort}
           onChange={(e) => onSortChange(e.target.value as OrderSortOption)}
-          className="w-full sm:w-auto appearance-none h-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] pl-4 pr-9 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer hover:bg-gray-100 transition-colors"
+          className="w-full sm:w-auto appearance-none h-10 rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-9 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer hover:bg-gray-100 transition-colors hover:border-[#1877F2]/70"
         >
           {SORT_OPTIONS.map((sort) => (
             <option key={sort} value={sort}>
@@ -132,7 +132,7 @@ export function OrderFilterBar({
       <button
         type="button"
         onClick={onExport}
-        className="w-full sm:w-auto h-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-5 text-xs sm:text-sm font-medium text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center gap-2 transition-colors cursor-pointer sm:ml-auto"
+        className="w-full sm:w-auto h-10 rounded-full bg-[#F9FAFB] border border-slate-200 px-5 text-xs sm:text-sm font-medium text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center gap-2 transition-colors cursor-pointer sm:ml-auto hover:border-[#1877F2]/70 focus-within:border-[#1877F2]"
       >
         <Download className="w-4 h-4 text-[#9CA3AF]" />
         <span>Export</span>

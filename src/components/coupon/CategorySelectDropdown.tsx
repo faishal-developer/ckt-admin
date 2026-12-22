@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, X, Check } from 'lucide-react';
@@ -49,7 +49,7 @@ export const CategorySelectDropdown: React.FC<CategorySelectDropdownProps> = ({
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="w-full h-[50px] rounded-[5px] bg-white border border-[#9CA3AF] px-4 flex items-center justify-between text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+          className="w-full h-[50px] rounded-[5px] bg-white border border-slate-200 px-4 flex items-center justify-between text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
         >
           <span className={selectedIds.length > 0 ? 'text-[#4D4D4D] font-medium' : 'text-[#9CA3AF]'}>
             {selectedIds.length > 0
@@ -60,7 +60,7 @@ export const CategorySelectDropdown: React.FC<CategorySelectDropdownProps> = ({
         </button>
 
         {isOpen && (
-          <div className="absolute z-20 left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg p-2 space-y-1">
+          <div className="absolute z-20 left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-white border border-slate-200 rounded-[5px] shadow-lg p-2 space-y-1">
             {categories.map((cat) => {
               const isChecked = selectedIds.includes(cat.id);
               return (

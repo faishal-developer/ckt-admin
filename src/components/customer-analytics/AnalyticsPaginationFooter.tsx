@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown, ArrowLeftToLine, ArrowRightToLine, FileSpreadsheet } from "lucide-react";
@@ -59,23 +59,23 @@ export const AnalyticsPaginationFooter: React.FC<AnalyticsPaginationFooterProps>
   };
 
   return (
-    <div className="w-full bg-[#E2EDF4] border border-[#9CA3AF] rounded-[10px] p-4 flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full bg-[#E2EDF4] border border-slate-200 rounded-[10px] p-4 flex flex-wrap items-center justify-between gap-4">
       {/* Left: Selected count box & Page size dropdown */}
       <div className="flex items-center gap-3">
-        <div className="w-[100px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] flex items-center justify-center font-semibold text-[#808080] shadow-2xs">
+        <div className="w-[100px] h-[42px] bg-white border border-slate-200 rounded-[5px] flex items-center justify-center font-semibold text-[#808080] shadow-2xs">
           {displaySelected}
         </div>
         <div className="relative" ref={sizeRef}>
           <button
             type="button"
             onClick={() => setIsSizeOpen(!isSizeOpen)}
-            className="w-[100px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] flex items-center justify-center gap-1 font-semibold text-[#808080] shadow-2xs hover:bg-[#F9FAFB] cursor-pointer"
+            className="w-[100px] h-[42px] bg-white border border-slate-200 rounded-[5px] flex items-center justify-center gap-1 font-semibold text-[#808080] shadow-2xs hover:bg-[#F9FAFB] cursor-pointer"
           >
             <span>{pageSize}</span>
             <ChevronDown className="w-4 h-4 text-[#808080]" />
           </button>
           {isSizeOpen && (
-            <div className="absolute top-[48px] left-0 w-full bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg py-1 z-30">
+            <div className="absolute top-[48px] left-0 w-full bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-30">
               {[10, 20, 50].map((size) => (
                 <button
                   key={size}
@@ -144,7 +144,7 @@ export const AnalyticsPaginationFooter: React.FC<AnalyticsPaginationFooterProps>
 
       {/* Right: Ratio Box, Total & Export */}
       <div className="flex items-center gap-3">
-        <div className="w-[100px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] flex items-center justify-center font-semibold text-[#808080] shadow-2xs">
+        <div className="w-[100px] h-[42px] bg-white border border-slate-200 rounded-[5px] flex items-center justify-center font-semibold text-[#808080] shadow-2xs">
           {currentPage} / {maxPage}
         </div>
         <span className="font-semibold text-[#808080]">
@@ -163,7 +163,7 @@ export const AnalyticsPaginationFooter: React.FC<AnalyticsPaginationFooterProps>
                 handleGoTo();
               }
             }}
-            className="w-[75px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] text-center font-bold text-[#4D4D4D] outline-hidden shadow-2xs"
+            className="w-[75px] h-[42px] bg-white border border-slate-200 rounded-[5px] text-center font-bold text-[#4D4D4D] outline-hidden shadow-2xs"
           />
         </div>
         {onExport && (

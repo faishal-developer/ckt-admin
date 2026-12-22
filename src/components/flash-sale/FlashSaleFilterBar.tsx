@@ -49,10 +49,10 @@ export const FlashSaleFilterBar: React.FC<FlashSaleFilterBarProps> = ({
     SORT_OPTIONS.find((opt) => opt.value === sortBy)?.label || "Newest First";
 
   return (
-    <div className="mt-5 bg-white border border-[#9CA3AF] rounded-[5px] px-5 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+    <div className="mt-5 bg-white border border-slate-200 rounded-[5px] px-5 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
       {/* 1. Search Pill Input (Left) */}
       <div className="relative w-full sm:w-[380px]">
-        <div className="w-full h-[42px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-5 flex items-center justify-between">
+        <div className="w-full h-[42px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
           <input
             type="text"
             value={searchQuery}
@@ -72,7 +72,7 @@ export const FlashSaleFilterBar: React.FC<FlashSaleFilterBarProps> = ({
           className={`h-[40px] px-7 rounded-full text-sm font-semibold transition-colors ${
             viewMode === "summary"
               ? "bg-[#1877F2] text-white shadow-sm"
-              : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-slate-50"
+              : "bg-white text-[#4D4D4D] border border-slate-200 hover:bg-slate-50"
           }`}
         >
           Flash Summary
@@ -84,7 +84,7 @@ export const FlashSaleFilterBar: React.FC<FlashSaleFilterBarProps> = ({
           className={`h-[40px] px-7 rounded-full text-sm font-semibold transition-colors ${
             viewMode === "details"
               ? "bg-[#1877F2] text-white shadow-sm"
-              : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-slate-50"
+              : "bg-white text-[#4D4D4D] border border-slate-200 hover:bg-slate-50"
           }`}
         >
           Flash Details
@@ -96,7 +96,7 @@ export const FlashSaleFilterBar: React.FC<FlashSaleFilterBarProps> = ({
         <button
           type="button"
           onClick={() => setIsSortOpen((prev) => !prev)}
-          className="h-[42px] min-w-[200px] px-5 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] flex items-center justify-between gap-2 text-sm hover:border-[#1877F2] transition-colors"
+          className="h-[42px] min-w-[200px] px-5 rounded-full bg-[#F9FAFB] border border-slate-200 flex items-center justify-between gap-2 text-sm hover:border-[#1877F2] transition-colors"
         >
           <div className="flex items-center gap-1.5 truncate">
             <span className="text-[#9CA3AF] font-medium">Sort By:</span>

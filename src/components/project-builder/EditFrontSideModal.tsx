@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { Plus, Trash2, X } from "lucide-react";
@@ -66,7 +66,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
       <form
         onSubmit={handleSave}
-        className="bg-white w-full max-w-[700px] rounded-[6px] border border-[#9CA3AF] shadow-xl flex flex-col max-h-[88vh] overflow-hidden"
+        className="bg-white w-full max-w-[700px] rounded-[6px] border border-slate-200 shadow-xl flex flex-col max-h-[88vh] overflow-hidden"
       >
         <div className="px-5 py-3.5 bg-[#F1F4F7] border-b border-[#E2E8F0] flex items-center justify-between">
           <div>
@@ -96,7 +96,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
                 type="text"
                 value={heroTitle}
                 onChange={(e) => setHeroTitle(e.target.value)}
-                className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+                className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
               />
             </div>
             <div>
@@ -105,7 +105,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
                 rows={2}
                 value={heroSubtitle}
                 onChange={(e) => setHeroSubtitle(e.target.value)}
-                className="w-full p-2.5 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+                className="w-full p-2.5 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
               />
             </div>
             <div>
@@ -115,7 +115,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
                 value={bannerImageUrl}
                 onChange={(e) => setBannerImageUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+                className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
               />
             </div>
           </div>
@@ -129,7 +129,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
                 <select
                   value={bundleDiscountType}
                   onChange={(e) => setBundleDiscountType(e.target.value as BundleDiscountType)}
-                  className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D]"
+                  className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs font-semibold text-[#4D4D4D]"
                 >
                   <option value="NONE">None (Sum individual prices)</option>
                   <option value="PERCENT">Percentage (%)</option>
@@ -146,7 +146,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
                   disabled={bundleDiscountType === "NONE"}
                   value={bundleDiscountValue}
                   onChange={(e) => setBundleDiscountValue(Number(e.target.value))}
-                  className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D] disabled:opacity-50"
+                  className="w-full h-[38px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D] disabled:opacity-50"
                 />
               </div>
             </div>
@@ -202,7 +202,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
                     next[idx] = e.target.value;
                     setGuideSteps(next);
                   }}
-                  className="flex-1 h-[34px] px-3 rounded-[4px] bg-white border border-[#9CA3AF] text-xs text-[#4D4D4D]"
+                  className="flex-1 h-[34px] px-3 rounded-[4px] bg-white border border-slate-200 text-xs text-[#4D4D4D]"
                 />
                 <button
                   type="button"
@@ -220,7 +220,7 @@ export const EditFrontSideModal: React.FC<EditFrontSideModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="h-[38px] px-5 rounded-full bg-white border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] cursor-pointer"
+            className="h-[38px] px-5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#4D4D4D] cursor-pointer"
           >
             Cancel
           </button>

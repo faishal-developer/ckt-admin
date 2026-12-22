@@ -8,7 +8,6 @@ import {
   SeriesConfigItem,
 } from "@/types/productViewAnalytics";
 import {
-  MOCK_YEARLY_VIEW_SERIES,
   MOCK_MONTHLY_VIEW_SERIES,
   MOCK_WEEKLY_VIEW_SERIES,
   MOCK_DAILY_VIEW_SERIES,
@@ -17,10 +16,10 @@ import {
 const SERIES_CONFIG: SeriesConfigItem[] = [
   { key: "totalView", label: "Total View", stroke: "#8979FF", gradientId: "viewGrad", filterId: "glow1" },
   { key: "uniqueVisitor", label: "Unique Visitor", stroke: "#FF928A", gradientId: "visitorGrad", filterId: "glow2" },
-  { key: "addToCartCount", label: "Add to Cart Count", stroke: "#3CC3DF", gradientId: "cartGrad", filterId: "glow3" },
+  { key: "fullViewCount", label: "Full View Count", stroke: "#3CC3DF", gradientId: "fullViewGrad", filterId: "glow3" },
 ];
 
-const TIMEFRAMES: ChartTimeframe[] = ["Daily", "Weekly", "Monthly", "Yearly"];
+const TIMEFRAMES: ChartTimeframe[] = ["Daily", "Weekly", "Monthly"];
 
 // Monotone / Catmull-Rom cubic Bezier path generator
 function buildSmoothSplinePath(points: Array<{ x: number; y: number }>): string {
@@ -41,20 +40,19 @@ function buildSmoothSplinePath(points: Array<{ x: number; y: number }>): string 
 }
 
 export const ProductViewSplineChart: React.FC = () => {
-  const [timeframe, setTimeframe] = useState<ChartTimeframe>("Yearly");
+  const [timeframe, setTimeframe] = useState<ChartTimeframe>("Monthly");
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [visibleSeries, setVisibleSeries] = useState<SeriesVisibilityState>({
     totalView: true,
     uniqueVisitor: true,
-    addToCartCount: true,
+    fullViewCount: true,
   });
 
   const rawData: ProductViewSplinePoint[] = useMemo(() => {
     switch (timeframe) {
       case "Daily": return MOCK_DAILY_VIEW_SERIES;
       case "Weekly": return MOCK_WEEKLY_VIEW_SERIES;
-      case "Monthly": return MOCK_MONTHLY_VIEW_SERIES;
-      default: return MOCK_YEARLY_VIEW_SERIES;
+      default: return MOCK_MONTHLY_VIEW_SERIES;
     }
   }, [timeframe]);
 
@@ -78,7 +76,7 @@ export const ProductViewSplineChart: React.FC = () => {
     return {
       totalView: mapPts("totalView"),
       uniqueVisitor: mapPts("uniqueVisitor"),
-      addToCartCount: mapPts("addToCartCount"),
+      fullViewCount: mapPts("fullViewCount"),
     };
   }, [rawData, plotW, plotH, bottomY]);
 
@@ -98,31 +96,47 @@ export const ProductViewSplineChart: React.FC = () => {
 
   return (
     <div className="w-full min-h-[600px] rounded-[10px] bg-[#14141C] shadow-[0_1px_2px_rgba(0,0,0,0.25)] px-4 sm:px-6 pt-7 pb-6 select-none relative">
-      {/* Top Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6 px-1">
+      {/* Chart Heading */}
+      <div className="mb-3 px-1">
         <h2 className="text-[20px] font-medium text-white tracking-wide">
           Product View & Sales Analytics
         </h2>
+      </div>
 
+      {/* Top Controls Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10 px-1">
         {/* Legend Series Toggles */}
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-5">
           {SERIES_CONFIG.map((s) => {
             const isVis = visibleSeries[s.key];
             return (
-              <button
+              <label
                 key={s.key}
-                type="button"
-                onClick={() => setVisibleSeries((p) => ({ ...p, [s.key]: !p[s.key] }))}
-                className={`flex items-center gap-2 text-xs transition-opacity cursor-pointer ${
-                  isVis ? "opacity-100" : "opacity-30"
+                className={`inline-flex items-center gap-2 text-xs select-none transition-opacity cursor-pointer ${
+                  isVis ? "opacity-100" : "opacity-55 hover:opacity-80"
                 }`}
               >
-                <span className="flex items-center">
-                  <span className="w-4 h-[2px] rounded" style={{ backgroundColor: s.stroke }} />
-                  <span className="size-[7px] rounded-full -ml-[9px] border-[1.5px] bg-[#1A1F26]" style={{ borderColor: s.stroke }} />
+                <input
+                  type="checkbox"
+                  checked={isVis}
+                  onChange={() => setVisibleSeries((p) => ({ ...p, [s.key]: !p[s.key] }))}
+                  className="sr-only"
+                />
+                <span
+                  className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+                  style={{
+                    borderColor: s.stroke,
+                    backgroundColor: isVis ? s.stroke : "transparent",
+                  }}
+                >
+                  {isVis && (
+                    <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#14141C]" fill="none">
+                      <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
                 </span>
-                <span className="text-white/80 font-medium">{s.label}</span>
-              </button>
+                <span className="text-white/90 font-medium">{s.label}</span>
+              </label>
             );
           })}
         </div>
@@ -269,17 +283,17 @@ export const ProductViewSplineChart: React.FC = () => {
                   <span className="font-bold text-white">{hoveredData.uniqueVisitor.toLocaleString()}</span>
                 </div>
               )}
-              {visibleSeries.addToCartCount && (
+              {visibleSeries.fullViewCount && (
                 <div className="flex items-center justify-between gap-3 text-[#3CC3DF]">
-                  <span>Add to Cart:</span>
-                  <span className="font-bold text-white">{hoveredData.addToCartCount.toLocaleString()}</span>
+                  <span>Full View Count:</span>
+                  <span className="font-bold text-white">{hoveredData.fullViewCount.toLocaleString()}</span>
                 </div>
               )}
               {hoveredData.totalView > 0 && (
                 <div className="pt-1 mt-1 border-t border-white/10 flex items-center justify-between gap-3 text-[11px] text-[#25D366]">
-                  <span>Cart Conv. Rate:</span>
+                  <span>Full View Rate:</span>
                   <span className="font-bold">
-                    {((hoveredData.addToCartCount / hoveredData.totalView) * 100).toFixed(1)}%
+                    {((hoveredData.fullViewCount / hoveredData.totalView) * 100).toFixed(1)}%
                   </span>
                 </div>
               )}

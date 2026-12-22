@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Layers } from "lucide-react";
@@ -47,7 +47,7 @@ export const ProjectSelectorStrip: React.FC<ProjectSelectorStripProps> = ({
               className={`w-[200px] h-[60px] shrink-0 rounded-[5px] px-2.5 flex items-center gap-2.5 transition-all cursor-pointer ${
                 isActive
                   ? "bg-[#1877F2] text-[#F2F2F2] shadow-sm border border-[#1877F2]"
-                  : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                  : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
               }`}
             >
               <div className="w-[49px] h-[49px] shrink-0 rounded-full bg-[#F9FAFB] border border-[#E2E8F0] overflow-hidden flex items-center justify-center">

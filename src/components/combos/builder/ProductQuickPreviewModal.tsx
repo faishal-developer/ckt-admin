@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -29,7 +29,7 @@ export const ProductQuickPreviewModal: React.FC<ProductQuickPreviewModalProps> =
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-2xs p-4">
-      <div className="bg-white w-full max-w-2xl rounded-[8px] border border-gray-300 shadow-2xl flex flex-col max-h-[88vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white w-full max-w-2xl rounded-[8px] border border-slate-200 shadow-2xl flex flex-col max-h-[88vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="bg-[#F9FAFB] border-b border-gray-200 px-5 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -75,7 +75,7 @@ export const ProductQuickPreviewModal: React.FC<ProductQuickPreviewModalProps> =
                       className={`w-12 h-12 rounded border relative overflow-hidden shrink-0 ${
                         selectedImage === img
                           ? "border-[#1877F2] ring-1 ring-[#1877F2]"
-                          : "border-gray-200 hover:border-gray-400"
+                          : "border-gray-200 hover:border-slate-300"
                       }`}
                     >
                       <Image

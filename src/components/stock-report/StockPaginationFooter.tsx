@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -45,24 +45,24 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
     <div className="w-full max-w-[1080px] mx-auto min-h-[60px] rounded-[5px] bg-[#E2EDF4] px-4 sm:px-7 py-2.5 flex flex-wrap items-center justify-between gap-4">
       {/* Left Controls */}
       <div className="flex items-center gap-3">
-        {/* Selected count box: "2 Select" (w-[150px], h-[42px], rounded-[5px], bg-white, border border-[#9CA3AF], font-bold text-[#808080]) */}
-        <div className="w-[150px] h-[42px] rounded-[5px] bg-white border border-[#9CA3AF] flex items-center justify-center text-sm font-bold text-[#808080] shadow-xs">
+        {/* Selected count box: "2 Select" (w-[150px], h-[42px], rounded-[5px], bg-white, border border-slate-200, font-bold text-[#808080]) */}
+        <div className="w-[150px] h-[42px] rounded-[5px] bg-white border border-slate-200 flex items-center justify-center text-sm font-bold text-[#808080] shadow-xs">
           {selectedCount} Select
         </div>
 
-        {/* Per-page dropdown: "10" with downward chevron (w-[100px], h-[42px], rounded-[5px], bg-white, border border-[#9CA3AF], font-bold text-[#808080]) */}
+        {/* Per-page dropdown: "10" with downward chevron (w-[100px], h-[42px], rounded-[5px], bg-white, border border-slate-200, font-bold text-[#808080]) */}
         <div className="relative w-[100px] h-[42px]">
           <button
             type="button"
             onClick={() => setIsSizeOpen((prev) => !prev)}
-            className="w-full h-full rounded-[5px] bg-white border border-[#9CA3AF] px-3 flex items-center justify-between text-sm font-bold text-[#808080] shadow-xs focus:outline-none cursor-pointer"
+            className="w-full h-full rounded-[5px] bg-white border border-slate-200 px-3 flex items-center justify-between text-sm font-bold text-[#808080] shadow-xs focus:outline-none cursor-pointer"
           >
             <span>{pageSize}</span>
             <ChevronDown className="w-4 h-4 text-[#808080]" />
           </button>
 
           {isSizeOpen && (
-            <div className="absolute left-0 bottom-[46px] w-full bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg py-1 z-20">
+            <div className="absolute left-0 bottom-[46px] w-full bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-20">
               {[10, 20, 50].map((size) => (
                 <button
                   key={size}
@@ -177,8 +177,8 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
 
       {/* Right Info & Export */}
       <div className="flex items-center gap-3">
-        {/* Fraction badge box: "3/25" (w-[100px], h-[42px], rounded-[5px], bg-white, border border-[#9CA3AF], font-bold text-[#808080]) */}
-        <div className="w-[100px] h-[42px] rounded-[5px] bg-white border border-[#9CA3AF] flex items-center justify-center text-sm font-bold text-[#808080] shadow-xs">
+        {/* Fraction badge box: "3/25" (w-[100px], h-[42px], rounded-[5px], bg-white, border border-slate-200, font-bold text-[#808080]) */}
+        <div className="w-[100px] h-[42px] rounded-[5px] bg-white border border-slate-200 flex items-center justify-center text-sm font-bold text-[#808080] shadow-xs">
           {currentPage}/{totalPages}
         </div>
 
@@ -197,7 +197,7 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
             value={jumpPage}
             onChange={(e) => setJumpPage(e.target.value)}
             placeholder="#"
-            className="w-[75px] h-[42px] rounded-[5px] bg-white border-[0.5px] border-[#9CA3AF] px-2 text-center text-sm font-bold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+            className="w-[75px] h-[42px] rounded-[5px] bg-white border border-slate-200 px-2 text-center text-sm font-bold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
           />
         </form>
 

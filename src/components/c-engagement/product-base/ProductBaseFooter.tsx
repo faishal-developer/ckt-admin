@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -67,14 +67,14 @@ export const ProductBaseFooter: React.FC<ProductBaseFooterProps> = ({
         <button
           type="button"
           onClick={() => setIsBulkOpen((prev) => !prev)}
-          className="w-[150px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-[13px] font-semibold text-[#808080] flex items-center justify-between hover:border-[#1877F2] transition-colors cursor-pointer"
+          className="w-[150px] h-[42px] bg-white border border-slate-200 rounded-[5px] px-3 text-[13px] font-semibold text-[#808080] flex items-center justify-between hover:border-[#1877F2] transition-colors cursor-pointer"
         >
           <span>{selectedCount} Select</span>
           <ChevronDown size={16} className="text-[#808080]" />
         </button>
 
         {isBulkOpen && (
-          <div className="absolute left-0 bottom-full mb-1 w-[150px] bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg py-1 z-30 animate-in fade-in zoom-in-95 duration-150">
+          <div className="absolute left-0 bottom-full mb-1 w-[150px] bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-30 animate-in fade-in zoom-in-95 duration-150">
             <button
               type="button"
               onClick={() => {
@@ -114,14 +114,14 @@ export const ProductBaseFooter: React.FC<ProductBaseFooterProps> = ({
         <button
           type="button"
           onClick={() => setIsPageSizeOpen((prev) => !prev)}
-          className="w-[100px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-[13px] font-semibold text-[#808080] flex items-center justify-between hover:border-[#1877F2] transition-colors cursor-pointer"
+          className="w-[100px] h-[42px] bg-white border border-slate-200 rounded-[5px] px-3 text-[13px] font-semibold text-[#808080] flex items-center justify-between hover:border-[#1877F2] transition-colors cursor-pointer"
         >
           <span>{pageSize}</span>
           <ChevronDown size={16} className="text-[#808080]" />
         </button>
 
         {isPageSizeOpen && (
-          <div className="absolute left-0 bottom-full mb-1 w-[100px] bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg py-1 z-30 animate-in fade-in zoom-in-95 duration-150">
+          <div className="absolute left-0 bottom-full mb-1 w-[100px] bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-30 animate-in fade-in zoom-in-95 duration-150">
             {[10, 25, 50, 100].map((size) => (
               <button
                 key={size}
@@ -226,7 +226,7 @@ export const ProductBaseFooter: React.FC<ProductBaseFooterProps> = ({
       </div>
 
       {/* 4. Page Fraction Badge */}
-      <div className="w-[100px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] flex items-center justify-center text-[13px] font-bold text-[#808080] shrink-0">
+      <div className="w-[100px] h-[42px] bg-white border border-slate-200 rounded-[5px] flex items-center justify-center text-[13px] font-bold text-[#808080] shrink-0">
         {currentPage} / {totalPages || 25}
       </div>
 
@@ -244,7 +244,7 @@ export const ProductBaseFooter: React.FC<ProductBaseFooterProps> = ({
           onChange={(e) => setGoToValue(e.target.value)}
           onKeyDown={handleGoToSubmit}
           placeholder=""
-          className="w-[75px] h-[42px] bg-white border border-[#9CA3AF] rounded-[5px] text-center text-[13px] text-[#4D4D4D] outline-none focus:border-[#1877F2]"
+          className="w-[75px] h-[42px] bg-white border border-slate-200 rounded-[5px] text-center text-[13px] text-[#4D4D4D] outline-none focus:border-[#1877F2]"
         />
       </div>
 

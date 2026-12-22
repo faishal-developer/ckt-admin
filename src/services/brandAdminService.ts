@@ -1,7 +1,5 @@
 // admin/src/services/brandAdminService.ts
 
-import fs from 'node:fs';
-import path from 'node:path';
 import {
   BrandItem,
   BrandFormData,
@@ -11,30 +9,14 @@ import {
 } from '../components/brands/types';
 import { INITIAL_MOCK_BRANDS } from '../components/brands/mockBrands';
 
-const BRANDS_STORE_FILE = path.join(process.cwd(), '.data', 'brands.json');
 let brandsStore: BrandItem[] = [...INITIAL_MOCK_BRANDS];
 
 function syncBrandsFromDisk(): BrandItem[] {
-  try {
-    if (!fs.existsSync(BRANDS_STORE_FILE)) return brandsStore;
-    const raw = fs.readFileSync(BRANDS_STORE_FILE, 'utf-8');
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      brandsStore = parsed;
-    }
-  } catch {
-    // Safe fallback to in-memory seed
-  }
   return brandsStore;
 }
 
 function persistBrandsToDisk(): void {
-  try {
-    fs.mkdirSync(path.dirname(BRANDS_STORE_FILE), { recursive: true });
-    fs.writeFileSync(BRANDS_STORE_FILE, JSON.stringify(brandsStore, null, 2), 'utf-8');
-  } catch {
-    // Ignore if filesystem is read-only
-  }
+  // In-memory store only (backend persistence handled in dedicated backend repo)
 }
 
 const slugify = (text: string): string => {

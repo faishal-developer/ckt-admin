@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -31,7 +31,7 @@ export const ComboTopHeader: React.FC<ComboTopHeaderProps> = ({
         <button
           type="button"
           onClick={onOpenCategoryModal}
-          className="h-10 px-4 rounded-[5px] border border-[#9CA3AF] bg-white hover:bg-gray-50 text-[#4D4D4D] text-xs md:text-sm font-semibold flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
+          className="h-10 px-4 rounded-[5px] border border-slate-200 bg-white hover:bg-gray-50 text-[#4D4D4D] text-xs md:text-sm font-semibold flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
           title="Manage Combo Categories"
         >
           <FolderKanban className="w-4 h-4 text-[#1877F2]" />

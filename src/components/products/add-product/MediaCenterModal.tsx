@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/MediaCenterModal.tsx
+﻿// admin/src/components/products/add-product/MediaCenterModal.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -58,7 +58,7 @@ export const MediaCenterModal: React.FC<MediaCenterModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white rounded-[8px] border border-[#9CA3AF] shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div className="bg-white rounded-[8px] border border-slate-200 shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#F1F4F7]">
           <div className="flex items-center gap-2.5">
@@ -105,7 +105,7 @@ export const MediaCenterModal: React.FC<MediaCenterModalProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search media..."
-                className="w-full h-8 pl-9 pr-3 rounded-[5px] border border-[#9CA3AF] text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+                className="w-full h-8 pl-9 pr-3 rounded-[5px] border border-slate-200 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
               />
             </div>
           )}
@@ -150,7 +150,7 @@ export const MediaCenterModal: React.FC<MediaCenterModalProps> = ({
               })}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center h-64 border-2 border-dashed border-[#9CA3AF] rounded-[8px] bg-[#F9FAFB] p-6 text-center">
+            <div className="flex flex-col items-center justify-center h-64 border-2 border-dashed border-slate-200 rounded-[8px] bg-[#F9FAFB] p-6 text-center">
               <Upload className="w-10 h-10 text-[#1877F2] mb-3 stroke-[1.75]" />
               <p className="text-sm font-semibold text-[#4D4D4D] mb-1">Upload New Media File</p>
               <p className="text-xs text-[#9CA3AF] mb-4">Supports PNG, JPG, WEBP, or MP4 (Max 15MB)</p>
@@ -181,7 +181,7 @@ export const MediaCenterModal: React.FC<MediaCenterModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-8 px-4 rounded-[5px] border border-[#9CA3AF] bg-white text-xs font-semibold text-[#4D4D4D] hover:bg-gray-50 cursor-pointer"
+              className="h-8 px-4 rounded-[5px] border border-slate-200 bg-white text-xs font-semibold text-[#4D4D4D] hover:bg-gray-50 cursor-pointer"
             >
               Cancel
             </button>

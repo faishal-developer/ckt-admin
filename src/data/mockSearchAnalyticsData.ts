@@ -26,63 +26,72 @@ export const MOCK_SORT_OPTIONS: SearchSortOption[] = [
 ];
 
 export const MOCK_YEARLY_SERIES: SplineDataPoint[] = [
-  { timeLabel: "Jan", totalSearch: 45, uniqueUser: 25, totalKeywords: 35 },
-  { timeLabel: "Feb", totalSearch: 52, uniqueUser: 28, totalKeywords: 40 },
-  { timeLabel: "Mar", totalSearch: 68, uniqueUser: 42, totalKeywords: 55 },
-  { timeLabel: "Apr", totalSearch: 60, uniqueUser: 38, totalKeywords: 48 },
-  { timeLabel: "May", totalSearch: 75, uniqueUser: 50, totalKeywords: 62 },
-  { timeLabel: "Jun", totalSearch: 88, uniqueUser: 65, totalKeywords: 70 },
-  { timeLabel: "Jul", totalSearch: 70, uniqueUser: 48, totalKeywords: 58 },
-  { timeLabel: "Aug", totalSearch: 82, uniqueUser: 55, totalKeywords: 64 },
-  { timeLabel: "Sep", totalSearch: 95, uniqueUser: 72, totalKeywords: 78 },
-  { timeLabel: "Oct", totalSearch: 78, uniqueUser: 58, totalKeywords: 66 },
-  { timeLabel: "Nov", totalSearch: 85, uniqueUser: 62, totalKeywords: 72 },
-  { timeLabel: "Dec", totalSearch: 98, uniqueUser: 80, totalKeywords: 88 },
+  { timeLabel: "Jan", totalKeywords: 35, totalHit: 45, matchSearched: 32, notMatchedSearch: 13, uniqueUser: 25 },
+  { timeLabel: "Feb", totalKeywords: 40, totalHit: 52, matchSearched: 38, notMatchedSearch: 14, uniqueUser: 28 },
+  { timeLabel: "Mar", totalKeywords: 55, totalHit: 68, matchSearched: 51, notMatchedSearch: 17, uniqueUser: 42 },
+  { timeLabel: "Apr", totalKeywords: 48, totalHit: 60, matchSearched: 44, notMatchedSearch: 16, uniqueUser: 38 },
+  { timeLabel: "May", totalKeywords: 62, totalHit: 75, matchSearched: 56, notMatchedSearch: 19, uniqueUser: 50 },
+  { timeLabel: "Jun", totalKeywords: 70, totalHit: 88, matchSearched: 66, notMatchedSearch: 22, uniqueUser: 65 },
+  { timeLabel: "Jul", totalKeywords: 58, totalHit: 70, matchSearched: 52, notMatchedSearch: 18, uniqueUser: 48 },
+  { timeLabel: "Aug", totalKeywords: 64, totalHit: 82, matchSearched: 61, notMatchedSearch: 21, uniqueUser: 55 },
+  { timeLabel: "Sep", totalKeywords: 78, totalHit: 95, matchSearched: 72, notMatchedSearch: 23, uniqueUser: 72 },
+  { timeLabel: "Oct", totalKeywords: 66, totalHit: 78, matchSearched: 60, notMatchedSearch: 18, uniqueUser: 58 },
+  { timeLabel: "Nov", totalKeywords: 72, totalHit: 85, matchSearched: 65, notMatchedSearch: 20, uniqueUser: 62 },
+  { timeLabel: "Dec", totalKeywords: 88, totalHit: 98, matchSearched: 79, notMatchedSearch: 19, uniqueUser: 80 },
 ];
 
 export const MOCK_MONTHLY_SERIES: SplineDataPoint[] = [
-  { timeLabel: "Day 1", totalSearch: 35, uniqueUser: 20, totalKeywords: 28 },
-  { timeLabel: "Day 3", totalSearch: 48, uniqueUser: 30, totalKeywords: 36 },
-  { timeLabel: "Day 6", totalSearch: 62, uniqueUser: 40, totalKeywords: 50 },
-  { timeLabel: "Day 9", totalSearch: 55, uniqueUser: 35, totalKeywords: 44 },
-  { timeLabel: "Day 12", totalSearch: 70, uniqueUser: 48, totalKeywords: 58 },
-  { timeLabel: "Day 15", totalSearch: 82, uniqueUser: 60, totalKeywords: 68 },
-  { timeLabel: "Day 18", totalSearch: 68, uniqueUser: 45, totalKeywords: 54 },
-  { timeLabel: "Day 21", totalSearch: 78, uniqueUser: 52, totalKeywords: 64 },
-  { timeLabel: "Day 24", totalSearch: 90, uniqueUser: 68, totalKeywords: 74 },
-  { timeLabel: "Day 27", totalSearch: 74, uniqueUser: 50, totalKeywords: 60 },
-  { timeLabel: "Day 29", totalSearch: 86, uniqueUser: 64, totalKeywords: 70 },
-  { timeLabel: "Day 31", totalSearch: 92, uniqueUser: 72, totalKeywords: 80 },
+  { timeLabel: "Day 1", totalKeywords: 28, totalHit: 35, matchSearched: 24, notMatchedSearch: 11, uniqueUser: 20 },
+  { timeLabel: "Day 3", totalKeywords: 36, totalHit: 48, matchSearched: 35, notMatchedSearch: 13, uniqueUser: 30 },
+  { timeLabel: "Day 6", totalKeywords: 50, totalHit: 62, matchSearched: 47, notMatchedSearch: 15, uniqueUser: 40 },
+  { timeLabel: "Day 9", totalKeywords: 44, totalHit: 55, matchSearched: 40, notMatchedSearch: 15, uniqueUser: 35 },
+  { timeLabel: "Day 12", totalKeywords: 58, totalHit: 70, matchSearched: 53, notMatchedSearch: 17, uniqueUser: 48 },
+  { timeLabel: "Day 15", totalKeywords: 68, totalHit: 82, matchSearched: 62, notMatchedSearch: 20, uniqueUser: 60 },
+  { timeLabel: "Day 18", totalKeywords: 54, totalHit: 68, matchSearched: 50, notMatchedSearch: 18, uniqueUser: 45 },
+  { timeLabel: "Day 21", totalKeywords: 64, totalHit: 78, matchSearched: 59, notMatchedSearch: 19, uniqueUser: 52 },
+  { timeLabel: "Day 24", totalKeywords: 74, totalHit: 90, matchSearched: 69, notMatchedSearch: 21, uniqueUser: 68 },
+  { timeLabel: "Day 27", totalKeywords: 60, totalHit: 74, matchSearched: 56, notMatchedSearch: 18, uniqueUser: 50 },
+  { timeLabel: "Day 29", totalKeywords: 70, totalHit: 86, matchSearched: 65, notMatchedSearch: 21, uniqueUser: 64 },
+  { timeLabel: "Day 31", totalKeywords: 80, totalHit: 92, matchSearched: 72, notMatchedSearch: 20, uniqueUser: 72 },
 ];
 
 export const MOCK_WEEKLY_SERIES: SplineDataPoint[] = [
-  { timeLabel: "W1", totalSearch: 40, uniqueUser: 24, totalKeywords: 32 },
-  { timeLabel: "W2", totalSearch: 55, uniqueUser: 34, totalKeywords: 42 },
-  { timeLabel: "W3", totalSearch: 72, uniqueUser: 46, totalKeywords: 58 },
-  { timeLabel: "W4", totalSearch: 64, uniqueUser: 40, totalKeywords: 50 },
-  { timeLabel: "W5", totalSearch: 78, uniqueUser: 52, totalKeywords: 62 },
-  { timeLabel: "W6", totalSearch: 85, uniqueUser: 60, totalKeywords: 68 },
-  { timeLabel: "W7", totalSearch: 70, uniqueUser: 48, totalKeywords: 56 },
-  { timeLabel: "W8", totalSearch: 80, uniqueUser: 54, totalKeywords: 65 },
-  { timeLabel: "W9", totalSearch: 92, uniqueUser: 70, totalKeywords: 76 },
-  { timeLabel: "W10", totalSearch: 82, uniqueUser: 58, totalKeywords: 68 },
-  { timeLabel: "W11", totalSearch: 88, uniqueUser: 65, totalKeywords: 72 },
-  { timeLabel: "W12", totalSearch: 96, uniqueUser: 78, totalKeywords: 84 },
+  { timeLabel: "W1", totalKeywords: 32, totalHit: 40, matchSearched: 29, notMatchedSearch: 11, uniqueUser: 24 },
+  { timeLabel: "W2", totalKeywords: 42, totalHit: 55, matchSearched: 41, notMatchedSearch: 14, uniqueUser: 34 },
+  { timeLabel: "W3", totalKeywords: 58, totalHit: 72, matchSearched: 54, notMatchedSearch: 18, uniqueUser: 46 },
+  { timeLabel: "W4", totalKeywords: 50, totalHit: 64, matchSearched: 48, notMatchedSearch: 16, uniqueUser: 40 },
+  { timeLabel: "W5", totalKeywords: 62, totalHit: 78, matchSearched: 59, notMatchedSearch: 19, uniqueUser: 52 },
+  { timeLabel: "W6", totalKeywords: 68, totalHit: 85, matchSearched: 64, notMatchedSearch: 21, uniqueUser: 60 },
+  { timeLabel: "W7", totalKeywords: 56, totalHit: 70, matchSearched: 52, notMatchedSearch: 18, uniqueUser: 48 },
+  { timeLabel: "W8", totalKeywords: 65, totalHit: 80, matchSearched: 61, notMatchedSearch: 19, uniqueUser: 54 },
+  { timeLabel: "W9", totalKeywords: 76, totalHit: 92, matchSearched: 71, notMatchedSearch: 21, uniqueUser: 70 },
+  { timeLabel: "W10", totalKeywords: 68, totalHit: 82, matchSearched: 63, notMatchedSearch: 19, uniqueUser: 58 },
+  { timeLabel: "W11", totalKeywords: 72, totalHit: 88, matchSearched: 67, notMatchedSearch: 21, uniqueUser: 65 },
+  { timeLabel: "W12", totalKeywords: 84, totalHit: 96, matchSearched: 75, notMatchedSearch: 21, uniqueUser: 78 },
 ];
 
 export const MOCK_DAILY_SERIES: SplineDataPoint[] = [
-  { timeLabel: "00:00", totalSearch: 18, uniqueUser: 10, totalKeywords: 14 },
-  { timeLabel: "02:00", totalSearch: 12, uniqueUser: 6, totalKeywords: 10 },
-  { timeLabel: "04:00", totalSearch: 10, uniqueUser: 5, totalKeywords: 8 },
-  { timeLabel: "06:00", totalSearch: 25, uniqueUser: 15, totalKeywords: 20 },
-  { timeLabel: "08:00", totalSearch: 58, uniqueUser: 38, totalKeywords: 46 },
-  { timeLabel: "10:00", totalSearch: 82, uniqueUser: 60, totalKeywords: 68 },
-  { timeLabel: "12:00", totalSearch: 94, uniqueUser: 74, totalKeywords: 78 },
-  { timeLabel: "14:00", totalSearch: 88, uniqueUser: 68, totalKeywords: 72 },
-  { timeLabel: "16:00", totalSearch: 76, uniqueUser: 56, totalKeywords: 62 },
-  { timeLabel: "18:00", totalSearch: 86, uniqueUser: 64, totalKeywords: 70 },
-  { timeLabel: "20:00", totalSearch: 92, uniqueUser: 72, totalKeywords: 76 },
-  { timeLabel: "22:00", totalSearch: 64, uniqueUser: 42, totalKeywords: 52 },
+  { timeLabel: "00:00", totalKeywords: 14, totalHit: 18, matchSearched: 13, notMatchedSearch: 5, uniqueUser: 10 },
+  { timeLabel: "02:00", totalKeywords: 10, totalHit: 12, matchSearched: 9, notMatchedSearch: 3, uniqueUser: 6 },
+  { timeLabel: "04:00", totalKeywords: 8, totalHit: 10, matchSearched: 7, notMatchedSearch: 3, uniqueUser: 5 },
+  { timeLabel: "06:00", totalKeywords: 20, totalHit: 25, matchSearched: 18, notMatchedSearch: 7, uniqueUser: 15 },
+  { timeLabel: "08:00", totalKeywords: 46, totalHit: 58, matchSearched: 43, notMatchedSearch: 15, uniqueUser: 38 },
+  { timeLabel: "10:00", totalKeywords: 68, totalHit: 82, matchSearched: 62, notMatchedSearch: 20, uniqueUser: 60 },
+  { timeLabel: "12:00", totalKeywords: 78, totalHit: 94, matchSearched: 72, notMatchedSearch: 22, uniqueUser: 74 },
+  { timeLabel: "14:00", totalKeywords: 72, totalHit: 88, matchSearched: 67, notMatchedSearch: 21, uniqueUser: 68 },
+  { timeLabel: "16:00", totalKeywords: 62, totalHit: 76, matchSearched: 57, notMatchedSearch: 19, uniqueUser: 56 },
+  { timeLabel: "18:00", totalKeywords: 70, totalHit: 86, matchSearched: 65, notMatchedSearch: 21, uniqueUser: 64 },
+  { timeLabel: "20:00", totalKeywords: 76, totalHit: 92, matchSearched: 70, notMatchedSearch: 22, uniqueUser: 72 },
+  { timeLabel: "22:00", totalKeywords: 52, totalHit: 64, matchSearched: 48, notMatchedSearch: 16, uniqueUser: 42 },
+];
+
+export const MOCK_HOURLY_SERIES: SplineDataPoint[] = [
+  { timeLabel: "10m", totalKeywords: 11, totalHit: 14, matchSearched: 10, notMatchedSearch: 4, uniqueUser: 9 },
+  { timeLabel: "20m", totalKeywords: 17, totalHit: 22, matchSearched: 16, notMatchedSearch: 6, uniqueUser: 14 },
+  { timeLabel: "30m", totalKeywords: 24, totalHit: 31, matchSearched: 23, notMatchedSearch: 8, uniqueUser: 20 },
+  { timeLabel: "40m", totalKeywords: 22, totalHit: 28, matchSearched: 20, notMatchedSearch: 8, uniqueUser: 18 },
+  { timeLabel: "50m", totalKeywords: 29, totalHit: 36, matchSearched: 27, notMatchedSearch: 9, uniqueUser: 24 },
+  { timeLabel: "Now", totalKeywords: 34, totalHit: 42, matchSearched: 32, notMatchedSearch: 10, uniqueUser: 29 },
 ];
 
 export const getSeriesByGranularity = (granularity: TimeGranularity): SplineDataPoint[] => {
@@ -92,11 +101,8 @@ export const getSeriesByGranularity = (granularity: TimeGranularity): SplineData
     case "weekly":
       return MOCK_WEEKLY_SERIES;
     case "monthly":
-      return MOCK_MONTHLY_SERIES;
-    case "yearly":
-      return MOCK_YEARLY_SERIES;
     default:
-      return MOCK_YEARLY_SERIES;
+      return MOCK_MONTHLY_SERIES;
   }
 };
 

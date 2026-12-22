@@ -3,7 +3,10 @@
 import React, { useState, useMemo } from "react";
 import { ChevronDown, MapPin } from "lucide-react";
 import { DivisionOrderStat } from "@/types/dashboard";
-import { MOCK_DIVISION_ORDERS } from "@/data/mockActivityData";
+import {
+  MOCK_DHAKA_CITY_ORDERS,
+  MOCK_DIVISION_ORDERS,
+} from "@/data/mockActivityData";
 import { BangladeshMap } from "@/components/dashboard/BangladeshMap";
 
 interface CustomersDemographicCardProps {
@@ -27,6 +30,7 @@ export const CustomersDemographicCard: React.FC<
   >({
     "div-dhaka": true, // Default expanded for Dhaka Division
   });
+  const [isDhakaCityExpanded, setIsDhakaCityExpanded] = useState(false);
 
   const toggleDivisionExpand = (id: string) => {
     setExpandedDivisions((prev) => {
@@ -159,6 +163,110 @@ export const CustomersDemographicCard: React.FC<
           ) : viewMode === "divisions" ? (
             /* 1. Division Accordion View */
             <div className="space-y-1">
+              {/*
+                Dhaka City Metro Rollup (displayed before Dhaka Division).
+                TODO (Backend Direction): See docs/DHAKA_CITY_BACKEND_DIRECTION.md.
+                Backend should auto-classify user-selected upazila/thana/ward into
+                `is_dhaka_city` (DNCC/DSCC) vs outside-city upazilas (Savar, Keraniganj,
+                Dhamrai, Nawabganj, Dohar). Do NOT implement DB/API here yet.
+              */}
+              <div
+                className={`rounded-[5px] transition-all duration-150 ${
+                  hoveredRegionId === "dist-dhaka"
+                    ? "bg-[#BAE6FD]/20"
+                    : ""
+                }`}
+              >
+                <div
+                  className="min-h-[40px] py-1.5 px-2 flex items-center justify-between gap-3 hover:bg-[#F8FAFC] rounded cursor-pointer transition-colors"
+                  onClick={() => setIsDhakaCityExpanded((prev) => !prev)}
+                  onMouseEnter={() => setHoveredRegionId("dist-dhaka")}
+                  onMouseLeave={() => setHoveredRegionId(null)}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${MOCK_DHAKA_CITY_ORDERS.name}`}
+                      aria-expanded={isDhakaCityExpanded}
+                      className="w-[20px] h-[20px] rounded-full bg-[#F1F4F7] flex items-center justify-center shrink-0 transition-transform duration-200"
+                    >
+                      <ChevronDown
+                        className={`w-[11px] h-[11px] text-[#1877F2] stroke-[2.5] transition-transform duration-200 ${
+                          isDhakaCityExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    <span className="text-[14px] text-sm font-medium text-[#4D4D4D] truncate">
+                      {MOCK_DHAKA_CITY_ORDERS.name}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded-[3px] bg-[#E8F1FD] text-[#1877F2] text-[10px] font-semibold shrink-0">
+                      DNCC · DSCC
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-6 shrink-0">
+                    <span className="w-10 text-right text-[13px] font-bold text-[#1877F2]">
+                      {MOCK_DHAKA_CITY_ORDERS.orderCount}
+                    </span>
+
+                    <div className="w-[100px] h-[10px] rounded-[5px] bg-[#F2F2F2] overflow-hidden shrink-0">
+                      <div
+                        className="h-full rounded-[5px] bg-[#1877F2] transition-all duration-300"
+                        style={{
+                          width: `${Math.min(
+                            MOCK_DHAKA_CITY_ORDERS.percentage * 2,
+                            100
+                          )}%`,
+                        }}
+                      />
+                    </div>
+
+                    <span className="w-11 text-right text-[13px] font-bold text-[#1877F2]">
+                      {MOCK_DHAKA_CITY_ORDERS.percentage}%
+                    </span>
+                  </div>
+                </div>
+
+                {isDhakaCityExpanded && (
+                  <div className="pl-9 pr-2 py-2.5 my-1 space-y-2 bg-[#F8FAFC]/70 rounded-md border-l-2 border-[#1877F2]/40 animate-in fade-in duration-150">
+                    {MOCK_DHAKA_CITY_ORDERS.districts.map((zone) => (
+                      <div
+                        key={zone.id}
+                        className="flex items-center justify-between gap-3 text-xs p-1 rounded hover:bg-[#1877F2]/10 transition-colors"
+                      >
+                        <span className="text-xs text-[#4D4D4D] font-medium truncate">
+                          {zone.name}
+                        </span>
+
+                        <div className="flex items-center gap-6 shrink-0">
+                          <span className="w-10 text-right text-xs font-semibold text-[#1877F2]">
+                            {zone.orderCount}
+                          </span>
+
+                          <div className="w-[100px] h-[8px] rounded-[4px] bg-[#F2F2F2] overflow-hidden shrink-0">
+                            <div
+                              className="h-full rounded-[4px] bg-[#1877F2] transition-all duration-300"
+                              style={{
+                                width: `${Math.min(
+                                  (zone.orderCount /
+                                    MOCK_DHAKA_CITY_ORDERS.orderCount) *
+                                    100,
+                                  100
+                                )}%`,
+                              }}
+                            />
+                          </div>
+
+                          <span className="w-11 text-right text-xs font-semibold text-[#1877F2]">
+                            {zone.percentage}%
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {divisions.map((division) => {
                 const isExpanded = !!expandedDivisions[division.id];
                 const isSelected = selectedDivisionId === division.id;

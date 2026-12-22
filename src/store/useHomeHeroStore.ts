@@ -6,10 +6,10 @@ import {
   AdminHeroVideo,
   CreateHeroBannerDto,
   CreateHeroVideoDto,
-  HomeHeroAdminResponse,
   UpdateHeroBannerDto,
   UpdateHeroVideoDto,
 } from "@/types/home-hero";
+import { homeHeroAdminService } from "@/services/homeHeroAdminService";
 
 export function useHomeHeroStore() {
   const [banners, setBanners] = useState<AdminHeroBanner[]>([]);
@@ -25,9 +25,7 @@ export function useHomeHeroStore() {
     setIsLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/admin/home-hero", { cache: "no-store" });
-      if (!res.ok) throw new Error("Failed to load home hero items.");
-      const data: HomeHeroAdminResponse = await res.json();
+      const data = homeHeroAdminService.getAll();
       setBanners(data.banners ?? []);
       setVideos(data.videos ?? []);
     } catch (err) {
@@ -41,14 +39,8 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/admin/home-hero/banners", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dto),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to create banner.");
-      setBanners((prev) => [...prev, json].sort((a, b) => a.sortOrder - b.sortOrder));
+      const created = homeHeroAdminService.createBanner(dto);
+      setBanners((prev) => [...prev, created].sort((a, b) => a.sortOrder - b.sortOrder));
       return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create banner.");
@@ -62,14 +54,9 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch(`/api/admin/home-hero/banners/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dto),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to update banner.");
-      setBanners((prev) => prev.map((b) => (b.id === id ? json : b)));
+      const updated = homeHeroAdminService.updateBanner(id, dto);
+      if (!updated) throw new Error("Banner not found.");
+      setBanners((prev) => prev.map((b) => (b.id === id ? updated : b)));
       return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update banner.");
@@ -83,9 +70,7 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch(`/api/admin/home-hero/banners/${id}`, { method: "DELETE" });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to delete banner.");
+      homeHeroAdminService.deleteBanner(id);
       setBanners((prev) =>
         prev.filter((b) => b.id !== id).map((b, i) => ({ ...b, sortOrder: i + 1 }))
       );
@@ -102,14 +87,8 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/admin/home-hero/banners/reorder", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ids }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to reorder banners.");
-      setBanners(json.banners);
+      const next = homeHeroAdminService.reorderBanners(ids);
+      setBanners(next);
       return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to reorder banners.");
@@ -123,14 +102,8 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/admin/home-hero/videos", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dto),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to create video.");
-      setVideos((prev) => [...prev, json].sort((a, b) => a.sortOrder - b.sortOrder));
+      const created = homeHeroAdminService.createVideo(dto);
+      setVideos((prev) => [...prev, created].sort((a, b) => a.sortOrder - b.sortOrder));
       return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create video.");
@@ -144,14 +117,9 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch(`/api/admin/home-hero/videos/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dto),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to update video.");
-      setVideos((prev) => prev.map((v) => (v.id === id ? json : v)));
+      const updated = homeHeroAdminService.updateVideo(id, dto);
+      if (!updated) throw new Error("Video not found.");
+      setVideos((prev) => prev.map((v) => (v.id === id ? updated : v)));
       return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update video.");
@@ -165,9 +133,7 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch(`/api/admin/home-hero/videos/${id}`, { method: "DELETE" });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to delete video.");
+      homeHeroAdminService.deleteVideo(id);
       setVideos((prev) =>
         prev.filter((v) => v.id !== id).map((v, i) => ({ ...v, sortOrder: i + 1 }))
       );
@@ -184,14 +150,8 @@ export function useHomeHeroStore() {
     setIsSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/admin/home-hero/videos/reorder", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ids }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to reorder videos.");
-      setVideos(json.videos);
+      const next = homeHeroAdminService.reorderVideos(ids);
+      setVideos(next);
       return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to reorder videos.");

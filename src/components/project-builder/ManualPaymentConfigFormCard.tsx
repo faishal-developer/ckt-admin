@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { FolderPlus, ImageIcon } from "lucide-react";
@@ -25,7 +25,7 @@ interface ManualPaymentConfigFormCardProps {
 }
 
 const inputCls =
-  "w-full h-[49px] px-3.5 rounded-[5px] bg-white border border-[#9CA3AF] text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]";
+  "w-full h-[49px] px-3.5 rounded-[5px] bg-white border border-slate-200 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]";
 
 export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardProps> = ({
   providerKey,
@@ -46,7 +46,7 @@ export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardPr
   onOpenMedia,
 }) => {
   return (
-    <div className="bg-[#F9FAFB] border-[0.5px] border-[#9CA3AF] rounded-[5px] p-5 flex flex-col gap-4">
+    <div className="bg-[#F9FAFB] border border-slate-200 rounded-[5px] p-5 flex flex-col gap-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-bold text-[#4D4D4D] mb-1.5">
@@ -97,10 +97,10 @@ export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardPr
           </select>
         </div>
 
-        <div className="flex items-center justify-between bg-white border border-[#9CA3AF] rounded-[5px] px-3.5 h-[64px]">
+        <div className="flex items-center justify-between bg-white border border-slate-200 rounded-[5px] px-3.5 h-[64px]">
           <span className="text-xs font-bold text-[#4D4D4D]">Provider Logo:</span>
           <div className="flex items-center gap-3">
-            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-[#4D4D4D] overflow-hidden flex items-center justify-center">
+            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-slate-300 overflow-hidden flex items-center justify-center">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={logoUrl} alt="Logo" className="w-full h-full object-contain" />
@@ -111,7 +111,7 @@ export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardPr
             <button
               type="button"
               onClick={onOpenMedia}
-              className="w-[100px] h-[30px] rounded-[5px] bg-[#F2F2F2] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer hover:border-[#1877F2]"
+              className="w-[100px] h-[30px] rounded-[5px] bg-[#F2F2F2] border border-slate-200 text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer hover:border-[#1877F2]"
             >
               <FolderPlus className="w-3.5 h-3.5 text-[#1877F2]" />
               <span>Browse</span>
@@ -169,7 +169,7 @@ export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardPr
           rows={3}
           value={instructions}
           onChange={(e) => onFieldChange("instructions", e.target.value)}
-          className="w-full p-3 rounded-[5px] bg-white border border-[#9CA3AF] text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+          className="w-full p-3 rounded-[5px] bg-white border border-slate-200 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
         />
       </div>
 
@@ -182,7 +182,7 @@ export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardPr
             type="number"
             value={minAmount}
             onChange={(e) => onFieldChange("minAmount", e.target.value)}
-            className="w-full h-[40px] px-3 rounded-[5px] bg-white border border-[#9CA3AF] text-xs"
+            className="w-full h-[40px] px-3 rounded-[5px] bg-white border border-slate-200 text-xs"
           />
         </div>
         <div>
@@ -193,7 +193,7 @@ export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardPr
             type="number"
             value={maxAmount}
             onChange={(e) => onFieldChange("maxAmount", e.target.value)}
-            className="w-full h-[40px] px-3 rounded-[5px] bg-white border border-[#9CA3AF] text-xs"
+            className="w-full h-[40px] px-3 rounded-[5px] bg-white border border-slate-200 text-xs"
           />
         </div>
         <div>
@@ -205,7 +205,7 @@ export const ManualPaymentConfigFormCard: React.FC<ManualPaymentConfigFormCardPr
             min={1}
             value={serialNumber}
             onChange={(e) => onFieldChange("serialNumber", Number(e.target.value))}
-            className="w-full h-[40px] px-3 rounded-[5px] bg-white border border-[#9CA3AF] text-xs"
+            className="w-full h-[40px] px-3 rounded-[5px] bg-white border border-slate-200 text-xs"
           />
         </div>
       </div>

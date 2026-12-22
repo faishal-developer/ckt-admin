@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { BrandFormData, BrandFormErrors } from './types';
@@ -29,7 +29,7 @@ export const BrandGeneralInfoCard: React.FC<BrandGeneralInfoCardProps> = ({
             onChange={(e) => onChange('name', e.target.value)}
             placeholder="Set Brand Name"
             className={`w-full h-[50px] bg-[#F9FAFB] border px-4 rounded-[5px] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors ${
-              errors.name ? 'border-red-500' : 'border-[#9CA3AF]'
+              errors.name ? 'border-red-500' : 'border-slate-200'
             }`}
           />
           {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
@@ -43,7 +43,7 @@ export const BrandGeneralInfoCard: React.FC<BrandGeneralInfoCardProps> = ({
             value={formData.metaTitle}
             onChange={(e) => onChange('metaTitle', e.target.value)}
             placeholder="Meta Title"
-            className="w-full h-[50px] bg-[#F9FAFB] border border-[#9CA3AF] px-4 rounded-[5px] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors"
+            className="w-full h-[50px] bg-[#F9FAFB] border border-slate-200 px-4 rounded-[5px] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors"
           />
         </div>
 
@@ -55,7 +55,7 @@ export const BrandGeneralInfoCard: React.FC<BrandGeneralInfoCardProps> = ({
             onChange={(e) => onChange('metaDescription', e.target.value)}
             placeholder="Meta Description"
             rows={3}
-            className="w-full h-[80px] bg-[#F9FAFB] border border-[#9CA3AF] p-3 rounded-[5px] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors resize-none"
+            className="w-full h-[80px] bg-[#F9FAFB] border border-slate-200 p-3 rounded-[5px] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors resize-none"
           />
         </div>
 
@@ -67,7 +67,7 @@ export const BrandGeneralInfoCard: React.FC<BrandGeneralInfoCardProps> = ({
             value={formData.keyword}
             onChange={(e) => onChange('keyword', e.target.value)}
             placeholder="Keyword"
-            className="w-full h-[50px] bg-[#F9FAFB] border border-[#9CA3AF] px-4 rounded-[5px] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors"
+            className="w-full h-[50px] bg-[#F9FAFB] border border-slate-200 px-4 rounded-[5px] text-sm text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:ring-1 focus:ring-[#1877F2] transition-colors"
           />
         </div>
       </div>

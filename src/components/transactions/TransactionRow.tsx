@@ -47,25 +47,27 @@ export const TransactionRow: React.FC<TransactionRowProps> = ({
   };
 
   return (
-    <div className="w-full bg-[#FFFFFF] border border-[#E2E8F0] rounded-[5px] px-3 sm:px-4 py-2.5 transition-shadow hover:shadow-xs min-w-[1040px] flex items-center gap-3">
-      {/* 1. Checkbox (24px × 25px) */}
+    <div className="min-w-full w-max bg-[#FFFFFF] border border-slate-200/90 rounded-[6px] px-3.5 py-2.5 transition-all hover:border-slate-300 hover:shadow-xs flex items-center gap-2.5">
+      {/* 1. Checkbox */}
       <button
         type="button"
         onClick={() => onToggleSelect(transaction.id)}
-        className={`w-[24px] h-[25px] rounded-[5px] border border-[#4D4D4D] flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
-          isSelected ? "bg-[#1877F2] border-[#1877F2] text-white" : "bg-white"
+        className={`w-[22px] h-[22px] rounded-[5px] border flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+          isSelected
+            ? "bg-[#1877F2] border-[#1877F2] text-white"
+            : "bg-white border-slate-300 hover:border-slate-400"
         }`}
       >
         {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
       </button>
 
-      {/* 2. SN Badge (25px × 26px, #EEEEEE) */}
-      <div className="w-[25px] h-[26px] rounded-[5px] bg-[#EEEEEE] flex items-center justify-center text-xs font-bold text-[#4D4D4D] shrink-0">
+      {/* 2. SN Badge */}
+      <div className="w-[24px] h-[24px] rounded-[5px] bg-[#EEEEEE] flex items-center justify-center text-xs font-bold text-[#4D4D4D] shrink-0">
         {transaction.sn}
       </div>
 
       {/* 3. Time (2 lines) */}
-      <div className="w-[90px] shrink-0 text-left">
+      <div className="w-[84px] shrink-0 text-left">
         <p className="text-xs font-semibold text-[#4D4D4D] leading-tight">
           {transaction.time}
         </p>
@@ -75,7 +77,7 @@ export const TransactionRow: React.FC<TransactionRowProps> = ({
       </div>
 
       {/* 4. Order ID (Clickable blue link) */}
-      <div className="w-[80px] shrink-0">
+      <div className="w-[74px] shrink-0">
         {transaction.orderId !== "Unlinked" ? (
           <Link
             href={`/orders/${transaction.orderId.replace("#", "")}`}
@@ -92,7 +94,7 @@ export const TransactionRow: React.FC<TransactionRowProps> = ({
       </div>
 
       {/* 5. Customer (2 lines: Name + Phone) */}
-      <div className="w-[140px] shrink-0 text-left">
+      <div className="w-[130px] shrink-0 text-left">
         <p className="text-xs font-semibold text-[#4D4D4D] truncate">
           {transaction.customerName}
         </p>
@@ -105,15 +107,15 @@ export const TransactionRow: React.FC<TransactionRowProps> = ({
       </div>
 
       {/* 6. Transaction (Thumbnail + TrxID + Duplicate badge) */}
-      <div className="w-[180px] shrink-0 flex items-center gap-2">
+      <div className="w-[172px] shrink-0 flex items-center gap-2">
         {/* 39px × 39px Screenshot Thumbnail */}
         <button
           type="button"
           onClick={() => onOpenProof(transaction)}
-          className="w-[39px] h-[39px] rounded-[5px] bg-[#F2F2F2] border border-[#4D4D4D] overflow-hidden flex items-center justify-center shrink-0 hover:opacity-80 transition-opacity cursor-pointer group"
+          className="w-[38px] h-[38px] rounded-[5px] bg-slate-50 border border-slate-300 overflow-hidden flex items-center justify-center shrink-0 hover:bg-slate-100 hover:border-slate-400 transition-colors cursor-pointer group"
           title="Click to view payment proof screenshot"
         >
-          <FileImage className="w-5 h-5 text-[#4D4D4D] group-hover:scale-110 transition-transform" />
+          <FileImage className="w-4.5 h-4.5 text-[#4D4D4D] group-hover:scale-110 transition-transform" />
         </button>
 
         <div className="min-w-0 flex-1">
@@ -143,22 +145,22 @@ export const TransactionRow: React.FC<TransactionRowProps> = ({
         </div>
       </div>
 
-      {/* 7. Method Badge (100px × 30px, #DBE5FF / #0059FF) */}
-      <div className="w-[100px] shrink-0 flex justify-center">
-        <span className="w-[90px] h-[28px] rounded-[15px] bg-[#DBE5FF] text-[#0059FF] text-xs font-semibold flex items-center justify-center capitalize">
+      {/* 7. Method Badge */}
+      <div className="w-[88px] shrink-0 flex justify-center">
+        <span className="w-[84px] h-[28px] rounded-[15px] bg-[#DBE5FF] text-[#0059FF] text-xs font-semibold flex items-center justify-center capitalize">
           {transaction.method}
         </span>
       </div>
 
       {/* 8. Amount (Tk) */}
-      <div className="w-[85px] shrink-0 text-center font-bold text-xs sm:text-sm text-[#4D4D4D]">
+      <div className="w-[76px] shrink-0 text-center font-bold text-xs sm:text-sm text-[#4D4D4D]">
         ৳{transaction.claimedAmount}
       </div>
 
-      {/* 9. Order Status Pill (100px × 30px) */}
-      <div className="w-[100px] shrink-0 flex justify-center">
+      {/* 9. Order Status Pill */}
+      <div className="w-[92px] shrink-0 flex justify-center">
         <span
-          className={`w-[90px] h-[28px] rounded-[15px] text-xs font-semibold flex items-center justify-center ${getOrderStatusStyle(
+          className={`w-[86px] h-[28px] rounded-[15px] text-xs font-semibold flex items-center justify-center ${getOrderStatusStyle(
             transaction.orderStatus
           )}`}
         >
@@ -167,19 +169,19 @@ export const TransactionRow: React.FC<TransactionRowProps> = ({
       </div>
 
       {/* 10. Verify (3-State Pill Switch) */}
-      <div className="w-[95px] shrink-0 flex justify-center">
+      <div className="w-[88px] shrink-0 flex justify-center">
         <VerificationToggleSwitch
           status={transaction.verificationStatus}
           onChange={(newStatus) => onStatusChange(transaction.id, newStatus)}
         />
       </div>
 
-      {/* 11. Action Button (30px × 30px) */}
-      <div className="w-[40px] shrink-0 flex justify-end">
+      {/* 11. Action Button */}
+      <div className="w-[44px] shrink-0 flex justify-center ml-auto">
         <button
           type="button"
           onClick={() => onOpenAudit(transaction)}
-          className="w-[30px] h-[30px] rounded-[5px] bg-[#F9FAFB] border border-gray-200 text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer"
+          className="w-[30px] h-[30px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 text-[#4D4D4D] hover:bg-slate-100 hover:border-slate-300 flex items-center justify-center transition-colors cursor-pointer"
           title="Open Audit Modal"
         >
           <SquarePen className="w-3.5 h-3.5" />

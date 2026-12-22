@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Check, Minus, Eye, Cpu } from "lucide-react";
@@ -26,13 +26,13 @@ export const PackageDiscountTable: React.FC<PackageDiscountTableProps> = ({
     <div className="w-full max-w-[1080px] mx-auto mt-[20px] overflow-x-auto">
       <div className="min-w-[1040px]">
         {/* Table Header Bar */}
-        <div className="w-full h-[42px] rounded-[2px] bg-[#F9FAFB] border border-[#9CA3AF] px-[20px] flex items-center justify-between text-[13px] font-bold text-[#4D4D4D]">
+        <div className="w-full h-[42px] rounded-[2px] bg-[#F9FAFB] border border-slate-200 px-[20px] flex items-center justify-between text-[13px] font-bold text-[#4D4D4D]">
           {/* Col 1: Master Checkbox */}
           <div className="w-[35px] flex items-center">
             <button
               type="button"
               onClick={onToggleSelectAll}
-              className="w-[24.5px] h-[25.7px] rounded-[4.75px] bg-white border-[0.5px] border-[#4D4D4D] flex items-center justify-center cursor-pointer transition-colors"
+              className="w-[24.5px] h-[25.7px] rounded-[4.75px] bg-white border border-slate-200 flex items-center justify-center cursor-pointer transition-colors"
               aria-label="Select all packages"
             >
               {allSelected ? (
@@ -89,7 +89,7 @@ export const PackageDiscountTable: React.FC<PackageDiscountTableProps> = ({
                   <button
                     type="button"
                     onClick={() => onToggleSelect(row.id)}
-                    className="w-[24px] h-[25.2px] rounded-[4.5px] bg-white border border-[#4D4D4D] flex items-center justify-center cursor-pointer transition-colors"
+                    className="w-[24px] h-[25.2px] rounded-[4.5px] bg-white border border-slate-300 flex items-center justify-center cursor-pointer transition-colors"
                     aria-label={`Select package ${row.packageName}`}
                   >
                     {isSelected && (
@@ -132,7 +132,7 @@ export const PackageDiscountTable: React.FC<PackageDiscountTableProps> = ({
                     row.bundledProducts.slice(0, 3).map((prod, idx) => (
                       <div
                         key={prod.id || idx}
-                        className="w-[49px] h-[49px] rounded-[4.5px] bg-[#F2F2F2] border border-[#4D4D4D] flex items-center justify-center text-[#808080] shrink-0"
+                        className="w-[49px] h-[49px] rounded-[4.5px] bg-[#F2F2F2] border border-slate-300 flex items-center justify-center text-[#808080] shrink-0"
                         title={prod.name}
                       >
                         <Cpu className="w-5 h-5 text-[#808080]" strokeWidth={1.5} />
@@ -143,14 +143,14 @@ export const PackageDiscountTable: React.FC<PackageDiscountTableProps> = ({
                       {row.bundledProducts.slice(0, 2).map((prod, idx) => (
                         <div
                           key={prod.id || idx}
-                          className="w-[49px] h-[49px] rounded-[4.5px] bg-[#F2F2F2] border border-[#4D4D4D] flex items-center justify-center text-[#808080] shrink-0"
+                          className="w-[49px] h-[49px] rounded-[4.5px] bg-[#F2F2F2] border border-slate-300 flex items-center justify-center text-[#808080] shrink-0"
                           title={prod.name}
                         >
                           <Cpu className="w-5 h-5 text-[#808080]" strokeWidth={1.5} />
                         </div>
                       ))}
                       {/* Slot 3: Overflow Counter Badge (+1 for 4, +2 for 5, etc.) */}
-                      <div className="w-[49px] h-[49px] rounded-[4.5px] bg-[#F2F2F2] border border-[#4D4D4D] flex items-center justify-center text-[14px] font-bold text-[#AAAAAA] shrink-0">
+                      <div className="w-[49px] h-[49px] rounded-[4.5px] bg-[#F2F2F2] border border-slate-300 flex items-center justify-center text-[14px] font-bold text-[#AAAAAA] shrink-0">
                         +{totalProducts - 2}
                       </div>
                     </>

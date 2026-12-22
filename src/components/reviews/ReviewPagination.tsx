@@ -1,4 +1,4 @@
-// admin/src/components/reviews/ReviewPagination.tsx
+﻿// admin/src/components/reviews/ReviewPagination.tsx
 'use client';
 
 import React from 'react';
@@ -47,12 +47,12 @@ export const ReviewPagination: React.FC<ReviewPaginationProps> = ({
           <span className="font-semibold text-gray-900">{total}</span> reviews
         </span>
 
-        <div className="flex items-center gap-1.5 pl-3 border-l border-gray-300">
+        <div className="flex items-center gap-1.5 pl-3 border-l border-slate-200">
           <span className="text-gray-500">Rows:</span>
           <select
             value={limit}
             onChange={(e) => onLimitChange(Number(e.target.value))}
-            className="h-7 px-2 bg-white border border-gray-300 rounded text-xs text-[#4D4D4D] focus:outline-none cursor-pointer"
+            className="h-7 px-2 bg-white border border-slate-200 rounded text-xs text-[#4D4D4D] focus:outline-none cursor-pointer"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -67,7 +67,7 @@ export const ReviewPagination: React.FC<ReviewPaginationProps> = ({
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="h-8 px-2.5 rounded-full border border-gray-300 bg-white hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-white flex items-center justify-center transition-colors"
+          className="h-8 px-2.5 rounded-full border border-slate-200 bg-white hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-white flex items-center justify-center transition-colors"
           title="Previous Page"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -78,7 +78,7 @@ export const ReviewPagination: React.FC<ReviewPaginationProps> = ({
             <button
               type="button"
               onClick={() => onPageChange(1)}
-              className="w-8 h-8 rounded-full border border-gray-300 bg-white hover:bg-gray-100 flex items-center justify-center font-medium"
+              className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-gray-100 flex items-center justify-center font-medium"
             >
               1
             </button>
@@ -96,7 +96,7 @@ export const ReviewPagination: React.FC<ReviewPaginationProps> = ({
               className={`w-8 h-8 rounded-full font-medium transition-colors flex items-center justify-center ${
                 isCurrent
                   ? 'bg-[#1877F2] text-white shadow-sm'
-                  : 'bg-white border border-gray-300 hover:bg-gray-100 text-[#4D4D4D]'
+                  : 'bg-white border border-slate-200 hover:bg-gray-100 text-[#4D4D4D]'
               }`}
             >
               {num}
@@ -112,7 +112,7 @@ export const ReviewPagination: React.FC<ReviewPaginationProps> = ({
             <button
               type="button"
               onClick={() => onPageChange(totalPages)}
-              className="w-8 h-8 rounded-full border border-gray-300 bg-white hover:bg-gray-100 flex items-center justify-center font-medium"
+              className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-gray-100 flex items-center justify-center font-medium"
             >
               {totalPages}
             </button>
@@ -123,7 +123,7 @@ export const ReviewPagination: React.FC<ReviewPaginationProps> = ({
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="h-8 px-2.5 rounded-full border border-gray-300 bg-white hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-white flex items-center justify-center transition-colors"
+          className="h-8 px-2.5 rounded-full border border-slate-200 bg-white hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-white flex items-center justify-center transition-colors"
           title="Next Page"
         >
           <ChevronRight className="w-4 h-4" />

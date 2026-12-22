@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { OrderManagementContent } from "./OrderManagementContent";
@@ -24,7 +24,7 @@ export function OrderPageWrapper({ lockedStatus }: OrderPageWrapperProps = {}) {
             className={`h-9 px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               activeTab === "management"
                 ? "bg-[#1877F2] text-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-gray-300 hover:bg-gray-50"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50"
             }`}
           >
             <ListOrdered className="w-3.5 h-3.5" />
@@ -37,7 +37,7 @@ export function OrderPageWrapper({ lockedStatus }: OrderPageWrapperProps = {}) {
             className={`h-9 px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               activeTab === "insights"
                 ? "bg-[#1877F2] text-white shadow-xs"
-                : "bg-white text-[#4D4D4D] border border-gray-300 hover:bg-gray-50"
+                : "bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50"
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />

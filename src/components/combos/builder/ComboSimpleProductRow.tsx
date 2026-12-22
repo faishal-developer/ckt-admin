@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Image from "next/image";
@@ -34,7 +34,7 @@ export const ComboSimpleProductRow: React.FC<ComboSimpleProductRowProps> = ({
       {/* Left Block: Index + Code + Toggle + Info */}
       <div className="flex items-start gap-3 flex-1 min-w-0">
         {/* Index Box (30x30px) */}
-        <div className="w-[30px] h-[30px] rounded-[5px] border border-[#4D4D4D] flex items-center justify-center text-sm font-bold text-[#4D4D4D] shrink-0 bg-white">
+        <div className="w-[30px] h-[30px] rounded-[5px] border border-slate-300 flex items-center justify-center text-sm font-bold text-[#4D4D4D] shrink-0 bg-white">
           {index}
         </div>
 
@@ -51,7 +51,7 @@ export const ComboSimpleProductRow: React.FC<ComboSimpleProductRowProps> = ({
           role="switch"
           aria-checked={isIncluded}
           onClick={() => onToggleActive(item.id)}
-          className="w-[75px] h-[30px] rounded-full border border-[#4D4D4D] bg-white relative cursor-pointer p-0.5 shrink-0 transition-colors focus:outline-none"
+          className="w-[75px] h-[30px] rounded-full border border-slate-300 bg-white relative cursor-pointer p-0.5 shrink-0 transition-colors focus:outline-none"
           title={isIncluded ? "Included in Combo (Click to Exclude)" : "Excluded from Combo (Click to Include)"}
         >
           <span
@@ -85,7 +85,7 @@ export const ComboSimpleProductRow: React.FC<ComboSimpleProductRowProps> = ({
       <div className="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
         {/* Thumbnail (70x70px) */}
         <div
-          className="w-[70px] h-[70px] rounded-[5px] bg-[#F9FAFB] border border-[#4D4D4D] overflow-hidden relative shrink-0 cursor-pointer"
+          className="w-[70px] h-[70px] rounded-[5px] bg-[#F9FAFB] border border-slate-300 overflow-hidden relative shrink-0 cursor-pointer"
           onClick={() => onQuickView(item.productId)}
           title="View product details"
         >
@@ -129,7 +129,7 @@ export const ComboSimpleProductRow: React.FC<ComboSimpleProductRowProps> = ({
             </span>
 
             {/* Stepper */}
-            <div className="inline-flex items-center bg-white rounded-full border border-gray-300 px-1 py-0.5 text-xs">
+            <div className="inline-flex items-center bg-white rounded-full border border-slate-200 px-1 py-0.5 text-xs">
               <button
                 type="button"
                 disabled={item.quantity <= 1}
@@ -158,7 +158,7 @@ export const ComboSimpleProductRow: React.FC<ComboSimpleProductRowProps> = ({
           <button
             type="button"
             onClick={() => onQuickView(item.productId)}
-            className="w-[30px] h-[30px] rounded-[5px] bg-[#F9FAFB] border border-gray-300 hover:bg-gray-100 text-[#4D4D4D] hover:text-[#1877F2] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-[30px] h-[30px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 hover:bg-gray-100 text-[#4D4D4D] hover:text-[#1877F2] flex items-center justify-center transition-colors cursor-pointer"
             title="Product Details Preview"
           >
             <Eye className="w-4 h-4" />
@@ -167,7 +167,7 @@ export const ComboSimpleProductRow: React.FC<ComboSimpleProductRowProps> = ({
           <button
             type="button"
             onClick={() => onRemove(item.id)}
-            className="w-[30px] h-[30px] rounded-[5px] bg-[#F9FAFB] border border-gray-300 hover:bg-red-50 text-[#4D4D4D] hover:text-[#FF3300] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-[30px] h-[30px] rounded-[5px] bg-[#F9FAFB] border border-slate-200 hover:bg-red-50 text-[#4D4D4D] hover:text-[#FF3300] flex items-center justify-center transition-colors cursor-pointer"
             title="Remove from Combo"
           >
             <Trash2 className="w-4 h-4" />

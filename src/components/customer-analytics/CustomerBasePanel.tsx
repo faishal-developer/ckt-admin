@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import {
@@ -204,13 +204,13 @@ export const CustomerBasePanel: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsSortOpen(!isSortOpen)}
-              className="h-[36px] px-3.5 bg-white border border-[#9CA3AF] rounded-[5px] flex items-center gap-2 text-xs font-medium text-[#4D4D4D] hover:bg-[#F9FAFB] cursor-pointer"
+              className="h-[36px] px-3.5 bg-white border border-slate-200 rounded-[5px] flex items-center gap-2 text-xs font-medium text-[#4D4D4D] hover:bg-[#F9FAFB] cursor-pointer"
             >
               <span>{sortLabels[sortOption]}</span>
               <ChevronDown className="w-3.5 h-3.5 text-[#808080]" />
             </button>
             {isSortOpen && (
-              <div className="absolute right-0 top-[42px] w-[190px] bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg py-1 z-30">
+              <div className="absolute right-0 top-[42px] w-[190px] bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-30">
                 {Object.entries(sortLabels).map(([key, label]) => (
                   <button
                     key={key}
@@ -239,7 +239,7 @@ export const CustomerBasePanel: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by customer name, phone number, or segment..."
-            className="w-full pl-10 pr-4 py-2 border border-[#9CA3AF] rounded-[5px] text-sm text-[#4D4D4D] placeholder-[#9CA3AF] focus:outline-none focus:border-[#1877F2]"
+            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-[5px] text-sm text-[#4D4D4D] placeholder-[#9CA3AF] focus:outline-none focus:border-[#1877F2]"
           />
         </div>
       </div>
@@ -253,7 +253,7 @@ export const CustomerBasePanel: React.FC = () => {
               type="button"
               onClick={handleToggleSelectAll}
               className={`w-4 h-4 rounded border flex items-center justify-center cursor-pointer transition-colors ${
-                isAllSelected ? "bg-[#1877F2] border-[#1877F2] text-white" : "border-[#9CA3AF] bg-white"
+                isAllSelected ? "bg-[#1877F2] border-[#1877F2] text-white" : "border-slate-200 bg-white"
               }`}
             >
               {isAllSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -279,7 +279,7 @@ export const CustomerBasePanel: React.FC = () => {
               <div
                 key={cust.id}
                 className={`w-full bg-white border rounded-[10px] px-4 py-4 flex items-center text-xs text-[#4D4D4D] shadow-sm transition-all ${
-                  isSelected ? "border-[#1877F2] ring-1 ring-[#1877F2]/20" : "border-[#E2E8F0] hover:border-[#9CA3AF]"
+                  isSelected ? "border-[#1877F2] ring-1 ring-[#1877F2]/20" : "border-[#E2E8F0] hover:border-slate-200"
                 }`}
               >
                 <div className="w-[40px] flex items-center justify-center">
@@ -287,7 +287,7 @@ export const CustomerBasePanel: React.FC = () => {
                     type="button"
                     onClick={() => handleToggleRow(cust.id)}
                     className={`w-4 h-4 rounded border flex items-center justify-center cursor-pointer transition-colors ${
-                      isSelected ? "bg-[#1877F2] border-[#1877F2] text-white" : "border-[#9CA3AF] bg-white"
+                      isSelected ? "bg-[#1877F2] border-[#1877F2] text-white" : "border-slate-200 bg-white"
                     }`}
                   >
                     {isSelected && <Check className="w-3 h-3 stroke-[3]" />}

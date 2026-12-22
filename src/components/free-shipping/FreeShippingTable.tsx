@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import { Eye, Check, X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -46,14 +46,14 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
         <div className="min-w-[980px]">
           {/* Table Header Row */}
           <div
-            className={`bg-[#F9FAFB] border border-[#9CA3AF] rounded-[3px] h-[42px] px-5 grid ${GRID_TEMPLATE} items-center text-xs font-semibold text-[#4D4D4D]`}
+            className={`bg-[#F9FAFB] border border-slate-200 rounded-[3px] h-[42px] px-5 grid ${GRID_TEMPLATE} items-center text-xs font-semibold text-[#4D4D4D]`}
           >
             {/* Col 1: Master Checkbox */}
             <div className="flex items-center">
               <button
                 type="button"
                 onClick={onToggleAll}
-                className="w-6 h-6 rounded-[5px] border border-[#4D4D4D] bg-white flex items-center justify-center cursor-pointer transition-colors"
+                className="w-6 h-6 rounded-[5px] border border-slate-300 bg-white flex items-center justify-center cursor-pointer transition-colors"
                 aria-label="Select all orders"
               >
                 {isAllSelected && <Check size={14} className="text-[#1877F2] stroke-[3]" />}
@@ -102,7 +102,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
                 return (
                   <div
                     key={row.id}
-                    className={`bg-white border border-[#E2E8F0] rounded-[5px] min-h-[69px] px-5 py-3 grid ${GRID_TEMPLATE} items-center hover:border-[#9CA3AF] transition-colors ${
+                    className={`bg-white border border-[#E2E8F0] rounded-[5px] min-h-[69px] px-5 py-3 grid ${GRID_TEMPLATE} items-center hover:border-slate-200 transition-colors ${
                       isSelected ? "bg-[#1877F2]/5" : ""
                     }`}
                   >
@@ -111,7 +111,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
                       <button
                         type="button"
                         onClick={() => onToggleRow(row.id)}
-                        className={`w-6 h-6 rounded-[5px] border border-[#4D4D4D] bg-white flex items-center justify-center cursor-pointer transition-colors ${
+                        className={`w-6 h-6 rounded-[5px] border border-slate-300 bg-white flex items-center justify-center cursor-pointer transition-colors ${
                           isSelected ? "border-[#1877F2] bg-[#1877F2]/10" : ""
                         }`}
                         aria-label={`Select order ${row.orderId}`}
@@ -213,7 +213,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
       {/* Table Summary & Pagination Footer */}
       <div className="bg-[#F9FAFB] rounded-[5px] shadow-xs p-4 mt-6 border border-[#E2EDF4]">
         {/* Top Aggregated Metrics Row */}
-        <div className="flex flex-wrap items-center justify-between text-xs font-semibold text-[#4D4D4D] pb-3 border-b border-[#4D4D4D] gap-2">
+        <div className="flex flex-wrap items-center justify-between text-xs font-semibold text-[#4D4D4D] pb-3 border-b border-slate-300 gap-2">
           <div>Total Order: {summaryMetrics.totalOrders}</div>
           <div>Total Discount: {summaryMetrics.totalDiscount.toLocaleString()} ৳</div>
           <div>Total Customer: {summaryMetrics.totalCustomers}</div>
@@ -231,7 +231,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="bg-white rounded-[5px] h-[34px] px-3 text-sm font-bold text-[#4D4D4D] border border-[#9CA3AF] outline-none cursor-pointer shadow-2xs"
+              className="bg-white rounded-[5px] h-[34px] px-3 text-sm font-bold text-[#4D4D4D] border border-slate-200 outline-none cursor-pointer shadow-2xs"
             >
               <option value={12}>12</option>
               <option value={25}>25</option>
@@ -245,7 +245,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
               type="button"
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="bg-white rounded-[5px] w-[34px] h-[34px] border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 cursor-pointer"
+              className="bg-white rounded-[5px] w-[34px] h-[34px] border border-slate-200 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 cursor-pointer"
             >
               <ChevronLeft size={16} />
             </button>
@@ -261,7 +261,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
                   className={`rounded-[5px] min-w-[34px] h-[34px] px-2 text-sm font-bold flex items-center justify-center cursor-pointer transition-colors ${
                     isActive
                       ? "bg-[#1877F2] text-white shadow-xs"
-                      : "bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:border-[#1877F2]"
+                      : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"
                   }`}
                 >
                   {pg}
@@ -273,7 +273,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
               type="button"
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="bg-white rounded-[5px] w-[34px] h-[34px] border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 cursor-pointer"
+              className="bg-white rounded-[5px] w-[34px] h-[34px] border border-slate-200 flex items-center justify-center text-[#4D4D4D] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 cursor-pointer"
             >
               <ChevronRight size={16} />
             </button>
@@ -288,7 +288,7 @@ export const FreeShippingTable: React.FC<FreeShippingTableProps> = ({
           onClick={() => setActiveModalRow(null)}
         >
           <div
-            className="w-full max-w-[480px] bg-white rounded-[10px] p-6 shadow-xl border border-[#9CA3AF] animate-in zoom-in-95 duration-150"
+            className="w-full max-w-[480px] bg-white rounded-[10px] p-6 shadow-xl border border-slate-200 animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">

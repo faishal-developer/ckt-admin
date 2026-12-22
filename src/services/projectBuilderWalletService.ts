@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import {
   PaymentCategoryType,
   PaymentProviderKey,
@@ -9,41 +7,12 @@ import {
 } from "@/components/project-builder/types";
 import { pbStore } from "./projectBuilderStore";
 
-const WALLET_STORE_FILE = path.join(process.cwd(), ".data", "payment-wallet.json");
-
 function syncWalletFromDisk(): void {
-  try {
-    if (!fs.existsSync(WALLET_STORE_FILE)) return;
-    const raw = fs.readFileSync(WALLET_STORE_FILE, "utf-8");
-    const parsed = JSON.parse(raw) as {
-      walletAccounts?: PaymentWalletAccount[];
-      walletTransactions?: PaymentWalletTransaction[];
-    };
-    if (Array.isArray(parsed.walletAccounts)) pbStore.walletAccounts = parsed.walletAccounts;
-    if (Array.isArray(parsed.walletTransactions)) pbStore.walletTransactions = parsed.walletTransactions;
-  } catch {
-    // Safe fallback to in-memory seed
-  }
+  // In-memory store only
 }
 
 function persistWalletToDisk(): void {
-  try {
-    fs.mkdirSync(path.dirname(WALLET_STORE_FILE), { recursive: true });
-    fs.writeFileSync(
-      WALLET_STORE_FILE,
-      JSON.stringify(
-        {
-          walletAccounts: pbStore.walletAccounts,
-          walletTransactions: pbStore.walletTransactions,
-        },
-        null,
-        2
-      ),
-      "utf-8"
-    );
-  } catch {
-    // Ignore if filesystem is read-only
-  }
+  // In-memory store only
 }
 
 export type WalletTabFilter = "all" | "wallet" | "cash";

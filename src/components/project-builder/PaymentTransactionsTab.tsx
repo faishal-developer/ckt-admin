@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Check, ExternalLink, X } from "lucide-react";
@@ -18,7 +18,7 @@ export const PaymentTransactionsTab: React.FC<PaymentTransactionsTabProps> = ({
   return (
     <div className="w-full overflow-x-auto no-scrollbar">
       <div className="min-w-[1000px] flex flex-col gap-1.5">
-        <div className="h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[5px] px-3 grid grid-cols-[120px_200px_140px_140px_100px_80px_120px_1fr] items-center text-xs font-bold text-[#4D4D4D]">
+        <div className="h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[5px] px-3 grid grid-cols-[120px_200px_140px_140px_100px_80px_120px_1fr] items-center text-xs font-bold text-[#4D4D4D]">
           <div>Order / Build ID</div>
           <div>Payment Method</div>
           <div>Sender Number</div>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Plus, Edit2 } from 'lucide-react';
@@ -16,7 +16,7 @@ export const CategoryHeaderBar: React.FC<CategoryHeaderBarProps> = ({
     <div className="relative pt-2 pb-4">
       {/* Top-Left ID Pill */}
       <div className="flex sm:absolute sm:left-0 sm:top-2 mb-3 sm:mb-0 justify-start">
-        <div className="inline-flex items-center h-[30px] px-4 rounded-full bg-white border border-[#9CA3AF] text-xs font-medium text-[#6B7280] shadow-sm">
+        <div className="inline-flex items-center h-[30px] px-4 rounded-full bg-white border border-slate-200 text-xs font-medium text-[#6B7280] shadow-sm">
           Generated ID: <span className="font-semibold text-[#1877F2] ml-1">{categoryCode || '#CAT-001'}</span>
         </div>
       </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Pencil, Plus, X } from "lucide-react";
@@ -34,7 +34,7 @@ export const ProjectTypesSection: React.FC<ProjectTypesSectionProps> = ({
           const isEditingName = editingTypeId === type.id;
           return (
             <div key={type.id} className="flex flex-wrap items-center gap-2.5">
-              <span className="w-[24px] h-[24px] rounded-[3px] bg-white border border-[#9CA3AF] text-xs font-bold text-[#4D4D4D] flex items-center justify-center shrink-0">
+              <span className="w-[24px] h-[24px] rounded-[3px] bg-white border border-slate-200 text-xs font-bold text-[#4D4D4D] flex items-center justify-center shrink-0">
                 {type.badgeCode}
               </span>
 
@@ -58,7 +58,7 @@ export const ProjectTypesSection: React.FC<ProjectTypesSectionProps> = ({
                   className={`w-[240px] sm:w-[300px] h-[40px] px-5 rounded-full text-sm transition-all cursor-pointer flex items-center justify-between ${
                     isSelected
                       ? "bg-[#1877F2] text-white font-bold shadow-sm"
-                      : "bg-white border border-[#9CA3AF] text-[#9CA3AF] font-medium hover:border-[#1877F2]"
+                      : "bg-white border border-slate-200 text-[#9CA3AF] font-medium hover:border-[#1877F2]"
                   }`}
                 >
                   <span className="truncate">{type.name}</span>
@@ -87,7 +87,7 @@ export const ProjectTypesSection: React.FC<ProjectTypesSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onRemoveType(type)}
-                className="w-[24px] h-[24px] rounded-[3px] bg-white border border-[#9CA3AF] hover:border-[#FF3300] hover:text-[#FF3300] text-[#4D4D4D] flex items-center justify-center cursor-pointer"
+                className="w-[24px] h-[24px] rounded-[3px] bg-white border border-slate-200 hover:border-[#FF3300] hover:text-[#FF3300] text-[#4D4D4D] flex items-center justify-center cursor-pointer"
                 title="Remove Type"
               >
                 <X className="w-3.5 h-3.5" />
@@ -97,13 +97,13 @@ export const ProjectTypesSection: React.FC<ProjectTypesSectionProps> = ({
         })}
       </div>
 
-      <div className="border-t border-[#9CA3AF]/50 pt-3 flex justify-center">
+      <div className="border-t border-slate-200/50 pt-3 flex justify-center">
         <button
           type="button"
           onClick={() => {
             onAddNewType();
           }}
-          className="w-[200px] h-[30px] rounded-full bg-white border border-[#9CA3AF] hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center justify-center gap-1 cursor-pointer"
+          className="w-[200px] h-[30px] rounded-full bg-white border border-slate-200 hover:border-[#1877F2] text-xs font-bold text-[#1877F2] flex items-center justify-center gap-1 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Set New Type</span>

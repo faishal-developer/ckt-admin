@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -40,7 +40,7 @@ export const ComboPagination: React.FC<ComboPaginationProps> = ({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="h-8 px-2.5 rounded-[4px] border border-[#9CA3AF] bg-white text-xs font-semibold text-[#1E293B] cursor-pointer focus:outline-none focus:border-[#1877F2]"
+            className="h-8 px-2.5 rounded-[4px] border border-slate-200 bg-white text-xs font-semibold text-[#1E293B] cursor-pointer focus:outline-none focus:border-[#1877F2]"
           >
             <option value={5}>5</option>
             <option value={10}>10</option>
@@ -60,14 +60,14 @@ export const ComboPagination: React.FC<ComboPaginationProps> = ({
           type="button"
           disabled={currentPage <= 1}
           onClick={() => onPageChange(currentPage - 1)}
-          className="w-8 h-8 rounded-full bg-white border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:bg-gray-50 hover:text-[#1877F2] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-2xs"
+          className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:bg-gray-50 hover:text-[#1877F2] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-2xs"
           title="Previous Page"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
         {/* Ratio pill: e.g. "3 / 25" */}
-        <div className="h-8 px-3 rounded-full bg-white border border-[#9CA3AF] flex items-center justify-center font-bold text-xs text-[#1E293B] shadow-2xs">
+        <div className="h-8 px-3 rounded-full bg-white border border-slate-200 flex items-center justify-center font-bold text-xs text-[#1E293B] shadow-2xs">
           <span>{currentPage}</span>
           <span className="mx-1 text-[#9CA3AF]">/</span>
           <span>{totalPages || 1}</span>
@@ -77,7 +77,7 @@ export const ComboPagination: React.FC<ComboPaginationProps> = ({
           type="button"
           disabled={currentPage >= totalPages}
           onClick={() => onPageChange(currentPage + 1)}
-          className="w-8 h-8 rounded-full bg-white border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:bg-gray-50 hover:text-[#1877F2] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-2xs"
+          className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:bg-gray-50 hover:text-[#1877F2] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-2xs"
           title="Next Page"
         >
           <ChevronRight className="w-4 h-4" />
@@ -94,7 +94,7 @@ export const ComboPagination: React.FC<ComboPaginationProps> = ({
           value={goToPageInput}
           onChange={(e) => setGoToPageInput(e.target.value)}
           placeholder="Page"
-          className="w-16 h-8 px-2 rounded-[4px] border border-[#9CA3AF] bg-white text-xs text-center font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+          className="w-16 h-8 px-2 rounded-[4px] border border-slate-200 bg-white text-xs text-center font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
         />
         <button
           type="submit"

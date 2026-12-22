@@ -41,11 +41,11 @@ export const ProductAnalyticsFilterHeader: React.FC<
     PRODUCT_SORT_OPTIONS.find((s) => s.id === activeSort)?.label || "Sort by";
 
   return (
-    <div className="w-full max-w-[1081px] mx-auto min-h-[155px] bg-white rounded-[5px] border border-[#9CA3AF] p-4 flex flex-col justify-between shadow-xs select-none">
+    <div className="w-full max-w-[1081px] mx-auto min-h-[155px] bg-white rounded-[5px] border border-slate-200 p-4 flex flex-col justify-between shadow-xs select-none">
       {/* 1. Top Search & Sort Row */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Left Search Input Pill */}
-        <div className="flex-1 min-w-[280px] max-w-[700px] h-[39.5px] rounded-full bg-[#F9FAFB] border-[0.5px] border-[#9CA3AF] px-4 flex items-center gap-2.5 shadow-2xs">
+        <div className="flex-1 min-w-[280px] max-w-[700px] h-[39.5px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center gap-2.5 shadow-2xs hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
           <Search className="size-4 text-[#9CA3AF] shrink-0" />
           <input
             type="text"
@@ -61,7 +61,7 @@ export const ProductAnalyticsFilterHeader: React.FC<
           <button
             type="button"
             onClick={() => setIsSortOpen(!isSortOpen)}
-            className="w-full h-[39.5px] rounded-full bg-[#F9FAFB] border-[0.5px] border-[#9CA3AF] px-5 flex items-center justify-between gap-2 shadow-2xs cursor-pointer hover:bg-gray-50"
+            className="w-full h-[39.5px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between gap-2 shadow-2xs cursor-pointer hover:bg-gray-50 hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]"
           >
             <span className="text-xs sm:text-sm text-[#4D4D4D] truncate font-medium">
               {currentSortLabel}
@@ -74,7 +74,7 @@ export const ProductAnalyticsFilterHeader: React.FC<
           </button>
 
           {isSortOpen && (
-            <div className="absolute top-full right-0 mt-1.5 w-full bg-white rounded-[8px] border border-[#9CA3AF] shadow-lg z-30 py-1 overflow-hidden">
+            <div className="absolute top-full right-0 mt-1.5 w-full bg-white rounded-[8px] border border-slate-200 shadow-lg z-30 py-1 overflow-hidden">
               {PRODUCT_SORT_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
@@ -106,7 +106,7 @@ export const ProductAnalyticsFilterHeader: React.FC<
               key={tab.id}
               type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`flex-1 min-w-[120px] max-w-[185px] h-[45px] rounded-full border-[0.5px] border-[#9CA3AF] text-xs font-semibold shrink-0 transition-colors flex items-center justify-center cursor-pointer ${
+              className={`flex-1 min-w-[120px] max-w-[185px] h-[45px] rounded-full border border-slate-200 text-xs font-semibold shrink-0 transition-colors flex items-center justify-center cursor-pointer ${
                 isActive
                   ? "bg-[#1877F2] text-white shadow-xs border-[#1877F2]"
                   : "bg-white text-[#4D4D4D] hover:bg-gray-50"

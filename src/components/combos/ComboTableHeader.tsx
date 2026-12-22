@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
@@ -19,12 +19,12 @@ export const ComboTableHeader: React.FC<ComboTableHeaderProps> = ({
     <div className="hidden lg:flex w-full h-[42px] bg-[#F9FAFB] border border-[#E2E8F0] rounded-[5px] px-3 items-center justify-between text-xs font-bold text-[#4D4D4D] select-none">
       {/* C.ID + Select All Checkbox */}
       <div className="w-[120px] flex items-center gap-2.5">
-        <div className="w-5 h-5 rounded-[3px] bg-white border border-[#9CA3AF] flex items-center justify-center shrink-0">
+        <div className="w-5 h-5 rounded-[3px] bg-white border border-slate-200 flex items-center justify-center shrink-0">
           <input
             type="checkbox"
             checked={isAllSelected && totalOnPage > 0}
             onChange={onToggleSelectAll}
-            className="w-3.5 h-3.5 rounded border-[#9CA3AF] text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
+            className="w-3.5 h-3.5 rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
             aria-label="Select all combos on current page"
           />
         </div>

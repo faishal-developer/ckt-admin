@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, Check } from "lucide-react";
@@ -71,7 +71,7 @@ export function OrderEditModal({ order, onClose, onSave }: OrderEditModalProps) 
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value as OrderStatus)}
-              className="w-full h-10 px-3 rounded-lg border border-gray-300 text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
             >
               {AVAILABLE_STATUSES.map((status) => (
                 <option key={status} value={status}>

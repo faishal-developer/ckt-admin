@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
@@ -32,9 +32,6 @@ export const ProductAnalyticsTable: React.FC = () => {
   const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({
     "prod-1": true,
     "prod-2": true,
-  });
-  const [activeStatusIds, setActiveStatusIds] = useState<Record<string, boolean>>({
-    "prod-1": true,
   });
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -71,10 +68,6 @@ export const ProductAnalyticsTable: React.FC = () => {
   // Checkbox handlers
   const handleToggleSelect = (id: string) => {
     setSelectedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const handleToggleStatus = (id: string) => {
-    setActiveStatusIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const selectedCount = Object.values(selectedIds).filter(Boolean).length;
@@ -142,7 +135,7 @@ export const ProductAnalyticsTable: React.FC = () => {
       {/* 2. Search & Metric Filter Toolbar */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         {/* Search Input */}
-        <div className="w-full sm:w-[300px] h-[32px] rounded-full bg-[#F1F4F7] border border-[#4D4D4D] px-3.5 flex items-center justify-between gap-2 shadow-2xs">
+        <div className="w-full sm:w-[300px] h-[32px] rounded-full bg-[#F1F4F7] border border-slate-300 px-3.5 flex items-center justify-between gap-2 shadow-2xs">
           <input
             type="text"
             value={searchQuery}
@@ -211,7 +204,6 @@ export const ProductAnalyticsTable: React.FC = () => {
           <tbody>
             {filteredData.slice(0, pageSize).map((row, index) => {
               const isSelected = !!selectedIds[row.id];
-              const isStatusActive = !!activeStatusIds[row.id];
 
               return (
                 <tr
@@ -235,24 +227,8 @@ export const ProductAnalyticsTable: React.FC = () => {
                         )}
                       </button>
 
-                      {/* Checkbox 2 (Status Toggle) */}
-                      <button
-                        type="button"
-                        onClick={() => handleToggleStatus(row.id)}
-                        className={`w-[22px] h-[22px] rounded-[4.5px] border border-[#AAAAAA] flex items-center justify-center cursor-pointer transition-colors ${
-                          isStatusActive
-                            ? "bg-[#22B573] border-[#22B573]"
-                            : "bg-white"
-                        }`}
-                        title="Toggle Status"
-                      >
-                        {isStatusActive && (
-                          <div className="w-2.5 h-1.5 border-l-2 border-b-2 border-white -rotate-45 mb-0.5" />
-                        )}
-                      </button>
-
                       {/* Serial Number */}
-                      <span className="w-6 text-center text-xs font-medium text-[#4D4D4D]">
+                      <span className="w-8 h-[22px] rounded-[2px] bg-white dark:bg-slate-800 border border-[#E2EDF4] dark:border-slate-600 flex items-center justify-center text-xs font-medium text-[#4D4D4D] dark:text-slate-200 shrink-0">
                         {index + 1}
                       </span>
 

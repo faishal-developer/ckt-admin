@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import {
   INITIAL_COMPONENT_SLOTS,
   INITIAL_COMPONENT_TYPES,
@@ -25,16 +23,6 @@ import {
   SavedProjectBuild,
   SiteMaintenanceConfig,
 } from "@/components/project-builder/types";
-
-const PB_CORE_STORE_FILE = path.join(process.cwd(), ".data", "project-builder-core.json");
-
-interface PersistedPbCore {
-  projects: BuildProject[];
-  types: ProjectComponentType[];
-  slots: ProjectComponentSlot[];
-  slotProducts: ProjectComponentProduct[];
-  savedBuilds: SavedProjectBuild[];
-}
 
 export const pbStore = {
   projects: structuredClone(INITIAL_PROJECTS) as BuildProject[],
@@ -63,32 +51,9 @@ export const pbStore = {
 };
 
 export function syncPbCoreFromDisk(): void {
-  try {
-    if (!fs.existsSync(PB_CORE_STORE_FILE)) return;
-    const raw = fs.readFileSync(PB_CORE_STORE_FILE, "utf-8");
-    const parsed = JSON.parse(raw) as Partial<PersistedPbCore>;
-    if (Array.isArray(parsed.projects)) pbStore.projects = parsed.projects;
-    if (Array.isArray(parsed.types)) pbStore.types = parsed.types;
-    if (Array.isArray(parsed.slots)) pbStore.slots = parsed.slots;
-    if (Array.isArray(parsed.slotProducts)) pbStore.slotProducts = parsed.slotProducts;
-    if (Array.isArray(parsed.savedBuilds)) pbStore.savedBuilds = parsed.savedBuilds;
-  } catch {
-    // Safe fallback to in-memory seed
-  }
+  // Pure client-side dummy mode: in-memory state only
 }
 
 export function persistPbCoreToDisk(): void {
-  try {
-    fs.mkdirSync(path.dirname(PB_CORE_STORE_FILE), { recursive: true });
-    const snapshot: PersistedPbCore = {
-      projects: pbStore.projects,
-      types: pbStore.types,
-      slots: pbStore.slots,
-      slotProducts: pbStore.slotProducts,
-      savedBuilds: pbStore.savedBuilds,
-    };
-    fs.writeFileSync(PB_CORE_STORE_FILE, JSON.stringify(snapshot, null, 2), "utf-8");
-  } catch {
-    // Ignore if filesystem is read-only
-  }
+  // Pure client-side dummy mode: in-memory state only
 }

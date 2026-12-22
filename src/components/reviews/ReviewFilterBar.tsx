@@ -55,7 +55,7 @@ export const ReviewFilterBar: React.FC<ReviewFilterBarProps> = ({
   ];
 
   return (
-    <div className="w-full bg-white border border-[#9CA3AF] rounded-md p-3 sm:p-4 space-y-3.5 shadow-sm">
+    <div className="w-full bg-white border border-slate-200 rounded-md p-3 sm:p-4 space-y-3.5 shadow-sm">
       {/* Top Row: Search Input, Sort Dropdown, Export Button */}
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Search Input (max-w-[660px], pill-shaped) */}
@@ -65,7 +65,7 @@ export const ReviewFilterBar: React.FC<ReviewFilterBarProps> = ({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search By Name, Number, ID, Keyword"
-            className="w-full h-full pl-5 pr-11 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] text-sm text-[#4D4D4D] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#1877F2]/30 focus:border-[#1877F2] transition-all"
+            className="w-full h-full pl-5 pr-11 rounded-full bg-[#F9FAFB] border border-slate-200 text-sm text-[#4D4D4D] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#1877F2]/30 focus:border-[#1877F2] transition-all hover:border-[#1877F2]/70"
           />
           <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#4D4D4D]">
             <Search className="w-5 h-5" />
@@ -79,7 +79,7 @@ export const ReviewFilterBar: React.FC<ReviewFilterBarProps> = ({
             <select
               value={sortBy}
               onChange={(e) => onSortByChange(e.target.value as ReviewSortOption)}
-              className="w-full h-full appearance-none pl-4 pr-10 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] text-sm text-[#4D4D4D] font-medium focus:outline-none focus:ring-2 focus:ring-[#1877F2]/30 cursor-pointer"
+              className="w-full h-full appearance-none pl-4 pr-10 rounded-full bg-[#F9FAFB] border border-slate-200 text-sm text-[#4D4D4D] font-medium focus:outline-none focus:ring-2 focus:ring-[#1877F2]/30 cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]"
             >
               <option value="NEWEST">Sort By: Newest First</option>
               <option value="OLDEST">Sort By: Oldest First</option>
@@ -98,7 +98,7 @@ export const ReviewFilterBar: React.FC<ReviewFilterBarProps> = ({
             type="button"
             onClick={onExport}
             disabled={isExporting}
-            className="h-[45px] px-4 rounded-full bg-[#F9FAFB] border border-[#9CA3AF] text-sm font-medium text-[#4D4D4D] flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors shrink-0 disabled:opacity-50"
+            className="h-[45px] px-4 rounded-full bg-[#F9FAFB] border border-slate-200 text-sm font-medium text-[#4D4D4D] flex items-center justify-center gap-2 hover:bg-gray-100 transition-colors shrink-0 disabled:opacity-50 hover:border-[#1877F2]/70 focus-within:border-[#1877F2]"
             title="Export reviews to CSV"
           >
             <Download className="w-4 h-4 text-[#9CA3AF]" />
@@ -119,7 +119,7 @@ export const ReviewFilterBar: React.FC<ReviewFilterBarProps> = ({
               className={`h-[42px] px-5 rounded-full text-sm font-medium transition-all shrink-0 flex items-center gap-2 border ${
                 isActive
                   ? 'bg-[#1877F2] text-white border-[#1877F2] shadow-sm'
-                  : 'bg-white text-[#4D4D4D] border-[#9CA3AF] hover:bg-gray-50'
+                  : 'bg-white text-[#4D4D4D] border-slate-200 hover:bg-gray-50'
               }`}
             >
               <span>{tab.label}</span>
@@ -163,7 +163,7 @@ export const ReviewFilterBar: React.FC<ReviewFilterBarProps> = ({
                 className={`h-[38px] px-4 rounded-full text-xs sm:text-sm font-medium transition-all shrink-0 border ${
                   isSelected
                     ? 'bg-[#1877F2]/10 border-[#1877F2] text-[#1877F2] font-semibold'
-                    : 'bg-[#F9FAFB] border-[#9CA3AF] text-[#4D4D4D] hover:bg-gray-100'
+                    : 'bg-[#F9FAFB] border-slate-200 text-[#4D4D4D] hover:bg-gray-100'
                 }`}
               >
                 {pill.label}

@@ -5,6 +5,7 @@ import { X, Plus, AlertCircle, Loader2 } from 'lucide-react';
 import { CreateFlashSaleHeader } from './CreateFlashSaleHeader';
 import { FlashSaleGeneralInfoCard } from './FlashSaleGeneralInfoCard';
 import { FlashSaleItemCard } from './FlashSaleItemCard';
+import { FlashSaleAdminService } from '@/services/flashSaleAdminService';
 import {
   FlashSaleFormData,
   FlashSaleFormErrors,
@@ -178,43 +179,24 @@ export const CreateFlashSaleModal: React.FC<CreateFlashSaleModalProps> = ({
 
     setIsSubmitting(true);
     try {
-      const payload = {
+      const payload: FlashSaleFormData = {
+        ...formData,
         name: formData.name.trim(),
-        discountType: formData.discountType,
-        bannerText: formData.bannerText.trim() || undefined,
+        bannerText: formData.bannerText.trim(),
         bannerColor: formData.bannerColor || '#1877F2',
-        bannerImageUrl: formData.bannerImageUrl || undefined,
-        isActive: formData.isActive,
-        startDate: formData.startDate,
-        endDate: formData.endDate,
+        bannerImageUrl: formData.bannerImageUrl || '',
         items: formData.items.map((it) => ({
-          targetType: it.targetType,
-          productId: it.productId || null,
-          categoryId: it.categoryId || null,
+          ...it,
           targetLabel: it.targetLabel || 'Item',
-          targetSku: it.targetSku || null,
-          targetThumbnail: it.targetThumbnail || null,
           startDate: it.startDate || formData.startDate,
           endDate: it.endDate || formData.endDate,
-          flashPrice: Number(it.flashPrice),
-          flashStock: it.flashStock !== '' ? Number(it.flashStock) : null,
-          perCustomerLimit: it.perCustomerLimit !== '' ? Number(it.perCustomerLimit) : null,
         })),
       };
 
-      const res = await fetch('/api/admin/flash-sales', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
+      const created = FlashSaleAdminService.createFlashSale(payload);
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Failed to create flash sale campaign');
-      }
-
-      if (onSuccess && data.flashSale) {
-        onSuccess(data.flashSale);
+      if (onSuccess) {
+        onSuccess(created);
       }
       onClose();
     } catch (err) {

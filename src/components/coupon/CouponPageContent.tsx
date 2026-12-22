@@ -219,11 +219,11 @@ export const CouponPageContent: React.FC = () => {
   return (
     <div className="w-full min-h-screen bg-white py-6 px-4 md:px-8">
       {/* Top Filter & Control Card (1080px) */}
-      <div className="w-full max-w-[1080px] mx-auto min-h-[155px] rounded-[5px] bg-white border border-[#9CA3AF] p-[10px] shadow-xs mb-6">
+      <div className="w-full max-w-[1080px] mx-auto min-h-[155px] rounded-[5px] bg-white border border-slate-200 p-[10px] shadow-xs mb-6">
         {/* Search & Sort Controls */}
         <div className="px-[10px] pt-[10px] flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Keyword Search Pill */}
-          <div className="w-full md:w-[700px] h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors">
+          <div className="w-full md:w-[700px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
             <input
               type="text"
               value={searchQuery}
@@ -239,7 +239,7 @@ export const CouponPageContent: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsSortOpen((prev) => !prev)}
-              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-[#9CA3AF] px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
+              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
             >
               <span className="text-[13px] text-[#4D4D4D] font-medium truncate">
                 {currentSortLabel}
@@ -253,7 +253,7 @@ export const CouponPageContent: React.FC = () => {
             </button>
 
             {isSortOpen && (
-              <div className="absolute right-0 mt-1 w-full bg-white border border-[#9CA3AF] rounded-[8px] shadow-lg py-1 z-30">
+              <div className="absolute right-0 mt-1 w-full bg-white border border-slate-200 rounded-[8px] shadow-lg py-1 z-30">
                 {SORT_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
@@ -284,8 +284,8 @@ export const CouponPageContent: React.FC = () => {
             onClick={() => setActiveTab("details")}
             className={`w-full md:w-[249.5px] h-[44.5px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
               activeTab === "details"
-                ? "bg-[#1877F2] border-[0.5px] border-[#4D4D4D] text-white shadow-xs"
-                : "bg-white border-[0.5px] border-[#9CA3AF] text-[#4D4D4D] hover:border-[#1877F2]"
+                ? "bg-[#1877F2] border border-slate-200 text-white shadow-xs"
+                : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2]"
             }`}
           >
             Details
@@ -297,8 +297,8 @@ export const CouponPageContent: React.FC = () => {
             onClick={() => setActiveTab("summary")}
             className={`w-full md:w-[249.5px] h-[44.5px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
               activeTab === "summary"
-                ? "bg-[#1877F2] border-[0.5px] border-[#4D4D4D] text-white shadow-xs"
-                : "bg-white border-[0.5px] border-[#9CA3AF] text-[#4D4D4D] hover:border-[#1877F2]"
+                ? "bg-[#1877F2] border border-slate-200 text-white shadow-xs"
+                : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2]"
             }`}
           >
             Summary

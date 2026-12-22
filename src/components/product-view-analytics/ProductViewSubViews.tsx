@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ProductViewTabId } from "@/types/productViewAnalytics";
@@ -20,7 +20,7 @@ export const ProductViewSubViews: React.FC<ProductViewSubViewsProps> = ({
 
   if (activeTab === "category-base") {
     return (
-      <div className="w-full bg-white rounded-[10px] border border-[#9CA3AF]/40 p-5 shadow-xs overflow-x-auto">
+      <div className="w-full bg-white rounded-[10px] border border-slate-200/40 p-5 shadow-xs overflow-x-auto">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-base font-bold text-[#0C3B79]">
             Category Engagement Distribution
@@ -63,7 +63,7 @@ export const ProductViewSubViews: React.FC<ProductViewSubViewsProps> = ({
 
   if (activeTab === "comparison-base") {
     return (
-      <div className="w-full bg-white rounded-[10px] border border-[#9CA3AF]/40 p-6 shadow-xs">
+      <div className="w-full bg-white rounded-[10px] border border-slate-200/40 p-6 shadow-xs">
         <h3 className="text-base font-bold text-[#0C3B79] mb-4">
           Product Comparison & Cohort Performance
         </h3>
@@ -90,7 +90,7 @@ export const ProductViewSubViews: React.FC<ProductViewSubViewsProps> = ({
 
   // visitor-base
   return (
-    <div className="w-full bg-white rounded-[10px] border border-[#9CA3AF]/40 p-6 shadow-xs">
+    <div className="w-full bg-white rounded-[10px] border border-slate-200/40 p-6 shadow-xs">
       <h3 className="text-base font-bold text-[#0C3B79] mb-4">
         Visitor Device & Audience Segments
       </h3>

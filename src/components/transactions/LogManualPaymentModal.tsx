@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, PlusCircle, Check } from "lucide-react";
@@ -86,7 +86,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
                   else if (m === "Bank") setReceivingAccount("EBL Current Account - 104107002341");
                   else setReceivingAccount("Rocket Merchant - 019231456891");
                 }}
-                className="w-full h-8 px-2.5 rounded border border-gray-300 bg-white"
+                className="w-full h-8 px-2.5 rounded border border-slate-200 bg-white"
               >
                 <option value="bkash">bKash</option>
                 <option value="Nagad">Nagad</option>
@@ -101,7 +101,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
                 min={1}
                 value={amount}
                 onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
-                className="w-full h-8 px-2.5 rounded border border-gray-300 bg-white font-bold"
+                className="w-full h-8 px-2.5 rounded border border-slate-200 bg-white font-bold"
                 required
               />
             </div>
@@ -114,7 +114,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
               placeholder="e.g., #BK991204"
               value={trxId}
               onChange={(e) => setTrxId(e.target.value)}
-              className="w-full h-8 px-2.5 rounded border border-gray-300 font-mono uppercase"
+              className="w-full h-8 px-2.5 rounded border border-slate-200 font-mono uppercase"
               required
             />
           </div>
@@ -127,7 +127,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
                 placeholder="Rahim Uddin"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="w-full h-8 px-2.5 rounded border border-gray-300"
+                className="w-full h-8 px-2.5 rounded border border-slate-200"
               />
             </div>
             <div>
@@ -137,7 +137,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
                 placeholder="018XXXXXXXX"
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
-                className="w-full h-8 px-2.5 rounded border border-gray-300 font-mono"
+                className="w-full h-8 px-2.5 rounded border border-slate-200 font-mono"
                 required
               />
             </div>
@@ -150,7 +150,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
               placeholder="e.g., #3026 (or leave as Unlinked)"
               value={orderId}
               onChange={(e) => setOrderId(e.target.value)}
-              className="w-full h-8 px-2.5 rounded border border-gray-300"
+              className="w-full h-8 px-2.5 rounded border border-slate-200"
             />
           </div>
 
@@ -161,7 +161,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
               placeholder="Customer called with SMS ref..."
               value={adminNote}
               onChange={(e) => setAdminNote(e.target.value)}
-              className="w-full p-2 rounded border border-gray-300"
+              className="w-full p-2 rounded border border-slate-200"
             />
           </div>
 
@@ -169,7 +169,7 @@ export const LogManualPaymentModal: React.FC<LogManualPaymentModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 rounded border border-gray-300 text-gray-700 hover:bg-gray-100"
+              className="px-3.5 py-1.5 rounded border border-slate-200 text-gray-700 hover:bg-gray-100"
             >
               Cancel
             </button>

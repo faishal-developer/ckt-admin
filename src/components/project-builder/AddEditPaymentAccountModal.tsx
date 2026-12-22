@@ -1,10 +1,14 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { MediaCenterModal } from "@/components/products/add-product/MediaCenterModal";
 import { PAYMENT_PROVIDER_PRESETS } from "./paymentWalletPresets";
 import { ManualPaymentConfigFormCard } from "./ManualPaymentConfigFormCard";
+import {
+  createWalletAccount,
+  updateWalletAccount,
+} from "@/services/projectBuilderWalletService";
 import {
   PaymentCategoryType,
   PaymentProviderKey,
@@ -153,17 +157,11 @@ export const AddEditPaymentAccountModal: React.FC<AddEditPaymentAccountModalProp
         isActive,
         showOnClient,
       };
-      const url = editingAccount
-        ? `/api/admin/project-builder/payment-wallet/${editingAccount.id}`
-        : "/api/admin/project-builder/payment-wallet";
-      const res = await fetch(url, {
-        method: editingAccount ? "PATCH" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) {
-        const d = await res.json();
-        throw new Error(d.error || "Failed to save payment option");
+      if (editingAccount) {
+        const updated = updateWalletAccount(editingAccount.id, payload);
+        if (!updated) throw new Error("Failed to save payment option");
+      } else {
+        createWalletAccount(payload);
       }
       await onSaved();
       onClose();
@@ -178,7 +176,7 @@ export const AddEditPaymentAccountModal: React.FC<AddEditPaymentAccountModalProp
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs">
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-[908px] rounded-[5px] border-[0.5px] border-[#9CA3AF] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden"
+        className="bg-white w-full max-w-[908px] rounded-[5px] border border-slate-200 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden"
       >
         {/* Top Header */}
         <div className="relative px-6 pt-5 pb-3 border-b border-[#E2E8F0] flex flex-col items-center gap-2">
@@ -210,7 +208,7 @@ export const AddEditPaymentAccountModal: React.FC<AddEditPaymentAccountModalProp
                 <button
                   type="button"
                   onClick={() => setIsActive((v) => !v)}
-                  className="relative w-[99px] h-[39px] rounded-full bg-white border border-[#4D4D4D] flex items-center px-1 cursor-pointer"
+                  className="relative w-[99px] h-[39px] rounded-full bg-white border border-slate-300 flex items-center px-1 cursor-pointer"
                 >
                   <span
                     className={`w-[30px] h-[30px] rounded-full transition-transform ${
@@ -232,7 +230,7 @@ export const AddEditPaymentAccountModal: React.FC<AddEditPaymentAccountModalProp
                 <button
                   type="button"
                   onClick={() => setShowOnClient((v) => !v)}
-                  className="relative w-[99px] h-[39px] rounded-full bg-white border border-[#4D4D4D] flex items-center px-1 cursor-pointer"
+                  className="relative w-[99px] h-[39px] rounded-full bg-white border border-slate-300 flex items-center px-1 cursor-pointer"
                 >
                   <span
                     className={`w-[30px] h-[30px] rounded-full transition-transform ${

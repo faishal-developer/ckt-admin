@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -39,12 +39,12 @@ export const ProductEngagementStrip: React.FC<ProductEngagementStripProps> = ({
   return (
     <div className="h-[40px] bg-[#E2E8F0] rounded-[5px] px-[10px] flex items-center justify-between select-none">
       {/* Left: 30x30px white checkbox */}
-      <div className="w-[30px] h-[30px] rounded-[3px] bg-white border border-[#9CA3AF] flex items-center justify-center shrink-0">
+      <div className="w-[30px] h-[30px] rounded-[3px] bg-white border border-slate-200 flex items-center justify-center shrink-0">
         <input
           type="checkbox"
           checked={isSelected}
           onChange={() => onToggleSelect(product.id)}
-          className="w-4 h-4 rounded border-[#9CA3AF] text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
+          className="w-4 h-4 rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
           aria-label={`Select product ${product.pId}`}
         />
       </div>
@@ -105,7 +105,7 @@ export const ProductEngagementStrip: React.FC<ProductEngagementStripProps> = ({
           <button
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="w-[30px] h-[30px] rounded-full bg-white border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:bg-gray-100 transition-colors cursor-pointer"
+            className="w-[30px] h-[30px] rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:bg-gray-100 transition-colors cursor-pointer"
             title="More actions"
           >
             <MoreVertical className="w-4 h-4" />

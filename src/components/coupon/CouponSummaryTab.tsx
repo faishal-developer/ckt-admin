@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Image as ImageIcon, ArrowUpRight, Check } from "lucide-react";
@@ -34,14 +34,14 @@ export const CouponSummaryTab: React.FC<CouponSummaryTabProps> = ({
         <div className="min-w-[1080px]">
           {/* Table Header */}
           <div
-            className={`w-full h-[40px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[2px] text-[13px] font-semibold text-[#4D4D4D] grid ${GRID_TEMPLATE} px-[12px] items-center`}
+            className={`w-full h-[40px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] text-[13px] font-semibold text-[#4D4D4D] grid ${GRID_TEMPLATE} px-[12px] items-center`}
           >
             {/* Col 1: Select-all checkbox */}
             <div className="flex items-center">
               <button
                 type="button"
                 onClick={onToggleAll}
-                className="w-[24px] h-[25px] bg-white border border-[#4D4D4D] rounded-[5px] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-[24px] h-[25px] bg-white border border-slate-300 rounded-[5px] flex items-center justify-center cursor-pointer transition-colors"
                 aria-label="Select all summary rows"
               >
                 {isAllSelected && <Check size={14} className="text-[#1877F2] stroke-[3]" />}
@@ -91,7 +91,7 @@ export const CouponSummaryTab: React.FC<CouponSummaryTabProps> = ({
                 return (
                   <div
                     key={row.id}
-                    className={`min-h-[99px] bg-white border border-[#E2E8F0] rounded-[5px] hover:border-[#9CA3AF] transition-colors grid ${GRID_TEMPLATE} px-[12px] items-center ${
+                    className={`min-h-[99px] bg-white border border-[#E2E8F0] rounded-[5px] hover:border-slate-200 transition-colors grid ${GRID_TEMPLATE} px-[12px] items-center ${
                       isSelected ? "bg-[#1877F2]/5" : ""
                     }`}
                   >
@@ -100,7 +100,7 @@ export const CouponSummaryTab: React.FC<CouponSummaryTabProps> = ({
                       <button
                         type="button"
                         onClick={() => onToggleRow(row.id)}
-                        className={`w-[24px] h-[25px] bg-white border border-[#4D4D4D] rounded-[5px] flex items-center justify-center cursor-pointer transition-colors ${
+                        className={`w-[24px] h-[25px] bg-white border border-slate-300 rounded-[5px] flex items-center justify-center cursor-pointer transition-colors ${
                           isSelected ? "border-[#1877F2] bg-[#1877F2]/10" : ""
                         }`}
                         aria-label={`Select row ${sn}`}
@@ -138,7 +138,7 @@ export const CouponSummaryTab: React.FC<CouponSummaryTabProps> = ({
 
                     {/* Col 5 (Img) */}
                     <div>
-                      <div className="w-[49px] h-[49px] bg-[#F1F4F7] border border-[#4D4D4D] rounded-[5px] flex items-center justify-center overflow-hidden">
+                      <div className="w-[49px] h-[49px] bg-[#F1F4F7] border border-slate-300 rounded-[5px] flex items-center justify-center overflow-hidden">
                         <ImageIcon size={20} className="text-[#4D4D4D]" />
                       </div>
                     </div>

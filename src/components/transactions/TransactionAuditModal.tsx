@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -128,7 +128,7 @@ const AuditModalForm: React.FC<AuditModalFormProps> = ({
             </div>
           </div>
 
-          <div className="relative w-full h-[320px] rounded-[5px] bg-[#0F172A] border border-gray-300 flex items-center justify-center overflow-hidden p-4">
+          <div className="relative w-full h-[320px] rounded-[5px] bg-[#0F172A] border border-slate-200 flex items-center justify-center overflow-hidden p-4">
             <div className="transition-transform duration-150 flex items-center justify-center" style={{ transform: `scale(${zoom}) rotate(${rotation}deg)` }}>
               <div className="bg-white rounded p-4 font-mono text-xs w-[260px] text-black shadow-lg space-y-2 border border-gray-200">
                 <div className="text-center border-b pb-1">
@@ -167,7 +167,7 @@ const AuditModalForm: React.FC<AuditModalFormProps> = ({
           {/* Receiving Merchant Account */}
           <div>
             <label className="block text-[11px] font-semibold text-[#4D4D4D] mb-1">Receiving Merchant Account</label>
-            <input type="text" readOnly value={transaction.receivingAccount} className="w-full h-8 px-3 rounded bg-[#F1F4F7] border border-gray-300 text-xs text-[#4D4D4D] cursor-not-allowed" />
+            <input type="text" readOnly value={transaction.receivingAccount} className="w-full h-8 px-3 rounded bg-[#F1F4F7] border border-slate-200 text-xs text-[#4D4D4D] cursor-not-allowed" />
           </div>
 
           {/* Editable TrxID */}
@@ -180,25 +180,25 @@ const AuditModalForm: React.FC<AuditModalFormProps> = ({
                 </span>
               )}
             </div>
-            <input type="text" value={editableTrxId} onChange={(e) => setEditableTrxId(e.target.value)} className={`w-full h-8 px-3 rounded border text-xs font-mono font-bold ${isDuplicateId ? "border-[#FF3300] bg-[#FFF5F5] text-[#FF3300]" : "border-gray-300 bg-white text-[#4D4D4D]"}`} />
+            <input type="text" value={editableTrxId} onChange={(e) => setEditableTrxId(e.target.value)} className={`w-full h-8 px-3 rounded border text-xs font-mono font-bold ${isDuplicateId ? "border-[#FF3300] bg-[#FFF5F5] text-[#FF3300]" : "border-slate-200 bg-white text-[#4D4D4D]"}`} />
           </div>
 
           {/* Sender Number & Claimed Amount */}
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-[11px] font-semibold text-[#4D4D4D] mb-1">Sender Number</label>
-              <input type="text" readOnly value={transaction.customerPhone} className="w-full h-8 px-3 rounded bg-[#F1F4F7] border border-gray-300 text-xs text-[#1877F2] font-semibold cursor-not-allowed" />
+              <input type="text" readOnly value={transaction.customerPhone} className="w-full h-8 px-3 rounded bg-[#F1F4F7] border border-slate-200 text-xs text-[#1877F2] font-semibold cursor-not-allowed" />
             </div>
             <div>
               <label className="block text-[11px] font-semibold text-[#4D4D4D] mb-1">Verified Amount (Tk)</label>
-              <input type="number" min={0} value={verifiedAmount} onChange={(e) => setVerifiedAmount(parseFloat(e.target.value) || 0)} className="w-full h-8 px-3 rounded border border-gray-300 bg-white text-xs font-bold text-[#000000]" />
+              <input type="number" min={0} value={verifiedAmount} onChange={(e) => setVerifiedAmount(parseFloat(e.target.value) || 0)} className="w-full h-8 px-3 rounded border border-slate-200 bg-white text-xs font-bold text-[#000000]" />
             </div>
           </div>
 
           {/* Admin Verification Note */}
           <div>
             <label className="block text-[11px] font-semibold text-[#4D4D4D] mb-1">Admin Audit Note (Internal Remarks)</label>
-            <textarea rows={2} value={adminNote} onChange={(e) => setAdminNote(e.target.value)} placeholder="e.g., Verified via bKash merchant app statement. Or: Invalid TrxID." className="w-full p-2 rounded border border-gray-300 text-xs text-[#4D4D4D] focus:ring-1 focus:ring-[#1877F2] focus:outline-none" />
+            <textarea rows={2} value={adminNote} onChange={(e) => setAdminNote(e.target.value)} placeholder="e.g., Verified via bKash merchant app statement. Or: Invalid TrxID." className="w-full p-2 rounded border border-slate-200 text-xs text-[#4D4D4D] focus:ring-1 focus:ring-[#1877F2] focus:outline-none" />
           </div>
         </div>
       </div>
@@ -210,7 +210,7 @@ const AuditModalForm: React.FC<AuditModalFormProps> = ({
           <span>Mark as False</span>
         </button>
         <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <button type="button" onClick={onClose} className="px-4 py-2 rounded border border-gray-300 text-gray-700 hover:bg-gray-100 text-xs font-semibold cursor-pointer">
+          <button type="button" onClick={onClose} className="px-4 py-2 rounded border border-slate-200 text-gray-700 hover:bg-gray-100 text-xs font-semibold cursor-pointer">
             Cancel
           </button>
           <button type="button" onClick={handleConfirmVerified} className="px-5 py-2 rounded bg-[#22B573] hover:bg-[#1fa066] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer">

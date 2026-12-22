@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   ShoppingCart,
   Truck,
@@ -73,12 +74,8 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({ config }) => {
           const isUp = metric.trend === "up";
           const trendColor = metric.trendColor || (isUp ? "#22B573" : "#F15A24");
           const isOutlined = metric.pillVariant === "outlined";
-
-          return (
-            <div
-              key={metric.id}
-              className="h-[100px] rounded-[10px] bg-[#F1F4F7] p-3 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
-            >
+          const cardContent = (
+            <>
               {/* Top Row: Metric Label & Percentage Trend */}
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-[#4D4D4D] truncate">
@@ -126,6 +123,28 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({ config }) => {
                   {metric.amount}
                 </div>
               </div>
+            </>
+          );
+
+          if (metric.href) {
+            return (
+              <Link
+                key={metric.id}
+                href={metric.href}
+                title={`View ${metric.label} orders`}
+                className="h-[100px] rounded-[10px] bg-[#F1F4F7] p-3 flex flex-col justify-between shadow-2xs hover:shadow-md hover:bg-white transition-all cursor-pointer"
+              >
+                {cardContent}
+              </Link>
+            );
+          }
+
+          return (
+            <div
+              key={metric.id}
+              className="h-[100px] rounded-[10px] bg-[#F1F4F7] p-3 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
+            >
+              {cardContent}
             </div>
           );
         })}

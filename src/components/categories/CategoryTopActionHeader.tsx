@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Plus, Tag } from 'lucide-react';
@@ -30,7 +30,7 @@ export const CategoryTopActionHeader: React.FC<CategoryTopActionHeaderProps> = (
   }
 
   return (
-    <div className="w-full h-[100px] bg-white border border-[#9CA3AF] rounded-[5px] px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+    <div className="w-full h-[100px] bg-white border border-slate-200 rounded-[5px] px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
       {/* Primary CTA Pill Button */}
       <button
         type="button"

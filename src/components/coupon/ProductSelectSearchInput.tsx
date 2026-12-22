@@ -1,7 +1,8 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, X, Check, Loader2 } from 'lucide-react';
+import { comboAdminService } from '@/services/comboAdminService';
 
 export interface SearchProductItem {
   id: string;
@@ -57,24 +58,18 @@ export const ProductSelectSearchInput: React.FC<ProductSelectSearchInputProps> =
     if (!query.trim()) {
       return;
     }
-    const timer = setTimeout(async () => {
-      setIsSearching(true);
-      try {
-        const res = await fetch(`/api/admin/products/search?q=${encodeURIComponent(query)}`);
-        if (res.ok) {
-          const json = await res.json();
-          const items: SearchProductItem[] = json.data || [];
-          setResults(items);
-          onCacheProducts(items);
-        }
-      } catch (err) {
-        console.warn('Product search failed:', err);
-      } finally {
-        setIsSearching(false);
-        setIsOpen(true);
-      }
-    }, 300);
-    return () => clearTimeout(timer);
+    setIsSearching(true);
+    const items: SearchProductItem[] = comboAdminService.searchProducts(query, '', 20).map((p) => ({
+      id: p.id,
+      code: p.code,
+      title: p.title,
+      sku: p.sku,
+      thumbnailUrl: p.thumbnailUrl,
+    }));
+    setResults(items);
+    onCacheProducts(items);
+    setIsSearching(false);
+    setIsOpen(true);
   }, [query, onCacheProducts]);
 
   const displayedResults = query.trim() ? results : [];
@@ -89,7 +84,7 @@ export const ProductSelectSearchInput: React.FC<ProductSelectSearchInputProps> =
           onChange={(e) => handleQueryChange(e.target.value)}
           onFocus={() => query.trim() && setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full h-[50px] rounded-[5px] bg-white border border-[#9CA3AF] pl-4 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+          className="w-full h-[50px] rounded-[5px] bg-white border border-slate-200 pl-4 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
         />
         <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
           {isSearching ? (
@@ -100,7 +95,7 @@ export const ProductSelectSearchInput: React.FC<ProductSelectSearchInputProps> =
         </div>
 
         {isOpen && displayedResults.length > 0 && (
-          <div className="absolute z-20 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg divide-y divide-gray-100">
+          <div className="absolute z-20 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-[5px] shadow-lg divide-y divide-gray-100">
             {displayedResults.map((prod) => {
               const isSelected = selectedIds.includes(prod.id);
               return (

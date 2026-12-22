@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
@@ -10,9 +10,9 @@ interface FinancialHeroBannerProps {
 
 export const FinancialHeroBanner: React.FC<FinancialHeroBannerProps> = ({ cards }) => {
   return (
-    <div className="w-full rounded-[10px] p-5 md:p-6 bg-gradient-to-r from-[#1877F2] to-[#2B8CFF] text-white shadow-sm">
+    <div className="w-full rounded-[10px] px-4 sm:px-6 py-3.5 bg-gradient-to-r from-[#1877F2] to-[#2B8CFF] text-white shadow-sm">
       {/* Centered Header */}
-      <div className="text-center mb-5 md:mb-6">
+      <div className="text-center mb-2.5">
         <h1 className="text-[20px] md:text-[22px] font-bold text-white tracking-tight">
           Financial &amp; Expense Management
         </h1>
@@ -22,7 +22,7 @@ export const FinancialHeroBanner: React.FC<FinancialHeroBannerProps> = ({ cards 
       </div>
 
       {/* 8 KPI Cards: 2 Rows x 4 Columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         {cards.map((card, idx) => {
           const isRow2 = idx >= 4;
           const isProfitLossCard = card.id === 'estimate-profit-loss';

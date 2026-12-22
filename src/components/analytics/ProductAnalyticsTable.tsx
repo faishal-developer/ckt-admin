@@ -24,15 +24,15 @@ export const ProductAnalyticsTable: React.FC<ProductAnalyticsTableProps> = ({
 
   return (
     <div className="w-full max-w-[1080px] mx-auto overflow-x-auto">
-      <div className="min-w-[1200px] space-y-3">
+      <div className="min-w-[1056px] w-full border border-slate-200 rounded-[5px] divide-y divide-slate-200 bg-white overflow-hidden">
         {/* Table Header Bar */}
-        <div className="h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[3px] px-5 grid grid-cols-[90px_90px_minmax(320px,1.8fr)_135px_155px_105px_105px_95px_105px_60px] items-center text-[13px] font-semibold text-[#4D4D4D]">
+        <div className="h-[42px] bg-[#F9FAFB] px-4 grid grid-cols-[74px_80px_minmax(240px,1fr)_105px_115px_80px_80px_72px_76px_58px] items-center gap-1 text-[13px] font-semibold text-[#4D4D4D]">
           {/* Col 1: Checkbox + SN */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onToggleSelectAll}
-              className={`w-[25px] h-[26px] rounded-[5px] border-[0.5px] border-[#4D4D4D] flex items-center justify-center cursor-pointer transition-colors ${
+              className={`w-[25px] h-[26px] rounded-[5px] border border-slate-200 flex items-center justify-center cursor-pointer transition-colors ${
                 isAllSelected ? "bg-[#1877F2] border-[#1877F2]" : "bg-white"
               }`}
             >
@@ -86,8 +86,8 @@ export const ProductAnalyticsTable: React.FC<ProductAnalyticsTableProps> = ({
             return (
               <div
                 key={product.id}
-                className={`min-h-[119px] bg-white border rounded-[5px] px-5 py-2.5 grid grid-cols-[90px_90px_minmax(320px,1.8fr)_135px_155px_105px_105px_95px_105px_60px] items-center hover:border-[#46BCEC] transition-colors ${
-                  isSelected ? "border-[#1877F2] bg-[#F4F8FB]/30" : "border-[#E2E8F0]"
+                className={`min-h-[119px] bg-white px-4 py-2.5 grid grid-cols-[74px_80px_minmax(240px,1fr)_105px_115px_80px_80px_72px_76px_58px] items-center gap-1 transition-colors ${
+                  isSelected ? "bg-[#F4F8FB]/70" : "hover:bg-slate-50/60"
                 }`}
               >
                 {/* Col 1: Checkbox & SN */}
@@ -214,7 +214,7 @@ export const ProductAnalyticsTable: React.FC<ProductAnalyticsTableProps> = ({
                 </div>
 
                 {/* Col 10: Action */}
-                <div className="flex justify-end">
+                <div className="flex items-center justify-end self-stretch bg-white -my-2.5 -mr-4 pr-4 pl-2">
                   <button
                     type="button"
                     onClick={() => onEditProduct?.(product)}

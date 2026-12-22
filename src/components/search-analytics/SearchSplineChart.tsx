@@ -19,19 +19,23 @@ const SERIES_CONFIG: Array<{
   gradId: string;
   glowId: string;
 }> = [
-  { key: "totalSearch", label: "Total Search", color: "#8979FF", gradId: "grad-violet", glowId: "glow-violet" },
-  { key: "uniqueUser", label: "Unique User", color: "#FF928A", gradId: "grad-salmon", glowId: "glow-salmon" },
-  { key: "totalKeywords", label: "Total Keywords", color: "#3CC3DF", gradId: "grad-cyan", glowId: "glow-cyan" },
+  { key: "totalKeywords", label: "Total Keyword", color: "#3CC3DF", gradId: "grad-cyan", glowId: "glow-cyan" },
+  { key: "totalHit", label: "Total Hit", color: "#8979FF", gradId: "grad-violet", glowId: "glow-violet" },
+  { key: "matchSearched", label: "Match Searched", color: "#25D366", gradId: "grad-emerald", glowId: "glow-emerald" },
+  { key: "notMatchedSearch", label: "Not Matched Search", color: "#FF928A", gradId: "grad-salmon", glowId: "glow-salmon" },
+  { key: "uniqueUser", label: "Unique User", color: "#FBBF24", gradId: "grad-amber", glowId: "glow-amber" },
 ];
 
 export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
-  initialGranularity = "yearly",
+  initialGranularity = "monthly",
 }) => {
   const [granularity, setGranularity] = useState<TimeGranularity>(initialGranularity);
   const [visibility, setVisibility] = useState<SeriesVisibilityState>({
-    totalSearch: true,
-    uniqueUser: true,
     totalKeywords: true,
+    totalHit: true,
+    matchSearched: true,
+    notMatchedSearch: true,
+    uniqueUser: true,
   });
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
@@ -57,7 +61,7 @@ export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
     return { x, y };
   };
 
-  const buildSplinePath = (key: "totalSearch" | "uniqueUser" | "totalKeywords") => {
+  const buildSplinePath = (key: keyof SeriesVisibilityState) => {
     const coords = seriesData.map((d, i) => getCoordinates(d[key], i));
     if (coords.length === 0) return "";
 
@@ -71,7 +75,7 @@ export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
     return path;
   };
 
-  const buildAreaPath = (key: "totalSearch" | "uniqueUser" | "totalKeywords") => {
+  const buildAreaPath = (key: keyof SeriesVisibilityState) => {
     const linePath = buildSplinePath(key);
     if (!linePath) return "";
     return `${linePath} L ${padLeft + plotWidth} ${padTop + plotHeight} L ${padLeft} ${padTop + plotHeight} Z`;
@@ -81,30 +85,49 @@ export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
 
   return (
     <div className="w-full min-h-[600px] bg-[#14141C] rounded-[10px] shadow-sm p-4 sm:p-6 flex flex-col justify-between select-none">
-      {/* 1. Header Bar with Title, Legend & Granularity */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
-        <h2 className="text-white text-lg font-medium tracking-tight">Search Analytics</h2>
+      {/* Chart Heading */}
+      <div className="mb-3">
+        <h2 className="text-[20px] font-medium text-white tracking-wide">
+          Search Analytics
+        </h2>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-white/80">
+      {/* 1. Controls Bar with Legend & Granularity */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-3 pb-3 border-b border-white/10">
+        <div className="flex flex-wrap items-center gap-4 sm:gap-5 text-xs text-white/90">
           {SERIES_CONFIG.map((s) => (
-            <button
+            <label
               key={s.key}
-              type="button"
-              onClick={() => toggleSeries(s.key)}
-              className={`flex items-center gap-2 cursor-pointer transition-opacity ${
-                visibility[s.key] ? "opacity-100" : "opacity-35"
+              className={`inline-flex items-center gap-2 cursor-pointer select-none transition-opacity ${
+                visibility[s.key] ? "opacity-100" : "opacity-55 hover:opacity-80"
               }`}
             >
-              <div className="w-4 h-0.5 relative flex items-center justify-center" style={{ backgroundColor: s.color }}>
-                <div className="w-[7px] h-[7px] rounded-full bg-[#1A1F26]" style={{ border: `1px solid ${s.color}` }} />
-              </div>
+              <input
+                type="checkbox"
+                checked={visibility[s.key]}
+                onChange={() => toggleSeries(s.key)}
+                className="sr-only"
+              />
+              <span
+                className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+                style={{
+                  borderColor: s.color,
+                  backgroundColor: visibility[s.key] ? s.color : "transparent",
+                }}
+              >
+                {visibility[s.key] && (
+                  <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#14141C]" fill="none">
+                    <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+              </span>
               <span className="font-medium">{s.label}</span>
-            </button>
+            </label>
           ))}
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4 text-xs">
-          {(["daily", "weekly", "monthly", "yearly"] as TimeGranularity[]).map((mode) => (
+          {(["daily", "weekly", "monthly"] as TimeGranularity[]).map((mode) => (
             <button
               key={mode}
               type="button"
@@ -164,8 +187,8 @@ export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
             <React.Fragment key={s.key}>
               {visibility[s.key] && (
                 <>
-                  <path d={buildAreaPath(s.key as "totalSearch" | "uniqueUser" | "totalKeywords")} fill={`url(#${s.gradId})`} />
-                  <path d={buildSplinePath(s.key as "totalSearch" | "uniqueUser" | "totalKeywords")} fill="none" stroke={s.color} strokeWidth="2" filter={`url(#${s.glowId})`} />
+                  <path d={buildAreaPath(s.key)} fill={`url(#${s.gradId})`} />
+                  <path d={buildSplinePath(s.key)} fill="none" stroke={s.color} strokeWidth="2" filter={`url(#${s.glowId})`} />
                 </>
               )}
             </React.Fragment>
@@ -176,7 +199,7 @@ export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
             <g key={i}>
               {SERIES_CONFIG.map((s) => {
                 if (!visibility[s.key]) return null;
-                const pt = getCoordinates(d[s.key as "totalSearch" | "uniqueUser" | "totalKeywords"], i);
+                const pt = getCoordinates(d[s.key], i);
                 return <circle key={s.key} cx={pt.x} cy={pt.y} r="3.5" fill="#1A1F26" stroke={s.color} strokeWidth="1.5" />;
               })}
             </g>
@@ -218,7 +241,7 @@ export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
         {/* Hover Tooltip */}
         {hoverIndex !== null && seriesData[hoverIndex] && (
           <div
-            className="absolute top-12 pointer-events-none bg-[#1A1F26]/95 border border-[#9CA3AF]/40 rounded-[6px] px-3.5 py-2.5 text-xs text-white shadow-xl backdrop-blur-sm z-20 min-w-[160px]"
+            className="absolute top-12 pointer-events-none bg-[#1A1F26]/95 border border-slate-200/40 rounded-[6px] px-3.5 py-2.5 text-xs text-white shadow-xl backdrop-blur-sm z-20 min-w-[160px]"
             style={{
               left: `${Math.min(Math.max(((padLeft + (hoverIndex * plotWidth) / (seriesData.length - 1)) / svgWidth) * 100, 15), 80)}%`,
               transform: "translateX(-50%)",
@@ -231,7 +254,7 @@ export const SearchSplineChart: React.FC<SearchSplineChartProps> = ({
               {SERIES_CONFIG.map((s) => (
                 <div key={s.key} className="flex items-center justify-between font-medium" style={{ color: s.color }}>
                   <span>{s.label}:</span>
-                  <span className="font-bold">{seriesData[hoverIndex][s.key as "totalSearch" | "uniqueUser" | "totalKeywords"]}</span>
+                  <span className="font-bold">{seriesData[hoverIndex][s.key]}</span>
                 </div>
               ))}
             </div>

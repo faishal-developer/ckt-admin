@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/ProductAttributeSection.tsx
+﻿// admin/src/components/products/add-product/ProductAttributeSection.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -6,6 +6,7 @@ import { SlidersHorizontal, Plus, Trash2, Check } from 'lucide-react';
 import { ProductSelectedAttribute } from './types';
 import { AttributeItem } from '@/components/attributes/types';
 import { INITIAL_MOCK_ATTRIBUTES } from '@/components/attributes/mockAttributes';
+import { AttributeAdminService } from '@/services/attributeAdminService';
 
 interface ProductAttributeSectionProps {
   attributes: ProductSelectedAttribute[];
@@ -21,30 +22,15 @@ export const ProductAttributeSection: React.FC<ProductAttributeSectionProps> = (
   const [availableAttributes, setAvailableAttributes] = useState<AttributeItem[]>(INITIAL_MOCK_ATTRIBUTES);
 
   useEffect(() => {
-    let mounted = true;
-    async function loadCatalogAttributes() {
-      try {
-        const params = new URLSearchParams();
-        params.set('status', 'active');
-        if (selectedCategoryId) {
-          params.set('categoryId', selectedCategoryId);
-          params.set('includeGlobal', 'true');
-        }
-
-        const res = await fetch(`/api/admin/attributes?${params.toString()}`);
-        if (res.ok) {
-          const json = await res.json();
-          if (mounted && json.data) {
-            setAvailableAttributes(json.data);
-          }
-        }
-      } catch {
-        // Fallback to INITIAL_MOCK_ATTRIBUTES
-      }
+    const result = AttributeAdminService.getAttributes({
+      status: 'active',
+      categoryId: selectedCategoryId || undefined,
+      includeGlobal: Boolean(selectedCategoryId),
+      limit: 100,
+    });
+    if (result.data) {
+      setAvailableAttributes(result.data);
     }
-
-    loadCatalogAttributes();
-    return () => { mounted = false; };
   }, [selectedCategoryId]);
 
   const handleAddAttributeGroup = () => {
@@ -97,7 +83,7 @@ export const ProductAttributeSection: React.FC<ProductAttributeSectionProps> = (
   };
 
   return (
-    <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-4 sm:p-6 space-y-5">
+    <div className="bg-white border border-slate-200 rounded-[5px] p-4 sm:p-6 space-y-5">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-gray-100">
         <div>
@@ -124,7 +110,7 @@ export const ProductAttributeSection: React.FC<ProductAttributeSectionProps> = (
 
       {/* Attributes Content */}
       {attributes.length === 0 ? (
-        <div className="py-6 px-4 bg-[#F9FAFB] rounded-[5px] border border-dashed border-gray-300 text-center space-y-2">
+        <div className="py-6 px-4 bg-[#F9FAFB] rounded-[5px] border border-dashed border-slate-200 text-center space-y-2">
           <p className="text-xs sm:text-sm text-gray-500 font-medium">
             No attributes assigned. This product will be created as a standard standalone item without custom options.
           </p>
@@ -156,7 +142,7 @@ export const ProductAttributeSection: React.FC<ProductAttributeSectionProps> = (
                     <select
                       value={group.attributeId}
                       onChange={(e) => handleSelectAttributeDefinition(groupIdx, e.target.value)}
-                      className="w-full h-[40px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer"
+                      className="w-full h-[40px] bg-white border border-slate-200 rounded-[5px] px-3 text-xs sm:text-sm text-[#4D4D4D] font-medium focus:outline-none focus:border-[#1877F2] cursor-pointer"
                     >
                       {availableAttributes.map((attr) => (
                         <option key={attr.id} value={attr.id}>
@@ -192,11 +178,10 @@ export const ProductAttributeSection: React.FC<ProductAttributeSectionProps> = (
                             key={val.id}
                             type="button"
                             onClick={() => handleToggleValue(groupIdx, val.value)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                              isSelected
+                            className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${isSelected
                                 ? 'bg-[#1877F2] text-white shadow-xs'
-                                : 'bg-white border border-gray-300 text-[#4D4D4D] hover:bg-gray-100'
-                            }`}
+                                : 'bg-white border border-slate-200 text-[#4D4D4D] hover:bg-gray-100'
+                              }`}
                           >
                             {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                             <span>{val.value}</span>

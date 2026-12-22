@@ -22,19 +22,52 @@ interface SidebarProps {
   onToggleCollapse?: () => void;
 }
 
-const getActiveGroupFromPath = (path: string | null): string => {
-  if (!path) return "statistics";
+const getActiveGroupFromPath = (path: string | null): string | null => {
+  if (!path) return null;
+
+  // Match directly against each group's configured sub-item routes first
+  for (const group of NAVIGATION_ITEMS) {
+    if (
+      group.subItems?.some(
+        (sub) =>
+          path === sub.href ||
+          (sub.href !== "/" && path.startsWith(`${sub.href}/`))
+      )
+    ) {
+      return group.id;
+    }
+  }
+
+  // Route-prefix fallbacks for nested pages
+  if (
+    path === "/products/project-builder" ||
+    path.startsWith("/products/project-builder/")
+  ) {
+    return "project-builder";
+  }
+  if (path.startsWith("/landing-page")) return "landing-page";
   if (path.startsWith("/orders")) return "orders";
   if (path.startsWith("/products")) return "products";
+  if (path.startsWith("/reminders")) return "reminder-note";
+  if (path.startsWith("/home-hero") || path.startsWith("/banner-news")) {
+    return "banner-news";
+  }
+  if (path.startsWith("/blog-panel")) return "blog";
+  if (path.startsWith("/admin-users")) return "admin-user";
+  if (path.startsWith("/api-integration")) return "api-integration";
+  if (path.startsWith("/ai-management")) return "ai-management";
+  if (path.startsWith("/clear-cache")) return "clear-cache";
+  if (path.startsWith("/settings")) return "settings";
   if (
-    path === "/" ||
     path.startsWith("/statistics") ||
     path.startsWith("/dashboard") ||
     path.startsWith("/analytics")
   ) {
     return "statistics";
   }
-  return "statistics";
+
+  // Do not force Statistics open on unrelated routes (e.g. /, /pos, /transactions)
+  return null;
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -85,18 +118,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [searchQuery]);
 
   const isCurrentActive = (href: string) =>
-    (pathname === "/" || pathname === "/statistics") && href === "/statistics/search-result"
-      ? true
-      : pathname === href;
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
-  const isGroupActive = (group: NavGroupItem) =>
-    (group.id === "statistics" &&
-      (pathname === "/" ||
-        pathname.startsWith("/statistics") ||
-        pathname.startsWith("/dashboard") ||
-        pathname.startsWith("/analytics"))) ||
-    (group.id === "orders" && pathname.startsWith("/orders")) ||
-    (group.id === "products" && pathname.startsWith("/products"));
+  const isGroupActive = (group: NavGroupItem) => activeGroup === group.id;
 
   return (
     <>
@@ -129,19 +153,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </button>
 
-        {/* Section A: Top Brand Header (70px, bg-[#0C3B79]) */}
-        <div className="relative h-[70px] w-full bg-[#0C3B79] flex items-center justify-between px-2.5 shrink-0 border-b border-[#0C3B79]">
+        {/* Section A: Top Brand Header (58px, bg-[#0C3B79] — aligned with TopBar Tier 1) */}
+        <div className="relative h-[58px] w-full bg-[#0C3B79] flex items-center justify-between px-2.5 shrink-0 border-b border-[#1877F2]">
           <Link
             href="/"
             onClick={() => onMobileClose?.()}
             className="flex items-center gap-2.5 overflow-hidden"
           >
-            <div className="relative w-[40px] h-[40px] shrink-0 rounded-[8px] shadow-[0_2px_4px_rgba(0,0,0,0.5)] flex items-center justify-center bg-gradient-to-br from-[#1877F2] to-[#082852]">
+            <div className="relative w-[36px] h-[36px] shrink-0 rounded-[8px] shadow-[0_2px_4px_rgba(0,0,0,0.5)] flex items-center justify-center bg-gradient-to-br from-[#1877F2] to-[#082852]">
               <Image
                 src="/images/brand-logo.svg"
                 alt="Circuit Point BD"
-                width={40}
-                height={40}
+                width={36}
+                height={36}
                 className="w-full h-full object-contain"
                 priority
               />
@@ -169,8 +193,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* Section B: Admin Profile Row (56px, bg-[#0C3B79], border-y border-[#1877F2]) */}
-        <div className="h-[56px] w-full bg-[#0C3B79] border-y border-[#1877F2] flex items-center px-2.5 shrink-0">
+        {/* Section B: Admin Profile Row (56px, bg-[#0C3B79], border-b border-[#1877F2] — aligned with TopBar Tier 2) */}
+        <div className="h-[56px] w-full bg-[#0C3B79] border-b border-[#1877F2] flex items-center px-2.5 shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden w-full">
             <div className="relative w-[36px] h-[36px] shrink-0 rounded-full border border-white shadow-[0_2px_2px_rgba(0,0,0,0.25)] overflow-hidden bg-blue-600">
               <Image
@@ -230,67 +254,85 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   : openGroupId === group.id;
               const hasSubItems = group.subItems && group.subItems.length > 0;
 
+              const rowContent = (
+                <>
+                  {/* Left Icon Box (36px × 36px, rounded-[5px]) */}
+                  <div
+                    className={`w-[36px] h-[36px] rounded-[5px] shrink-0 flex items-center justify-center transition-colors ${activeGroup ? "bg-white/90 text-[#1877F2]" : "bg-[#1877F2]/50 text-white"
+                      }`}
+                  >
+                    <SidebarIcon
+                      name={group.icon}
+                      size={group.icon === "chart-bar" ? 22 : 20}
+                      className={activeGroup && group.icon === "chart-bar" ? "text-[#1877F2]" : ""}
+                    />
+                  </div>
+
+                  <div className={`${isCollapsed ? "flex lg:hidden" : "flex"} flex-1 min-w-0 pr-1`}>
+                    <span
+                      className={`text-[13px] font-semibold truncate block ${activeGroup ? "text-white" : "text-[#1877F2]"
+                        }`}
+                    >
+                      {group.label}
+                    </span>
+                  </div>
+
+                  {/* Right Chevron */}
+                  {hasSubItems && (
+                    <div className={`mr-1.5 shrink-0 transition-transform duration-200 ${isCollapsed ? "flex lg:hidden" : "flex"}`}>
+                      {group.id === "statistics" ? (
+                        <div
+                          className={`transition-transform duration-200 ${isExpanded ? "rotate-0" : "-rotate-90"
+                            }`}
+                        >
+                          <ChevronDownIcon
+                            size={14}
+                            className={activeGroup ? "text-white" : "text-[#1877F2]"}
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className={`transition-transform duration-200 ${isExpanded ? "rotate-90" : "rotate-0"
+                            }`}
+                        >
+                          <ChevronRightIcon size={14} className="text-[#1877F2]" />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </>
+              );
+
+              const rowClassName = `h-[48px] w-full flex items-center cursor-pointer transition-colors relative px-2 gap-2.5 ${activeGroup
+                  ? "bg-[#1877F2] text-white"
+                  : "bg-[#0C3B79] hover:bg-[#1877F2]/10 text-[#1877F2]"
+                }`;
+
               return (
                 <div key={group.id} className="w-full flex flex-col">
                   {/* Top-Level Item (48px height, gap-2.5) */}
-                  <div
-                    onClick={() => {
-                      if (hasSubItems) {
-                        toggleGroup(group.id);
-                      } else {
-                        onMobileClose?.();
-                      }
-                    }}
-                    className={`h-[48px] w-full flex items-center cursor-pointer transition-colors relative px-2 gap-2.5 ${activeGroup
-                        ? "bg-[#1877F2] text-white"
-                        : "bg-[#0C3B79] hover:bg-[#1877F2]/10 text-[#1877F2]"
-                      }`}
-                  >
-                    {/* Left Icon Box (36px × 36px, rounded-[5px]) */}
-                    <div
-                      className={`w-[36px] h-[36px] rounded-[5px] shrink-0 flex items-center justify-center transition-colors ${activeGroup ? "bg-white/90 text-[#1877F2]" : "bg-[#1877F2]/50 text-white"
-                        }`}
+                  {!hasSubItems && group.href ? (
+                    <Link
+                      href={group.href}
+                      onClick={() => onMobileClose?.()}
+                      className={rowClassName}
                     >
-                      <SidebarIcon
-                        name={group.icon}
-                        size={group.icon === "chart-bar" ? 22 : 20}
-                        className={activeGroup && group.icon === "chart-bar" ? "text-[#1877F2]" : ""}
-                      />
+                      {rowContent}
+                    </Link>
+                  ) : (
+                    <div
+                      onClick={() => {
+                        if (hasSubItems) {
+                          toggleGroup(group.id);
+                        } else {
+                          onMobileClose?.();
+                        }
+                      }}
+                      className={rowClassName}
+                    >
+                      {rowContent}
                     </div>
-
-                    <div className={`${isCollapsed ? "flex lg:hidden" : "flex"} flex-1 min-w-0 pr-1`}>
-                      <span
-                        className={`text-[13px] font-semibold truncate block ${activeGroup ? "text-white" : "text-[#1877F2]"
-                          }`}
-                      >
-                        {group.label}
-                      </span>
-                    </div>
-
-                    {/* Right Chevron */}
-                    {hasSubItems && (
-                      <div className={`mr-1.5 shrink-0 transition-transform duration-200 ${isCollapsed ? "flex lg:hidden" : "flex"}`}>
-                        {group.id === "statistics" ? (
-                          <div
-                            className={`transition-transform duration-200 ${isExpanded ? "rotate-0" : "-rotate-90"
-                              }`}
-                          >
-                            <ChevronDownIcon
-                              size={14}
-                              className={activeGroup ? "text-white" : "text-[#1877F2]"}
-                            />
-                          </div>
-                        ) : (
-                          <div
-                            className={`transition-transform duration-200 ${isExpanded ? "rotate-90" : "rotate-0"
-                              }`}
-                          >
-                            <ChevronRightIcon size={14} className="text-[#1877F2]" />
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
+                  )}
 
                   {/* Indented Sub-Menu Items */}
                   {hasSubItems && isExpanded && (isMobileOpen || !isCollapsed) && (

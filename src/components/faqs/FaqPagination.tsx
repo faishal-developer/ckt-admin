@@ -1,4 +1,4 @@
-// admin/src/components/faqs/FaqPagination.tsx
+﻿// admin/src/components/faqs/FaqPagination.tsx
 'use client';
 
 import React from 'react';
@@ -56,7 +56,7 @@ export const FaqPagination: React.FC<FaqPaginationProps> = ({
               onLimitChange(Number(e.target.value));
               onPageChange(1);
             }}
-            className="h-8 px-2 rounded border border-gray-300 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer"
+            className="h-8 px-2 rounded border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>

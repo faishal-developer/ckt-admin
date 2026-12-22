@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -111,7 +111,7 @@ export const ProductRowCard: React.FC<ProductRowCardProps> = ({
           <button
             type="button"
             onClick={() => onQuickEdit(product)}
-            className="w-[30px] h-[30px] rounded-full bg-white border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] transition-colors cursor-pointer shrink-0"
+            className="w-[30px] h-[30px] rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] transition-colors cursor-pointer shrink-0"
             title="Quick price edit"
           >
             <Pencil className="w-3.5 h-3.5" />

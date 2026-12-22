@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ChevronDown } from "lucide-react";
@@ -42,7 +42,7 @@ export const ComboTopConfigCard: React.FC<ComboTopConfigCardProps> = ({
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
           placeholder="Write New Combo Title"
-          className="w-full h-[40px] rounded-[2px] border border-gray-400 px-3 text-sm text-[#1E293B] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
+          className="w-full h-[40px] rounded-[2px] border border-slate-300 px-3 text-sm text-[#1E293B] bg-white placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
         />
       </div>
 
@@ -58,7 +58,7 @@ export const ComboTopConfigCard: React.FC<ComboTopConfigCardProps> = ({
           <select
             value={selectedComboId}
             onChange={(e) => onSelectCombo(e.target.value)}
-            className="w-full h-[40px] rounded-full bg-white border border-gray-400 pl-4 pr-10 text-sm font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:border-[#1877F2] cursor-pointer"
+            className="w-full h-[40px] rounded-full bg-white border border-slate-300 pl-4 pr-10 text-sm font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:border-[#1877F2] cursor-pointer"
           >
             <option value="">Select any Combo</option>
             {existingCombos.map((combo) => (
@@ -75,7 +75,7 @@ export const ComboTopConfigCard: React.FC<ComboTopConfigCardProps> = ({
           <select
             value={selectedCategory}
             onChange={(e) => onCategoryChange(e.target.value)}
-            className="w-full h-[40px] rounded-full bg-white border border-gray-400 pl-4 pr-10 text-sm font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:border-[#1877F2] cursor-pointer"
+            className="w-full h-[40px] rounded-full bg-white border border-slate-300 pl-4 pr-10 text-sm font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:border-[#1877F2] cursor-pointer"
           >
             <option value="ALL">Category: All Categories</option>
             {categories.map((cat) => (
@@ -102,7 +102,7 @@ export const ComboTopConfigCard: React.FC<ComboTopConfigCardProps> = ({
             <select
               value={discountType}
               onChange={(e) => onDiscountTypeChange(e.target.value as ComboDiscountType)}
-              className="w-full h-[40px] rounded-full bg-white border border-gray-400 pl-4 pr-10 text-sm font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:border-[#1877F2] cursor-pointer"
+              className="w-full h-[40px] rounded-full bg-white border border-slate-300 pl-4 pr-10 text-sm font-medium text-[#4D4D4D] appearance-none focus:outline-none focus:border-[#1877F2] cursor-pointer"
             >
               <option value="FLAT">Discount Type: Flat (৳)</option>
               <option value="PERCENTAGE">Discount Type: Percentage (%)</option>
@@ -111,7 +111,7 @@ export const ComboTopConfigCard: React.FC<ComboTopConfigCardProps> = ({
           </div>
 
           {/* Right Pill Input: Amount */}
-          <div className="w-full h-[40px] rounded-full bg-white border border-gray-400 px-4 flex items-center gap-2">
+          <div className="w-full h-[40px] rounded-full bg-white border border-slate-300 px-4 flex items-center gap-2">
             <span className="text-sm font-medium text-[#4D4D4D] shrink-0">
               Amount:
             </span>

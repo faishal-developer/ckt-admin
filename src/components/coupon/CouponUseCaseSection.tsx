@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { CouponFormData, CouponFormErrors } from './types';
@@ -41,7 +41,7 @@ export const CouponUseCaseSection: React.FC<CouponUseCaseSectionProps> = ({
       {/* Section Header */}
       <div>
         <h3 className="text-lg font-bold text-[#4D4D4D] mb-2">Use Case</h3>
-        <div className="w-full border-t-2 border-[#4D4D4D]" />
+        <div className="w-full border-t-2 border-slate-300" />
       </div>
 
       {/* 2-Column Grid */}
@@ -60,7 +60,7 @@ export const CouponUseCaseSection: React.FC<CouponUseCaseSectionProps> = ({
               onChange={(e) => handleNumericChange('minSpend', e.target.value)}
               placeholder="e.g. 500"
               className={`w-full h-[50px] rounded-[5px] bg-white border px-3.5 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                errors.minSpend ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+                errors.minSpend ? 'border-[#FF3300]' : 'border-slate-200'
               }`}
             />
             <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#777777]">
@@ -87,7 +87,7 @@ export const CouponUseCaseSection: React.FC<CouponUseCaseSectionProps> = ({
               onChange={(e) => handleNumericChange('maxSpend', e.target.value)}
               placeholder="e.g. 10000"
               className={`w-full h-[50px] rounded-[5px] bg-white border px-3.5 pr-10 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                errors.maxSpend ? 'border-[#FF3300]' : 'border-[#9CA3AF]'
+                errors.maxSpend ? 'border-[#FF3300]' : 'border-slate-200'
               }`}
             />
             <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#777777]">
@@ -113,7 +113,7 @@ export const CouponUseCaseSection: React.FC<CouponUseCaseSectionProps> = ({
               value={formData.totalCoupons}
               onChange={(e) => handleNumericChange('totalCoupons', e.target.value)}
               placeholder="Unlimited"
-              className="w-full h-[50px] rounded-[5px] bg-white border border-[#9CA3AF] px-3.5 pr-[175px] text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+              className="w-full h-[50px] rounded-[5px] bg-white border border-slate-200 px-3.5 pr-[175px] text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
             />
             <div className="absolute right-1.5 top-1/2 -translate-y-1/2 w-[161px] h-[40px] rounded-[5px] bg-[#9CA3AF] text-white text-xs font-semibold flex items-center justify-center select-none shadow-xs pointer-events-none">
               Remaining: {remainingLabel}
@@ -136,7 +136,7 @@ export const CouponUseCaseSection: React.FC<CouponUseCaseSectionProps> = ({
             value={formData.perCustomerLimit}
             onChange={(e) => handleNumericChange('perCustomerLimit', e.target.value)}
             placeholder="e.g. 1"
-            className="w-full h-[50px] rounded-[5px] bg-white border border-[#9CA3AF] px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+            className="w-full h-[50px] rounded-[5px] bg-white border border-slate-200 px-3.5 text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
           />
           <p className="text-xs text-[#9CA3AF]">
             How many times one customer can use

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { FolderPlus, ImageIcon, X } from "lucide-react";
@@ -32,7 +32,7 @@ export const AppearanceMediaCard: React.FC<AppearanceMediaCardProps> = ({
   const [activeField, setActiveField] = useState<MediaFieldKey | null>(null);
 
   return (
-    <div className="bg-[#F9FAFB] border border-[#9CA3AF] rounded-[10px] p-5 flex flex-col gap-3.5">
+    <div className="bg-[#F9FAFB] border border-slate-200 rounded-[10px] p-5 flex flex-col gap-3.5">
       {MEDIA_ROWS.map((row) => {
         const previewUrl = config[row.key];
         return (
@@ -47,7 +47,7 @@ export const AppearanceMediaCard: React.FC<AppearanceMediaCardProps> = ({
 
             <div className="flex items-center gap-4">
               {/* 49x49 Thumbnail Preview */}
-              <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-[#4D4D4D] overflow-hidden flex items-center justify-center relative group shrink-0">
+              <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-slate-300 overflow-hidden flex items-center justify-center relative group shrink-0">
                 {previewUrl ? (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -74,7 +74,7 @@ export const AppearanceMediaCard: React.FC<AppearanceMediaCardProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveField(row.key)}
-                className="w-[100px] h-[30px] rounded-[5px] bg-[#F2F2F2] hover:bg-[#E2EDF4] border border-[#9CA3AF] text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-[100px] h-[30px] rounded-[5px] bg-[#F2F2F2] hover:bg-[#E2EDF4] border border-slate-200 text-xs font-semibold text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <FolderPlus className="w-3.5 h-3.5 text-[#1877F2]" />
                 <span>Browse</span>

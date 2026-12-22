@@ -9,7 +9,7 @@ export interface EngagementFilterTab {
   label: string;
 }
 
-export type EngagementTimeframe = "Daily" | "Weekly" | "Monthly" | "Yearly";
+export type EngagementTimeframe = "Daily" | "Weekly" | "Monthly";
 
 export interface EngagementKpiMetric {
   id: string;

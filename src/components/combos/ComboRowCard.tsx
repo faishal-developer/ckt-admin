@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -118,7 +118,7 @@ export const ComboRowCard: React.FC<ComboRowCardProps> = ({
             <button
               type="button"
               onClick={() => onOpenQuickEdit(combo)}
-              className="w-8 h-8 rounded-[4px] bg-white hover:bg-gray-50 border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] transition-colors cursor-pointer shrink-0 shadow-2xs"
+              className="w-8 h-8 rounded-[4px] bg-white hover:bg-gray-50 border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] transition-colors cursor-pointer shrink-0 shadow-2xs"
               title="Quick Edit Discount / Stock Cap"
             >
               <Pencil className="w-3.5 h-3.5" />

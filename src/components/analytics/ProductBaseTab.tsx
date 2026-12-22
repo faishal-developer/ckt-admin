@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import {
   ProductBaseSubTabId,
   ProductBaseSortOptionId,
@@ -15,6 +16,7 @@ import { ProductAnalyticsSummary } from "./ProductAnalyticsSummary";
 import { ProductAnalyticsPagination } from "./ProductAnalyticsPagination";
 
 export const ProductBaseTab: React.FC = () => {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeSubTab, setActiveSubTab] =
     useState<ProductBaseSubTabId>("all-product");
@@ -163,7 +165,7 @@ export const ProductBaseTab: React.FC = () => {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-2.5">
       {/* Section A: Top Filter & Search Control Card */}
       <ProductBaseToolbar
         searchQuery={searchQuery}
@@ -190,7 +192,17 @@ export const ProductBaseTab: React.FC = () => {
         onToggleSelectAll={handleToggleSelectAll}
         onToggleSelectRow={handleToggleSelectRow}
         onEditProduct={(p) => {
-          console.log("Edit product analytics:", p.id);
+          const params = new URLSearchParams({
+            id: p.id,
+            sku: p.sku,
+            name: p.name,
+            spec: p.spec,
+            regularPrice: String(p.regularPrice),
+            specialPrice: String(p.currentPrice),
+            category: p.categoryTag,
+            tags: p.subTags,
+          });
+          router.push(`/products/edit?${params.toString()}`);
         }}
       />
 

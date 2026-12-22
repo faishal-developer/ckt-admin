@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Cpu } from "lucide-react";
@@ -24,14 +24,14 @@ export const AppearanceColorsCard: React.FC<AppearanceColorsCardProps> = ({
   onApplyPreset,
 }) => {
   return (
-    <div className="bg-[#F9FAFB] border border-[#9CA3AF] rounded-[10px] p-5 flex flex-col gap-5">
+    <div className="bg-[#F9FAFB] border border-slate-200 rounded-[10px] p-5 flex flex-col gap-5">
       {/* Row 1: Primary Color & Preset Swatch Selector */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
           <label className="text-sm font-semibold text-[#4D4D4D]">
             Main / Primary Color <span className="text-[#F15A24]">★</span>
           </label>
-          <div className="h-[49px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 flex items-center gap-3">
+          <div className="h-[49px] bg-white border border-slate-200 rounded-[5px] px-3 flex items-center gap-3">
             <input
               type="color"
               value={config.primaryColor}
@@ -55,7 +55,7 @@ export const AppearanceColorsCard: React.FC<AppearanceColorsCardProps> = ({
           <select
             value={config.presetPaletteKey ?? ""}
             onChange={(e) => onApplyPreset(e.target.value)}
-            className="h-[49px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+            className="h-[49px] bg-white border border-slate-200 rounded-[5px] px-3 text-sm font-medium text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
           >
             <option value="">Custom Palette</option>
             {APPEARANCE_PRESET_PALETTES.map((p) => (
@@ -75,7 +75,7 @@ export const AppearanceColorsCard: React.FC<AppearanceColorsCardProps> = ({
         <label className="text-sm font-semibold text-[#4D4D4D]">
           Background Color <span className="text-[#FF3300]">*</span>
         </label>
-        <div className="h-[49px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 flex items-center gap-3">
+        <div className="h-[49px] bg-white border border-slate-200 rounded-[5px] px-3 flex items-center gap-3">
           <input
             type="color"
             value={config.backgroundColor}
@@ -129,7 +129,7 @@ export const AppearanceColorsCard: React.FC<AppearanceColorsCardProps> = ({
             <select
               value={config.fontFamily}
               onChange={(e) => onChange("fontFamily", e.target.value)}
-              className="h-[49px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+              className="h-[49px] bg-white border border-slate-200 rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
             >
               {LATIN_FONT_OPTIONS.map((f) => (
                 <option key={f} value={f}>
@@ -140,7 +140,7 @@ export const AppearanceColorsCard: React.FC<AppearanceColorsCardProps> = ({
             <select
               value={config.secondaryFontFamily}
               onChange={(e) => onChange("secondaryFontFamily", e.target.value)}
-              className="h-[49px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+              className="h-[49px] bg-white border border-slate-200 rounded-[5px] px-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
             >
               {BENGALI_FONT_OPTIONS.map((f) => (
                 <option key={f} value={f}>
@@ -153,7 +153,7 @@ export const AppearanceColorsCard: React.FC<AppearanceColorsCardProps> = ({
           <select
             value={config.fontSize}
             onChange={(e) => onChange("fontSize", e.target.value)}
-            className="h-[49px] bg-white border border-[#9CA3AF] rounded-[5px] px-2.5 text-sm text-[#4D4D4D] focus:outline-none"
+            className="h-[49px] bg-white border border-slate-200 rounded-[5px] px-2.5 text-sm text-[#4D4D4D] focus:outline-none"
           >
             {["14px", "15px", "16px", "18px"].map((sz) => (
               <option key={sz} value={sz}>
@@ -165,7 +165,7 @@ export const AppearanceColorsCard: React.FC<AppearanceColorsCardProps> = ({
           <select
             value={config.fontWeight}
             onChange={(e) => onChange("fontWeight", e.target.value)}
-            className="h-[49px] bg-white border border-[#9CA3AF] rounded-[5px] px-2.5 text-sm text-[#4D4D4D] focus:outline-none"
+            className="h-[49px] bg-white border border-slate-200 rounded-[5px] px-2.5 text-sm text-[#4D4D4D] focus:outline-none"
           >
             {["400", "500", "600", "700"].map((wt) => (
               <option key={wt} value={wt}>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
@@ -12,6 +12,11 @@ import {
 import { MediaIconPicker } from "./MediaIconPicker";
 import { ProjectTypesSection } from "./ProjectTypesSection";
 import { ProjectSlotsSection } from "./ProjectSlotsSection";
+import {
+  getProjectStructure,
+  upsertProjectStructure,
+} from "@/services/projectBuilderService";
+import { getSlotTemplates } from "@/services/projectBuilderSlotService";
 
 interface AddEditProjectModalProps {
   isOpen: boolean;
@@ -66,9 +71,8 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
       return;
     }
 
-    const res = await fetch(`/api/admin/project-builder/projects/${projectId}/structure`);
-    if (!res.ok) return;
-    const data = await res.json();
+    const data = getProjectStructure(projectId);
+    if (!data) return;
     setEditingProjectId(data.project.id);
     setProjectName(data.project.name);
     setProjectIcon(data.project.iconUrl);
@@ -81,10 +85,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    fetch("/api/admin/project-builder/slot-templates")
-      .then((r) => r.json())
-      .then((d) => setSlotTemplates(d.templates ?? []))
-      .catch(() => {});
+    setSlotTemplates(getSlotTemplates() ?? []);
     loadProjectIntoModal(initialProjectId);
     if (focusSection === "slots") {
       setTimeout(() => section3Ref.current?.scrollIntoView({ behavior: "smooth" }), 120);
@@ -229,13 +230,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
           isActive: s.isActive,
         })),
       };
-      const res = await fetch("/api/admin/project-builder/projects/upsert-structure", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to save project");
+      const data = upsertProjectStructure(payload);
       await onSaved(data.project.id);
       onClose();
     } catch (err) {
@@ -247,7 +242,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs">
-      <div className="bg-white w-full max-w-[800px] rounded-[6px] border border-[#9CA3AF] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="bg-white w-full max-w-[800px] rounded-[6px] border border-slate-200 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Header */}
         <div className="relative px-6 py-4 border-b border-[#E2E8F0] flex flex-col items-center justify-center">
           <h2 className="text-lg font-bold text-[#4D4D4D]">Add New/Edit Project</h2>
@@ -279,7 +274,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                   onChange={(e) => setProjectName(e.target.value)}
                   onFocus={() => setShowProjectDropdown(true)}
                   placeholder="Type New Project"
-                  className="w-full h-[40px] px-3 pr-9 rounded-[4px] bg-white border border-[#9CA3AF] text-sm font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+                  className="w-full h-[40px] px-3 pr-9 rounded-[4px] bg-white border border-slate-200 text-sm font-semibold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
                 />
                 <button
                   type="button"
@@ -289,7 +284,7 @@ export const AddEditProjectModal: React.FC<AddEditProjectModalProps> = ({
                   <ChevronDown className="w-4 h-4" />
                 </button>
                 {showProjectDropdown && (
-                  <div className="absolute left-0 right-0 top-[42px] z-20 bg-white border border-[#9CA3AF] rounded-[4px] shadow-lg max-h-48 overflow-y-auto">
+                  <div className="absolute left-0 right-0 top-[42px] z-20 bg-white border border-slate-200 rounded-[4px] shadow-lg max-h-48 overflow-y-auto">
                     <button
                       type="button"
                       onClick={() => {

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Check, SlidersHorizontal, ChevronDown } from "lucide-react";
@@ -25,7 +25,7 @@ export const ProductAnalyticsToolbar: React.FC<
     "Name (A-Z) + Quantity (High-Low)";
 
   return (
-    <div className="w-full max-w-[1341px] mx-auto min-h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[5px] px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#4D4D4D] shadow-2xs select-none">
+    <div className="w-full max-w-[1341px] mx-auto min-h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[5px] px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#4D4D4D] shadow-2xs select-none">
       {/* 1. Left Selection & Sort Context */}
       <div className="flex items-center gap-3">
         {/* Checkbox */}
@@ -35,7 +35,7 @@ export const ProductAnalyticsToolbar: React.FC<
           className={`size-4 rounded-[3px] border flex items-center justify-center transition-colors cursor-pointer ${
             isAllSelected
               ? "bg-[#1877F2] border-[#1877F2] text-white"
-              : "bg-white border-[#4D4D4D] hover:border-[#1877F2]"
+              : "bg-white border-slate-300 hover:border-[#1877F2]"
           }`}
           aria-label="Select all products"
         >
@@ -45,7 +45,7 @@ export const ProductAnalyticsToolbar: React.FC<
         <span className="font-semibold text-[#4D4D4D]">Sort by:</span>
 
         {/* Active Sort Chip */}
-        <div className="px-2.5 py-1 rounded-[4px] bg-white border border-[#9CA3AF]/60 font-medium text-[#4D4D4D] flex items-center gap-1.5 shadow-2xs">
+        <div className="px-2.5 py-1 rounded-[4px] bg-white border border-slate-200/60 font-medium text-[#4D4D4D] flex items-center gap-1.5 shadow-2xs">
           <span>{currentSortLabel}</span>
         </div>
       </div>
@@ -62,7 +62,7 @@ export const ProductAnalyticsToolbar: React.FC<
           className={`h-[28px] px-2.5 rounded-[4px] border flex items-center gap-1 font-medium transition-colors cursor-pointer ${
             filters.minViews
               ? "bg-[#1877F2] border-[#1877F2] text-white"
-              : "bg-white border-[#9CA3AF]/60 text-[#4D4D4D] hover:bg-gray-100"
+              : "bg-white border-slate-200/60 text-[#4D4D4D] hover:bg-gray-100"
           }`}
         >
           <SlidersHorizontal className="size-3" />
@@ -79,7 +79,7 @@ export const ProductAnalyticsToolbar: React.FC<
           className={`h-[28px] px-2.5 rounded-[4px] border flex items-center gap-1 font-medium transition-colors cursor-pointer ${
             filters.minPrice
               ? "bg-[#1877F2] border-[#1877F2] text-white"
-              : "bg-white border-[#9CA3AF]/60 text-[#4D4D4D] hover:bg-gray-100"
+              : "bg-white border-slate-200/60 text-[#4D4D4D] hover:bg-gray-100"
           }`}
         >
           <span>Price Range</span>
@@ -87,7 +87,7 @@ export const ProductAnalyticsToolbar: React.FC<
         </button>
 
         {/* Category + Subcategory Pill */}
-        <div className="h-[28px] px-2.5 rounded-[4px] bg-white border border-[#9CA3AF]/60 flex items-center gap-1 font-medium text-[#4D4D4D]">
+        <div className="h-[28px] px-2.5 rounded-[4px] bg-white border border-slate-200/60 flex items-center gap-1 font-medium text-[#4D4D4D]">
           <span>Category + Subcategory</span>
         </div>
       </div>
@@ -103,7 +103,7 @@ export const ProductAnalyticsToolbar: React.FC<
           className={`h-[28px] px-2.5 rounded-[4px] border flex items-center gap-1 font-medium transition-colors cursor-pointer ${
             filters.outOfStockOnly
               ? "bg-[#FF3300] border-[#FF3300] text-white"
-              : "bg-white border-[#9CA3AF]/60 text-[#4D4D4D] hover:bg-gray-100"
+              : "bg-white border-slate-200/60 text-[#4D4D4D] hover:bg-gray-100"
           }`}
         >
           <span>Out-of-Stock</span>
@@ -116,7 +116,7 @@ export const ProductAnalyticsToolbar: React.FC<
           className={`h-[28px] px-2.5 rounded-[4px] border flex items-center gap-1 font-medium transition-colors cursor-pointer ${
             filters.activeOnly
               ? "bg-[#25D366] border-[#25D366] text-white"
-              : "bg-white border-[#9CA3AF]/60 text-[#4D4D4D] hover:bg-gray-100"
+              : "bg-white border-slate-200/60 text-[#4D4D4D] hover:bg-gray-100"
           }`}
         >
           <span>Active Only</span>

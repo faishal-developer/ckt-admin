@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Plus } from 'lucide-react';
@@ -19,7 +19,7 @@ export const CreateFlashSaleHeader: React.FC<CreateFlashSaleHeaderProps> = ({
         <button
           type="button"
           onClick={() => onToggleActive(!isActive)}
-          className={`w-[100px] h-[40px] rounded-full bg-white border border-[#9CA3AF] p-1 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
+          className={`w-[100px] h-[40px] rounded-full bg-white border border-slate-200 p-1 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
             isActive ? 'justify-end' : 'justify-start'
           }`}
           aria-label="Toggle Flash Sale Active Status"

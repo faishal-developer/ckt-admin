@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
@@ -12,6 +12,7 @@ import { CategoryItem, CategoryTreeNode } from './types';
 import { INITIAL_MOCK_CATEGORIES } from './mockCategories';
 import { CategoryTreeNodeRow } from './CategoryTreeNodeRow';
 import { CategoryDeleteModal } from './CategoryDeleteModal';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 
 export const CategoryListContent: React.FC = () => {
   const [categories, setCategories] = useState<CategoryItem[]>(INITIAL_MOCK_CATEGORIES);
@@ -28,26 +29,11 @@ export const CategoryListContent: React.FC = () => {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    let mounted = true;
-    async function loadTree() {
-      try {
-        const res = await fetch('/api/admin/categories');
-        if (res.ok) {
-          const data = await res.json();
-          if (mounted && data.categories && data.categories.length > 0) {
-            setCategories(data.categories);
-          }
-        }
-      } catch (err) {
-        console.warn('Using initial categories on client:', err);
-      } finally {
-        if (mounted) setIsLoading(false);
-      }
+    const { categories: loaded } = CategoryAdminService.getAllCategories();
+    if (loaded.length > 0) {
+      setCategories(loaded);
     }
-    loadTree();
-    return () => {
-      mounted = false;
-    };
+    setIsLoading(false);
   }, []);
 
   // Build hierarchical 3-tier tree
@@ -104,17 +90,14 @@ export const CategoryListContent: React.FC = () => {
     if (!deleteCandidate) return;
     setIsDeleting(true);
     try {
-      const res = await fetch(`/api/admin/categories/${deleteCandidate.id}`, {
-        method: 'DELETE',
-      });
-      if (res.ok) {
+      const result = CategoryAdminService.deleteCategory(deleteCandidate.id);
+      if (result.success) {
         setCategories((prev) => prev.filter((c) => c.id !== deleteCandidate.id));
       } else {
-        const data = await res.json().catch(() => ({}));
-        alert(data.message || 'Cannot delete category with dependent children.');
+        alert(result.message || 'Cannot delete category with dependent children.');
       }
-    } catch {
-      alert('Failed to delete category.');
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Failed to delete category.');
     } finally {
       setIsDeleting(false);
       setDeleteCandidate(null);
@@ -195,7 +178,7 @@ export const CategoryListContent: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search category, code, slug..."
-            className="w-full h-[40px] pl-10 pr-3 rounded-[5px] bg-white border border-[#9CA3AF] text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+            className="w-full h-[40px] pl-10 pr-3 rounded-[5px] bg-white border border-slate-200 text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
           />
         </div>
 

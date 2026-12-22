@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from "react";
 import { MessageSquare, Check } from "lucide-react";
@@ -159,7 +159,7 @@ export const AllKeywordTable: React.FC<AllKeywordTableProps> = ({
   return (
     <div className="w-full space-y-4">
       {/* Scrollable Container with standard 8-column grid */}
-      <div className="w-full overflow-x-auto rounded-[5px] bg-white border border-[#9CA3AF]/40 shadow-xs">
+      <div className="w-full overflow-x-auto rounded-[5px] bg-white border border-slate-200/40 shadow-xs">
         <div className="min-w-[980px]">
           {/* 1. Header Bar */}
           <div className="h-[42px] bg-[#F9FAFB] border-b border-[#E2EDF4] grid grid-cols-[44px_56px_130px_130px_1fr_140px_130px_110px] items-center px-3 text-xs font-semibold text-[#4D4D4D] select-none">
@@ -279,7 +279,7 @@ export const AllKeywordTable: React.FC<AllKeywordTableProps> = ({
                       <button
                         type="button"
                         onClick={() => setActiveModalRow(row)}
-                        className="h-6 px-2 rounded-[3px] bg-white border border-[#9CA3AF]/60 text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] text-[11px] font-medium flex items-center gap-1 shadow-2xs transition-colors cursor-pointer"
+                        className="h-6 px-2 rounded-[3px] bg-white border border-slate-200/60 text-[#4D4D4D] hover:text-[#1877F2] hover:border-[#1877F2] text-[11px] font-medium flex items-center gap-1 shadow-2xs transition-colors cursor-pointer"
                         title="View & Edit Popup Message"
                       >
                         <MessageSquare className="size-3 text-[#1877F2]" />

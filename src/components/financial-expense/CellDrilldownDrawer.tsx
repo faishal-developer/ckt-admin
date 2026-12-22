@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { Plus, Trash2, X } from 'lucide-react';
@@ -58,9 +58,9 @@ export const CellDrilldownDrawer: React.FC<CellDrilldownDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-2xs">
-      <div className="w-full max-w-[500px] bg-white h-full shadow-2xl flex flex-col border-l border-[#9CA3AF] animate-in slide-in-from-right duration-200">
+      <div className="w-full max-w-[500px] bg-white h-full shadow-2xl flex flex-col border-l border-slate-200 animate-in slide-in-from-right duration-200">
         {/* Drawer Header */}
-        <div className="p-4 bg-[#DBE5FF] border-b border-[#9CA3AF] flex items-center justify-between">
+        <div className="p-4 bg-[#DBE5FF] border-b border-slate-200 flex items-center justify-between">
           <div>
             <h3 className="text-[15px] font-bold text-[#1877F2]">
               {category.name.replace(/\s*\*/g, '')}
@@ -96,13 +96,13 @@ export const CellDrilldownDrawer: React.FC<CellDrilldownDrawerProps> = ({
 
           {/* Quick Add Inline Form */}
           {showAddForm && (
-            <form onSubmit={handleAddSubmit} className="p-3 bg-[#F9FAFB] rounded-[6px] border border-[#9CA3AF] space-y-2.5">
+            <form onSubmit={handleAddSubmit} className="p-3 bg-[#F9FAFB] rounded-[6px] border border-slate-200 space-y-2.5">
               <input
                 type="text"
                 value={quickTitle}
                 onChange={(e) => setQuickTitle(e.target.value)}
                 placeholder="Description / Reason"
-                className="w-full px-2.5 py-1.5 bg-white border border-[#9CA3AF] rounded text-[12px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
+                className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded text-[12px] text-[#333333] focus:outline-none focus:border-[#1877F2]"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -112,12 +112,12 @@ export const CellDrilldownDrawer: React.FC<CellDrilldownDrawerProps> = ({
                   value={quickAmount}
                   onChange={(e) => setQuickAmount(e.target.value)}
                   placeholder="Amount (BDT)"
-                  className="w-full px-2.5 py-1.5 bg-white border border-[#9CA3AF] rounded text-[12px] font-mono focus:outline-none focus:border-[#1877F2]"
+                  className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded text-[12px] font-mono focus:outline-none focus:border-[#1877F2]"
                 />
                 <select
                   value={quickStatus}
                   onChange={(e) => setQuickStatus(e.target.value as ExpensePaymentStatus)}
-                  className="w-full px-2 py-1.5 bg-white border border-[#9CA3AF] rounded text-[12px] cursor-pointer"
+                  className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded text-[12px] cursor-pointer"
                 >
                   <option value="PAID">Paid</option>
                   <option value="PENDING">Pending</option>
@@ -195,7 +195,7 @@ export const CellDrilldownDrawer: React.FC<CellDrilldownDrawerProps> = ({
         </div>
 
         {/* Drawer Footer */}
-        <div className="p-4 bg-[#F9FAFB] border-t border-[#9CA3AF] flex justify-end">
+        <div className="p-4 bg-[#F9FAFB] border-t border-slate-200 flex justify-end">
           <button
             type="button"
             onClick={onClose}

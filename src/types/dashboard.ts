@@ -15,6 +15,7 @@ export interface KpiMetricItem {
   amount: string;
   amountColor?: string;
   pillVariant?: "solid" | "outlined";
+  href?: string;
 }
 
 export interface KpiStripConfig {

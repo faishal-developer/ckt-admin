@@ -1,8 +1,9 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { TagItem, TagFormData } from './types';
+import { TagAdminService } from '@/services/tagAdminService';
 
 interface TagFormModalProps {
   isOpen: boolean;
@@ -31,27 +32,10 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Fetch next ID on create mode
+  // Set next ID on create mode
   useEffect(() => {
     if (!isOpen || isEditMode) return;
-    let mounted = true;
-
-    async function loadNextId() {
-      try {
-        const res = await fetch('/api/admin/tags/next-id');
-        if (res.ok) {
-          const json = await res.json();
-          if (mounted && json.nextId) {
-            setDisplayId(json.nextId);
-          }
-        }
-      } catch {
-        // Fallback
-      }
-    }
-
-    loadNextId();
-    return () => { mounted = false; };
+    setDisplayId(TagAdminService.getNextTagCode().nextId);
   }, [isOpen, isEditMode]);
 
   if (!isOpen) return null;
@@ -76,20 +60,11 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
         frontView,
       };
 
-      const url = isEditMode
-        ? `/api/admin/tags/${tagToEdit!.id}`
-        : '/api/admin/tags';
-      const method = isEditMode ? 'PATCH' : 'POST';
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}));
-        throw new Error(errorData.message || 'Failed to save tag');
+      if (isEditMode) {
+        const updated = TagAdminService.updateTag(tagToEdit!.id, payload);
+        if (!updated) throw new Error('Failed to save tag');
+      } else {
+        TagAdminService.createTag(payload);
       }
 
       onSuccess();
@@ -108,7 +83,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-gray-300 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer z-10"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer z-10"
         >
           <X className="w-5 h-5" />
         </button>
@@ -116,7 +91,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
         {/* Top Header Area */}
         <div className="relative flex flex-col items-center mb-6 text-center">
           {/* Top-Left ID Pill (149px × 29px) */}
-          <div className="sm:absolute sm:left-0 sm:top-2 mb-3 sm:mb-0 w-[149px] h-[29px] rounded-full bg-white border border-[#9CA3AF] flex items-center justify-center text-xs font-medium text-[#9CA3AF]">
+          <div className="sm:absolute sm:left-0 sm:top-2 mb-3 sm:mb-0 w-[149px] h-[29px] rounded-full bg-white border border-slate-200 flex items-center justify-center text-xs font-medium text-[#9CA3AF]">
             Generated ID: {displayId}
           </div>
 
@@ -139,7 +114,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
             <button
               type="button"
               onClick={() => setIsActive(!isActive)}
-              className="w-[99px] h-[39px] rounded-full bg-white border border-[#9CA3AF] p-1 relative transition-colors cursor-pointer focus:outline-none"
+              className="w-[99px] h-[39px] rounded-full bg-white border border-slate-200 p-1 relative transition-colors cursor-pointer focus:outline-none"
             >
               <div
                 className={`w-[30px] h-[30px] rounded-full shadow-xs transition-transform duration-200 ${
@@ -155,7 +130,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
             <button
               type="button"
               onClick={() => setFrontView(!frontView)}
-              className="w-[99px] h-[39px] rounded-full bg-white border border-[#9CA3AF] p-1 relative transition-colors cursor-pointer focus:outline-none"
+              className="w-[99px] h-[39px] rounded-full bg-white border border-slate-200 p-1 relative transition-colors cursor-pointer focus:outline-none"
             >
               <div
                 className={`w-[30px] h-[30px] rounded-full shadow-xs transition-transform duration-200 ${
@@ -187,7 +162,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Set Tag Name (e.g. Arduin Company, ESP32 IoT)"
-                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
                   required
                 />
                 <p className="text-[11px] text-[#9CA3AF] font-medium">Set Tag Name</p>
@@ -203,7 +178,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
                   value={metaTitle}
                   onChange={(e) => setMetaTitle(e.target.value)}
                   placeholder="Meta Title"
-                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
                 />
                 <p className="text-[11px] text-[#9CA3AF] font-medium">Meta Title</p>
               </div>
@@ -218,7 +193,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
                   onChange={(e) => setMetaDescription(e.target.value)}
                   placeholder="Meta Description"
                   rows={3}
-                  className="w-full h-[80px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] p-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors resize-none"
+                  className="w-full h-[80px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] p-3 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors resize-none"
                 />
                 <p className="text-[11px] text-[#9CA3AF] font-medium">Meta Description</p>
               </div>
@@ -233,7 +208,7 @@ export const TagFormModal: React.FC<TagFormModalProps> = ({
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                   placeholder="Keyword (comma separated)"
-                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-[#9CA3AF] rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
+                  className="w-full h-[50px] bg-[#F9FAFB] border-2 border-slate-200 rounded-[5px] px-4 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] transition-colors"
                 />
                 <p className="text-[11px] text-[#9CA3AF] font-medium">Keyword</p>
               </div>

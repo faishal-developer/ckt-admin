@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { ChevronDown, Search } from 'lucide-react';
@@ -51,7 +51,7 @@ export const LoyaltyFilterBar: React.FC<LoyaltyFilterBarProps> = ({
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search By Keyword (Customer Name, Phone, SN...)"
-            className="w-full pl-9 pr-3 py-2 text-[13px] bg-white text-[#4D4D4D] placeholder-[#BFBFBF] border border-[#9CA3AF]/60 rounded-[6px] focus:outline-none focus:border-[#1877F2] transition-colors"
+            className="w-full pl-9 pr-3 py-2 text-[13px] bg-white text-[#4D4D4D] placeholder-[#BFBFBF] border border-slate-200/60 rounded-[6px] focus:outline-none focus:border-[#1877F2] transition-colors"
           />
         </div>
 
@@ -60,7 +60,7 @@ export const LoyaltyFilterBar: React.FC<LoyaltyFilterBarProps> = ({
           <select
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value as LoyaltySortOption)}
-            className="w-full appearance-none pl-3 pr-8 py-2 text-[13px] bg-white text-[#4D4D4D] font-medium border border-[#9CA3AF]/60 rounded-[6px] focus:outline-none focus:border-[#1877F2] transition-colors cursor-pointer"
+            className="w-full appearance-none pl-3 pr-8 py-2 text-[13px] bg-white text-[#4D4D4D] font-medium border border-slate-200/60 rounded-[6px] focus:outline-none focus:border-[#1877F2] transition-colors cursor-pointer"
           >
             <option value="highest-value">Sort By: Highest Value (৳)</option>
             <option value="most-orders">Sort By: Most Orders</option>

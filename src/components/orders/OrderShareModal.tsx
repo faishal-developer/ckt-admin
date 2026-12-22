@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, Copy, Check, Truck } from "lucide-react";
@@ -64,7 +64,7 @@ export function OrderShareModal({ order, onClose }: OrderShareModalProps) {
                 type="text"
                 readOnly
                 value={trackingUrl}
-                className="w-full h-9 px-3 rounded border border-gray-300 text-xs bg-gray-50 text-gray-600 focus:outline-none"
+                className="w-full h-9 px-3 rounded border border-slate-200 text-xs bg-gray-50 text-gray-600 focus:outline-none"
               />
               <button
                 type="button"

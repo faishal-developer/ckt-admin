@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { CategoryItem } from './types';
@@ -22,7 +22,7 @@ export const CategoryParentSelector: React.FC<CategoryParentSelectorProps> = ({
       <select
         value={parentId || ''}
         onChange={(e) => onChange(e.target.value || null)}
-        className="w-full h-[42px] px-3 rounded-[4px] border border-gray-400 bg-[#F9FAFB] text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2]"
+        className="w-full h-[42px] px-3 rounded-[4px] border border-slate-300 bg-[#F9FAFB] text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2]"
       >
         <option value="">None (Root Category)</option>
         {validParentOptions.map((parent) => (

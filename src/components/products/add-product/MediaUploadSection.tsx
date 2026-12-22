@@ -1,4 +1,4 @@
-// admin/src/components/products/add-product/MediaUploadSection.tsx
+﻿// admin/src/components/products/add-product/MediaUploadSection.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -91,7 +91,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
   };
 
   return (
-    <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs">
+    <div className="bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs">
       <h2 className="text-base font-bold text-[#4D4D4D] mb-4">Image * & Video</h2>
 
       {/* A. Product Images */}
@@ -100,7 +100,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
           Image * (First slot is Primary Thumbnail)
         </label>
 
-        <div className="bg-[#F1F4F7] border border-dashed border-[#9CA3AF] rounded-[5px] p-5">
+        <div className="bg-[#F1F4F7] border border-dashed border-slate-200 rounded-[5px] p-5">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             {/* 4 Image Slots */}
             <div className="flex flex-wrap items-center gap-4">
@@ -121,8 +121,8 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
                       onClick={() => openMediaCenterForSlot(slotIdx)}
                       className={`relative w-[100px] h-[100px] rounded-[5px] bg-[#E2E8F0] flex flex-col items-center justify-center cursor-pointer overflow-hidden transition-all group ${
                         isThumbnail
-                          ? "border-2 border-dashed border-[#4D4D4D] hover:border-[#1877F2]"
-                          : "border-2 border-solid border-[#4D4D4D] hover:border-[#1877F2]"
+                          ? "border-2 border-dashed border-slate-300 hover:border-[#1877F2]"
+                          : "border-2 border-solid border-slate-300 hover:border-[#1877F2]"
                       }`}
                     >
                       {img ? (
@@ -168,7 +168,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
 
             {/* Right-Side Action Stack (w-[142px]) */}
             <div className="w-[142px] shrink-0 flex flex-col gap-2">
-              <label className="h-[30px] bg-white border border-[#9CA3AF] hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs">
+              <label className="h-[30px] bg-white border border-slate-200 hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs">
                 <FolderPlus className="w-3.5 h-3.5 text-[#1877F2]" />
                 <span>Upload</span>
                 <input
@@ -185,7 +185,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
               <button
                 type="button"
                 onClick={() => openMediaCenterForSlot(0)}
-                className="h-[30px] bg-white border border-[#9CA3AF] hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs"
+                className="h-[30px] bg-white border border-slate-200 hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs"
               >
                 <Folder className="w-3.5 h-3.5 text-[#1877F2]" />
                 <span>Media Center</span>
@@ -194,13 +194,13 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
           </div>
 
           {/* Bottom Input: Alternative Text */}
-          <div className="mt-4 pt-3 border-t border-[#9CA3AF]/40">
+          <div className="mt-4 pt-3 border-t border-slate-200/40">
             <input
               type="text"
               value={alternativeText}
               onChange={(e) => onChangeField("alternativeText", e.target.value)}
               placeholder="Alternative Text (Alt text for SEO & image accessibility)"
-              className="w-full h-[40px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
+              className="w-full h-[40px] bg-white border border-slate-200 rounded-[5px] px-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
             />
           </div>
         </div>
@@ -219,7 +219,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <VideoIcon className="w-6 h-6 text-[#4D4D4D] shrink-0" />
-                <label className="relative w-[240px] h-[68px] bg-[#E2E8F0] border border-dashed border-[#4D4D4D] hover:border-[#1877F2] rounded-[5px] flex flex-col items-center justify-center cursor-pointer transition-colors px-2 text-center">
+                <label className="relative w-[240px] h-[68px] bg-[#E2E8F0] border border-dashed border-slate-300 hover:border-[#1877F2] rounded-[5px] flex flex-col items-center justify-center cursor-pointer transition-colors px-2 text-center">
                   <span className="text-xs font-semibold text-[#4D4D4D]">
                     {videoFileName ? videoFileName : "Add Video File"}
                   </span>
@@ -241,7 +241,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
 
               {/* Action Buttons */}
               <div className="w-[142px] shrink-0 flex flex-col gap-1.5">
-                <label className="h-[30px] bg-white border border-[#9CA3AF] hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs">
+                <label className="h-[30px] bg-white border border-slate-200 hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs">
                   <FolderPlus className="w-3.5 h-3.5 text-[#1877F2]" />
                   <span>Upload</span>
                   <input
@@ -260,7 +260,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
                 <button
                   type="button"
                   onClick={openMediaCenterForVideo}
-                  className="h-[30px] bg-white border border-[#9CA3AF] hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs"
+                  className="h-[30px] bg-white border border-slate-200 hover:border-[#1877F2] rounded-[5px] flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors shadow-2xs"
                 >
                   <Folder className="w-3.5 h-3.5 text-[#1877F2]" />
                   <span>Media Center</span>
@@ -285,7 +285,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
                   value={videoYoutubeUrl || ""}
                   onChange={(e) => onChangeField("videoYoutubeUrl", e.target.value)}
                   placeholder="Paste YouTube Link (e.g. https://www.youtube.com/watch?v=...)"
-                  className="w-full h-[50px] bg-white border border-[#9CA3AF] rounded-[5px] pl-11 pr-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
+                  className="w-full h-[50px] bg-white border border-slate-200 rounded-[5px] pl-11 pr-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
                 />
               </div>
             </div>
@@ -298,7 +298,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
                 value={videoTitle || ""}
                 onChange={(e) => onChangeField("videoTitle", e.target.value)}
                 placeholder="Product introduction or tutorial video title"
-                className="w-full h-[50px] bg-white border border-[#9CA3AF] rounded-[5px] px-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
+                className="w-full h-[50px] bg-white border border-slate-200 rounded-[5px] px-3 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] transition-colors"
               />
             </div>
 
@@ -311,7 +311,7 @@ export const MediaUploadSection: React.FC<MediaUploadSectionProps> = ({
                 value={videoAltText || ""}
                 onChange={(e) => onChangeField("videoAltText", e.target.value)}
                 placeholder="Describe video content for accessibility"
-                className="w-full h-[70px] bg-white border border-[#9CA3AF] rounded-[5px] p-2.5 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
+                className="w-full h-[70px] bg-white border border-slate-200 rounded-[5px] p-2.5 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] resize-y transition-colors"
               />
             </div>
           </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { EngagementSummaryMetrics } from "./types";
@@ -20,7 +20,7 @@ export const EngagementSummaryBar: React.FC<EngagementSummaryBarProps> = ({ metr
       </div>
 
       {/* Divider */}
-      <div className="w-full border-t border-[#4D4D4D]" />
+      <div className="w-full border-t border-slate-300" />
 
       {/* Bottom White Value Boxes Row */}
       <div className="grid grid-cols-5 items-center px-4">

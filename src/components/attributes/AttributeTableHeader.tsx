@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Check } from 'lucide-react';
@@ -13,13 +13,13 @@ export const AttributeTableHeader: React.FC<AttributeTableHeaderProps> = ({
   onToggleSelectAll,
 }) => {
   return (
-    <div className="w-full h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[2px] px-4 flex items-center gap-4 text-xs font-bold text-[#4D4D4D] select-none">
+    <div className="w-full h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-4 flex items-center gap-4 text-xs font-bold text-[#4D4D4D] select-none">
       {/* Checkbox (24.5px × 25.7px) */}
       <div className="w-[30px] shrink-0 flex items-center">
         <button
           type="button"
           onClick={onToggleSelectAll}
-          className={`w-[24.5px] h-[25.7px] rounded-[5px] border-[0.5px] border-[#4D4D4D] flex items-center justify-center transition-colors cursor-pointer ${
+          className={`w-[24.5px] h-[25.7px] rounded-[5px] border border-slate-200 flex items-center justify-center transition-colors cursor-pointer ${
             isAllSelected ? 'bg-[#1877F2] text-white border-[#1877F2]' : 'bg-white'
           }`}
           aria-label="Select all attributes"

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Check, Trash2, Eye, Pencil } from 'lucide-react';
@@ -60,7 +60,7 @@ export const TagTableRow: React.FC<TagTableRowProps> = ({
         <button
           type="button"
           onClick={() => onToggleSelect(tag.id)}
-          className={`w-[24.5px] h-[25.7px] rounded-[5px] border-[0.5px] border-[#4D4D4D] flex items-center justify-center transition-colors cursor-pointer ${
+          className={`w-[24.5px] h-[25.7px] rounded-[5px] border border-slate-200 flex items-center justify-center transition-colors cursor-pointer ${
             isSelected ? 'bg-[#1877F2] text-white border-[#1877F2]' : 'bg-white'
           }`}
           aria-label={`Select ${tag.name}`}
@@ -110,7 +110,7 @@ export const TagTableRow: React.FC<TagTableRowProps> = ({
         <button
           type="button"
           onClick={() => onToggleStatus(tag.id)}
-          className="w-[74.5px] h-[29.5px] rounded-full bg-white border-[0.5px] border-[#4D4D4D] p-[1.5px] relative transition-colors cursor-pointer select-none focus:outline-none"
+          className="w-[74.5px] h-[29.5px] rounded-full bg-white border border-slate-200 p-[1.5px] relative transition-colors cursor-pointer select-none focus:outline-none"
           title={`Click to ${tag.isActive ? 'Deactivate' : 'Activate'}`}
         >
           <div

@@ -11,7 +11,6 @@ import {
   MOCK_DAILY_TIME_SERIES,
   MOCK_WEEKLY_TIME_SERIES,
   MOCK_MONTHLY_TIME_SERIES,
-  MOCK_YEARLY_TIME_SERIES,
 } from "@/data/mock-customer-analytics";
 import { getSplinePath, getAreaPath } from "./splineUtils";
 import { CustomerChartTooltip } from "./CustomerChartTooltip";
@@ -19,7 +18,7 @@ import { SplineChartDefs } from "./SplineChartDefs";
 
 export const TimeGraphPanel: React.FC = () => {
   const [granularity, setGranularity] = useState<TimeGranularity>("Weekly");
-  const [period, setPeriod] = useState<TimePeriod>("Yearly");
+  const [period, setPeriod] = useState<TimePeriod>("Last 30 Days");
   const [isPeriodOpen, setIsPeriodOpen] = useState(false);
   const [visibleSeries, setVisibleSeries] = useState({
     view: true,
@@ -32,8 +31,7 @@ export const TimeGraphPanel: React.FC = () => {
   const data: CustomerTimeGraphPoint[] = useMemo(() => {
     if (granularity === "Daily") return MOCK_DAILY_TIME_SERIES;
     if (granularity === "Weekly") return MOCK_WEEKLY_TIME_SERIES;
-    if (granularity === "Monthly") return MOCK_MONTHLY_TIME_SERIES;
-    return MOCK_YEARLY_TIME_SERIES;
+    return MOCK_MONTHLY_TIME_SERIES;
   }, [granularity]);
 
   // Dimensions
@@ -97,62 +95,106 @@ export const TimeGraphPanel: React.FC = () => {
 
   return (
     <div className="w-full bg-[#1A1F26] rounded-[10px] p-6 text-white mt-6 shadow-md border border-white/5">
-      {/* Top Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
-        {/* Left Title */}
-        <h2 className="text-[20px] font-semibold text-white tracking-tight">
+      {/* Chart Heading */}
+      <div className="mb-3">
+        <h2 className="text-[20px] font-medium text-white tracking-wide">
           Customer Funnel & Order Timeline
         </h2>
+      </div>
 
-        {/* Center Interactive Legend */}
-        <div className="flex items-center gap-6">
+      {/* Top Controls Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
+        {/* Left Interactive Legend */}
+        <div className="flex flex-wrap items-center gap-5">
           {/* Total View Legend */}
-          <button
-            type="button"
-            onClick={() =>
-              setVisibleSeries((s) => ({ ...s, view: !s.view }))
-            }
-            className={`flex items-center gap-2 text-xs font-semibold cursor-pointer transition-opacity ${
-              visibleSeries.view ? "opacity-100" : "opacity-40"
+          <label
+            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
+              visibleSeries.view ? "opacity-100" : "opacity-55 hover:opacity-80"
             }`}
           >
-            <div className="relative w-4 h-[2px] bg-[#3CC3DF] flex items-center justify-center">
-              <div className="w-[7px] h-[7px] rounded-full bg-[#1A1F26] border-2 border-[#3CC3DF]" />
-            </div>
+            <input
+              type="checkbox"
+              checked={visibleSeries.view}
+              onChange={() =>
+                setVisibleSeries((s) => ({ ...s, view: !s.view }))
+              }
+              className="sr-only"
+            />
+            <span
+              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+              style={{
+                borderColor: "#3CC3DF",
+                backgroundColor: visibleSeries.view ? "#3CC3DF" : "transparent",
+              }}
+            >
+              {visibleSeries.view && (
+                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#1A1F26]" fill="none">
+                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </span>
             <span className="text-white">Total View</span>
-          </button>
+          </label>
 
           {/* Total Order Legend */}
-          <button
-            type="button"
-            onClick={() =>
-              setVisibleSeries((s) => ({ ...s, order: !s.order }))
-            }
-            className={`flex items-center gap-2 text-xs font-semibold cursor-pointer transition-opacity ${
-              visibleSeries.order ? "opacity-100" : "opacity-40"
+          <label
+            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
+              visibleSeries.order ? "opacity-100" : "opacity-55 hover:opacity-80"
             }`}
           >
-            <div className="relative w-4 h-[2px] bg-[#FF928A] flex items-center justify-center">
-              <div className="w-[7px] h-[7px] rounded-full bg-[#1A1F26] border-2 border-[#FF928A]" />
-            </div>
+            <input
+              type="checkbox"
+              checked={visibleSeries.order}
+              onChange={() =>
+                setVisibleSeries((s) => ({ ...s, order: !s.order }))
+              }
+              className="sr-only"
+            />
+            <span
+              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+              style={{
+                borderColor: "#FF928A",
+                backgroundColor: visibleSeries.order ? "#FF928A" : "transparent",
+              }}
+            >
+              {visibleSeries.order && (
+                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#1A1F26]" fill="none">
+                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </span>
             <span className="text-white">Total Order</span>
-          </button>
+          </label>
 
           {/* Total Order Value Legend */}
-          <button
-            type="button"
-            onClick={() =>
-              setVisibleSeries((s) => ({ ...s, value: !s.value }))
-            }
-            className={`flex items-center gap-2 text-xs font-semibold cursor-pointer transition-opacity ${
-              visibleSeries.value ? "opacity-100" : "opacity-40"
+          <label
+            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
+              visibleSeries.value ? "opacity-100" : "opacity-55 hover:opacity-80"
             }`}
           >
-            <div className="relative w-4 h-[2px] bg-[#8979FF] flex items-center justify-center">
-              <div className="w-[7px] h-[7px] rounded-full bg-[#1A1F26] border-2 border-[#8979FF]" />
-            </div>
+            <input
+              type="checkbox"
+              checked={visibleSeries.value}
+              onChange={() =>
+                setVisibleSeries((s) => ({ ...s, value: !s.value }))
+              }
+              className="sr-only"
+            />
+            <span
+              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+              style={{
+                borderColor: "#8979FF",
+                backgroundColor: visibleSeries.value ? "#8979FF" : "transparent",
+              }}
+            >
+              {visibleSeries.value && (
+                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#1A1F26]" fill="none">
+                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </span>
             <span className="text-white">Total Order Value</span>
-          </button>
+          </label>
         </div>
 
         {/* Right Time Interval Switcher */}
@@ -188,7 +230,7 @@ export const TimeGraphPanel: React.FC = () => {
 
             {isPeriodOpen && (
               <div className="absolute top-[40px] right-0 bg-[#29292C] border border-white/10 rounded-[6px] shadow-xl py-1 z-30 min-w-[130px]">
-                {(["Yearly", "Last 30 Days", "Last 7 Days", "Today"] as TimePeriod[]).map((opt) => (
+                {(["Last 30 Days", "Last 7 Days", "Today", "Last 24 Hours"] as TimePeriod[]).map((opt) => (
                   <button
                     key={opt}
                     type="button"

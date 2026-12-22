@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, Search, Plus, Cpu } from "lucide-react";
@@ -57,7 +57,7 @@ export function AddProductModal({ isOpen, onClose, onAddProduct }: AddProductMod
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search catalog by title, SKU, category..."
-              className="w-full h-9 pl-9 pr-3 rounded-lg border border-gray-300 text-xs focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#1877F2]"
             />
             <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -153,7 +153,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
         <div className="flex items-center gap-3">
           <Link
             href="/products/combos"
-            className="w-8 h-8 rounded-full bg-white border border-[#9CA3AF] flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] transition-colors shadow-2xs"
+            className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#4D4D4D] hover:text-[#1877F2] transition-colors shadow-2xs"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
@@ -171,7 +171,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
           <button
             type="button"
             onClick={() => handleSave("DRAFT")}
-            className="h-9 px-4 rounded-[5px] border border-[#9CA3AF] bg-white hover:bg-gray-50 text-xs font-semibold text-[#4D4D4D] flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="h-9 px-4 rounded-[5px] border border-slate-200 bg-white hover:bg-gray-50 text-xs font-semibold text-[#4D4D4D] flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Save as Draft</span>
@@ -216,7 +216,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Arduino UNO R3 Starter Kit"
-                  className="w-full h-10 px-3.5 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
+                  className="w-full h-10 px-3.5 rounded-[5px] border border-slate-200 bg-[#F9FAFB] text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
                 />
               </div>
 
@@ -229,7 +229,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
                   placeholder="e.g. Board arduino with USB cable (5 Products)"
-                  className="w-full h-10 px-3.5 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
+                  className="w-full h-10 px-3.5 rounded-[5px] border border-slate-200 bg-[#F9FAFB] text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
                 />
               </div>
 
@@ -243,7 +243,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
                   value={sku}
                   onChange={(e) => setSku(e.target.value)}
                   placeholder="e.g. cpbd-uno-r3-bundle-5p"
-                  className="w-full h-10 px-3.5 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] text-sm font-mono text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
+                  className="w-full h-10 px-3.5 rounded-[5px] border border-slate-200 bg-[#F9FAFB] text-sm font-mono text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
                 />
               </div>
 
@@ -254,7 +254,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="w-full h-10 px-3 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
+                  className="w-full h-10 px-3 rounded-[5px] border border-slate-200 bg-[#F9FAFB] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -271,7 +271,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ComboStatus)}
-                  className="w-full h-10 px-3 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
+                  className="w-full h-10 px-3 rounded-[5px] border border-slate-200 bg-[#F9FAFB] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
                 >
                   <option value="ACTIVE">ACTIVE (Published)</option>
                   <option value="IN_ACTIVE">IN_ACTIVE (Unpublished)</option>
@@ -289,7 +289,7 @@ export const ComboFormView: React.FC<ComboFormViewProps> = ({
                   value={coverImageUrl}
                   onChange={(e) => setCoverImageUrl(e.target.value)}
                   placeholder="https://..."
-                  className="w-full h-10 px-3.5 rounded-[5px] border border-[#9CA3AF] bg-[#F9FAFB] text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
+                  className="w-full h-10 px-3.5 rounded-[5px] border border-slate-200 bg-[#F9FAFB] text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2] focus:bg-white"
                 />
               </div>
             </div>

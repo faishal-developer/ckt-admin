@@ -46,7 +46,7 @@ export const VerificationToggleSwitch: React.FC<VerificationToggleSwitchProps> =
   return (
     <div
       onClick={handleClick}
-      className="w-[84px] h-[30px] rounded-[15px] bg-[#FFFFFF] border-[0.5px] border-[#4D4D4D] relative overflow-hidden flex items-center justify-between px-1 select-none cursor-pointer transition-colors shadow-2xs group"
+      className="w-[84px] h-[30px] rounded-[15px] bg-[#FFFFFF] border border-slate-300 relative overflow-hidden flex items-center justify-between px-1 select-none cursor-pointer transition-colors shadow-2xs group"
       title={`Current: ${status.toUpperCase()} (Click left for False, right for Verified, center for Unverified)`}
     >
       {/* State: False (Knob left, label right) */}

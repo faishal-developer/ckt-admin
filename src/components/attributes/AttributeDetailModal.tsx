@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { X, SlidersHorizontal, Eye, CheckCircle2, XCircle, Pencil } from 'lucide-react';
@@ -102,11 +102,11 @@ export const AttributeDetailModal: React.FC<AttributeDetailModalProps> = ({
               Attribute Values ({attribute.values.length})
             </span>
           </div>
-          <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-3 bg-[#F9FAFB] border border-[#9CA3AF]/40 rounded-[6px]">
+          <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-3 bg-[#F9FAFB] border border-slate-200/40 rounded-[6px]">
             {attribute.values.map((v) => (
               <span
                 key={v.id}
-                className="px-3 py-1 bg-white border border-[#9CA3AF] rounded-full text-xs font-bold text-[#4D4D4D] shadow-2xs"
+                className="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-bold text-[#4D4D4D] shadow-2xs"
               >
                 {v.value}
               </span>

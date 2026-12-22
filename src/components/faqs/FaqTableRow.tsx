@@ -1,4 +1,4 @@
-// admin/src/components/faqs/FaqTableRow.tsx
+﻿// admin/src/components/faqs/FaqTableRow.tsx
 'use client';
 
 import React, { useState, useMemo } from 'react';
@@ -32,7 +32,7 @@ const statusBorderClasses: Record<FaqStatus, string> = {
   APPROVED: 'border-[#22B573] text-[#22B573]',
   ANSWERED: 'border-[#1877F2] text-[#1877F2]',
   ON_HOLD: 'border-[#F59E0B] text-[#F59E0B]',
-  CANCEL: 'border-[#4D4D4D] text-[#4D4D4D]',
+  CANCEL: 'border-slate-300 text-[#4D4D4D]',
 };
 
 const statusLabels: Record<FaqStatus, string> = {
@@ -97,7 +97,7 @@ export const FaqTableRow: React.FC<FaqTableRowProps> = ({
             type="checkbox"
             checked={isSelected}
             onChange={onToggleSelect}
-            className="w-[24.5px] h-[25.7px] rounded-[5px] border-[0.5px] border-[#4D4D4D] accent-[#1877F2] cursor-pointer mt-1"
+            className="w-[24.5px] h-[25.7px] rounded-[5px] border border-slate-200 accent-[#1877F2] cursor-pointer mt-1"
           />
         )}
 
@@ -106,7 +106,7 @@ export const FaqTableRow: React.FC<FaqTableRowProps> = ({
         </div>
 
         <div className="flex flex-col items-center">
-          <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-[#4D4D4D] overflow-hidden relative shrink-0 flex items-center justify-center">
+          <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-slate-300 overflow-hidden relative shrink-0 flex items-center justify-center">
             {product?.thumbnail && !thumbError ? (
               <Image
                 src={product.thumbnail}

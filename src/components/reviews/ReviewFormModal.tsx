@@ -1,4 +1,4 @@
-// admin/src/components/reviews/ReviewFormModal.tsx
+﻿// admin/src/components/reviews/ReviewFormModal.tsx
 'use client';
 
 import React, { useState } from 'react';
@@ -102,7 +102,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
-      <div className="w-full max-w-[700px] bg-white rounded-lg border border-gray-300 shadow-xl overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-150">
+      <div className="w-full max-w-[700px] bg-white rounded-lg border border-slate-200 shadow-xl overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="px-6 py-4 bg-[#F9FAFB] border-b border-gray-200 flex items-center justify-between">
           <div>
@@ -138,7 +138,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
                   placeholder="Filter products by title, SKU, or code..."
-                  className="w-full h-9 pl-8 pr-3 text-xs rounded-md border border-gray-300 bg-[#F9FAFB] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+                  className="w-full h-9 pl-8 pr-3 text-xs rounded-md border border-slate-200 bg-[#F9FAFB] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
                 />
                 <Search className="w-4 h-4 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
@@ -147,7 +147,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
                 className={`w-full h-10 px-3 text-xs rounded-md border bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                  errors.productId ? 'border-red-500' : 'border-gray-300'
+                  errors.productId ? 'border-red-500' : 'border-slate-200'
                 }`}
               >
                 <option value="">-- Choose a Product --</option>
@@ -209,7 +209,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
                 onChange={(e) => setReviewerName(e.target.value)}
                 placeholder="e.g. Abdul Kuddus or Admin"
                 className={`w-full h-10 px-3 text-xs rounded-md border focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                  errors.reviewerName ? 'border-red-500' : 'border-gray-300'
+                  errors.reviewerName ? 'border-red-500' : 'border-slate-200'
                 }`}
               />
               {errors.reviewerName && (
@@ -226,7 +226,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ReviewStatus)}
-                className="w-full h-10 px-3 text-xs rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+                className="w-full h-10 px-3 text-xs rounded-md border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
               >
                 <option value="APPROVED">Approved</option>
                 <option value="PENDING">Pending</option>
@@ -289,7 +289,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
               onChange={(e) => setComment(e.target.value)}
               placeholder="Write the customer or product review comment here..."
               className={`w-full p-3 text-xs rounded-md border focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                errors.comment ? 'border-red-500' : 'border-gray-300'
+                errors.comment ? 'border-red-500' : 'border-slate-200'
               }`}
             />
             {errors.comment && (
@@ -307,7 +307,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
               value={adminReply}
               onChange={(e) => setAdminReply(e.target.value)}
               placeholder="Optional response from store admin..."
-              className="w-full p-3 text-xs rounded-md border border-gray-300 focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+              className="w-full p-3 text-xs rounded-md border border-slate-200 focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
             />
           </div>
 
@@ -317,7 +317,7 @@ export const ReviewFormModal: React.FC<ReviewFormModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-full border border-gray-300 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 transition-colors"
+              className="px-5 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 transition-colors"
             >
               Cancel
             </button>

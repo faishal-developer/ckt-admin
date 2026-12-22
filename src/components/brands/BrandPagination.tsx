@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -54,7 +54,7 @@ export const BrandPagination: React.FC<BrandPaginationProps> = ({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="h-[30px] rounded-[4px] border border-gray-300 bg-[#F9FAFB] px-2 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] cursor-pointer"
+            className="h-[30px] rounded-[4px] border border-slate-200 bg-[#F9FAFB] px-2 text-xs text-[#4D4D4D] focus:outline-none focus:border-[#1877F2] cursor-pointer"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -69,7 +69,7 @@ export const BrandPagination: React.FC<BrandPaginationProps> = ({
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="h-[32px] px-2.5 rounded-[5px] border border-gray-300 text-xs font-semibold text-[#4D4D4D] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 transition-colors cursor-pointer"
+          className="h-[32px] px-2.5 rounded-[5px] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           <span>Prev</span>
@@ -92,7 +92,7 @@ export const BrandPagination: React.FC<BrandPaginationProps> = ({
               className={`min-w-[32px] h-[32px] px-2 rounded-[5px] text-xs font-bold transition-colors cursor-pointer ${
                 isCurrent
                   ? 'bg-[#1877F2] text-white shadow-xs'
-                  : 'bg-white border border-gray-300 text-[#4D4D4D] hover:bg-slate-50'
+                  : 'bg-white border border-slate-200 text-[#4D4D4D] hover:bg-slate-50'
               }`}
             >
               {p}
@@ -104,7 +104,7 @@ export const BrandPagination: React.FC<BrandPaginationProps> = ({
           type="button"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="h-[32px] px-2.5 rounded-[5px] border border-gray-300 text-xs font-semibold text-[#4D4D4D] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 transition-colors cursor-pointer"
+          className="h-[32px] px-2.5 rounded-[5px] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 transition-colors cursor-pointer"
         >
           <span>Next</span>
           <ChevronRight className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, DollarSign, Check } from "lucide-react";
@@ -69,7 +69,7 @@ const PriceEditForm: React.FC<PriceEditFormProps> = ({ product, onClose, onSave 
                 setError("");
                 setRegularPrice(Number(e.target.value));
               }}
-              className="w-full h-9 pl-7 pr-3 rounded border border-[#9CA3AF] text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-9 pl-7 pr-3 rounded border border-slate-200 text-xs font-semibold text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
               required
             />
           </div>
@@ -90,7 +90,7 @@ const PriceEditForm: React.FC<PriceEditFormProps> = ({ product, onClose, onSave 
                 setError("");
                 setSellingPrice(Number(e.target.value));
               }}
-              className="w-full h-9 pl-7 pr-3 rounded border border-[#9CA3AF] text-xs font-semibold text-[#1877F2] focus:outline-none focus:border-[#1877F2]"
+              className="w-full h-9 pl-7 pr-3 rounded border border-slate-200 text-xs font-semibold text-[#1877F2] focus:outline-none focus:border-[#1877F2]"
               required
             />
           </div>

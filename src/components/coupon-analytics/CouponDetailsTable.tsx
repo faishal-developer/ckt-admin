@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Tag, CheckCircle2, AlertCircle, ArrowUpDown } from "lucide-react";
@@ -47,7 +47,7 @@ export const CouponDetailsTable: React.FC<CouponDetailsTableProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto mt-[40px] bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs">
+    <div className="w-full max-w-[1080px] mx-auto mt-[40px] bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-[#E2E8F0] gap-2">
         <div>
           <h3 className="font-bold text-base text-[#4D4D4D] flex items-center gap-2">
@@ -67,7 +67,7 @@ export const CouponDetailsTable: React.FC<CouponDetailsTableProps> = ({
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="bg-[#F9FAFB] border-b border-[#9CA3AF] text-[#4D4D4D] font-bold">
+            <tr className="bg-[#F9FAFB] border-b border-slate-200 text-[#4D4D4D] font-bold">
               <th className="py-2.5 px-3">Coupon Code</th>
               <th className="py-2.5 px-3">Campaign Name</th>
               <th className="py-2.5 px-3">Type</th>

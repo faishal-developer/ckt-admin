@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Check, Minus } from "lucide-react";
@@ -15,7 +15,7 @@ export const StockTableHeader: React.FC<StockTableHeaderProps> = ({
   onToggleSelectAll,
 }) => {
   return (
-    <div className="w-full max-w-[1080px] mx-auto h-[40px] rounded-[2px] bg-[#F9FAFB] border border-[#9CA3AF] px-4 flex items-center text-[13px] font-semibold text-[#585858]">
+    <div className="w-full max-w-[1080px] mx-auto h-[40px] rounded-[2px] bg-[#F9FAFB] border border-slate-200 px-4 flex items-center text-[13px] font-semibold text-[#585858]">
       <div className="w-full grid grid-cols-[34px_34px_65px_55px_minmax(280px,1fr)_110px_75px_95px_65px_70px_45px] items-center gap-3">
         {/* Col 1: Master square checkbox (24.5px x 25.7px, rounded-[5px], bg-white, border-[0.5px] border-[#585858]) */}
         <div className="flex items-center">

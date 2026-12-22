@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
@@ -10,7 +10,7 @@ interface PackageDiscountHeroProps {
 
 export const PackageDiscountHero: React.FC<PackageDiscountHeroProps> = ({ kpis }) => {
   return (
-    <section className="w-full max-w-[1080px] mx-auto min-h-[270px] rounded-[10px] bg-gradient-to-br from-[#1877F2] to-[#822DFF] px-[30px] pt-[18px] pb-[20px] shadow-md flex flex-col justify-between">
+    <section className="w-full max-w-[1080px] mx-auto rounded-[10px] bg-gradient-to-br from-[#1877F2] to-[#822DFF] px-4 sm:px-6 py-3.5 shadow-md flex flex-col justify-between">
       {/* Top Header Row inside Banner */}
       <div className="relative flex items-center justify-center w-full">
         {/* Top-Left Metadata Pill */}
@@ -38,7 +38,7 @@ export const PackageDiscountHero: React.FC<PackageDiscountHeroProps> = ({ kpis }
           return (
             <div
               key={kpi.id}
-              className="w-full sm:w-[240px] h-[75px] rounded-[5px] bg-white px-[20px] py-[12px] flex items-center justify-between shadow-xs hover:shadow-md transition-shadow"
+              className="w-full sm:w-[240px] h-[56px] rounded-[5px] bg-white px-4 py-1.5 flex items-center justify-between shadow-xs hover:shadow-md transition-shadow"
             >
               {/* Left Stack */}
               <div className="flex flex-col justify-center">

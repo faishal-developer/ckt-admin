@@ -18,7 +18,7 @@ interface EngagementSplineChartProps {
 export const EngagementSplineChart: React.FC<EngagementSplineChartProps> = ({
   activeFilterTab,
 }) => {
-  const [timeframe, setTimeframe] = useState<EngagementTimeframe>("Yearly");
+  const [timeframe, setTimeframe] = useState<EngagementTimeframe>("Monthly");
   const [visibleSeries, setVisibleSeries] = useState<EngagementSeriesVisibility>({
     uniqueVisitor: true,
     totalOrder: true,
@@ -83,60 +83,104 @@ export const EngagementSplineChart: React.FC<EngagementSplineChartProps> = ({
     setVisibleSeries((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const timeframes: EngagementTimeframe[] = ["Daily", "Weekly", "Monthly", "Yearly"];
+  const timeframes: EngagementTimeframe[] = ["Daily", "Weekly", "Monthly"];
 
   return (
     <div className="w-full bg-[#14141C] rounded-[10px] p-6 sm:p-7 text-white shadow-[0px_1px_2px_rgba(0,0,0,0.25)] border border-white/5">
-      {/* Top Header Row */}
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-4 pb-5 border-b border-white/10">
-        {/* Left Title */}
-        <h2 className="text-lg sm:text-[20px] font-semibold text-white tracking-tight">
+      {/* Chart Heading */}
+      <div className="mb-3">
+        <h2 className="text-[20px] font-medium text-white tracking-wide">
           Sales Analytics
         </h2>
+      </div>
 
-        {/* Center Legend (3 Interactive Series Toggles) */}
-        <div className="flex flex-wrap items-center justify-center gap-6">
+      {/* Top Controls Row */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+        {/* Left Legend (3 Interactive Checkbox Toggles) */}
+        <div className="flex flex-wrap items-center justify-center gap-5">
           {/* Unique Visitor (Purple) */}
-          <button
-            type="button"
-            onClick={() => toggleSeries("uniqueVisitor")}
-            className={`flex items-center gap-2 text-xs font-semibold cursor-pointer transition-opacity ${
-              visibleSeries.uniqueVisitor ? "opacity-100" : "opacity-35"
+          <label
+            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
+              visibleSeries.uniqueVisitor ? "opacity-100" : "opacity-55 hover:opacity-80"
             }`}
           >
-            <div className="relative w-4 h-[2px] bg-[#8979FF] flex items-center justify-center">
-              <div className="w-[7px] h-[7px] rounded-full bg-[#1A1F26] border-2 border-[#8979FF]" />
-            </div>
+            <input
+              type="checkbox"
+              checked={visibleSeries.uniqueVisitor}
+              onChange={() => toggleSeries("uniqueVisitor")}
+              className="sr-only"
+            />
+            <span
+              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+              style={{
+                borderColor: "#8979FF",
+                backgroundColor: visibleSeries.uniqueVisitor ? "#8979FF" : "transparent",
+              }}
+            >
+              {visibleSeries.uniqueVisitor && (
+                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#14141C]" fill="none">
+                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </span>
             <span className="text-white">Unique Visitor</span>
-          </button>
+          </label>
 
           {/* Total Order (Coral/Salmon) */}
-          <button
-            type="button"
-            onClick={() => toggleSeries("totalOrder")}
-            className={`flex items-center gap-2 text-xs font-semibold cursor-pointer transition-opacity ${
-              visibleSeries.totalOrder ? "opacity-100" : "opacity-35"
+          <label
+            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
+              visibleSeries.totalOrder ? "opacity-100" : "opacity-55 hover:opacity-80"
             }`}
           >
-            <div className="relative w-4 h-[2px] bg-[#FF928A] flex items-center justify-center">
-              <div className="w-[7px] h-[7px] rounded-full bg-[#1A1F26] border-2 border-[#FF928A]" />
-            </div>
+            <input
+              type="checkbox"
+              checked={visibleSeries.totalOrder}
+              onChange={() => toggleSeries("totalOrder")}
+              className="sr-only"
+            />
+            <span
+              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+              style={{
+                borderColor: "#FF928A",
+                backgroundColor: visibleSeries.totalOrder ? "#FF928A" : "transparent",
+              }}
+            >
+              {visibleSeries.totalOrder && (
+                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#14141C]" fill="none">
+                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </span>
             <span className="text-white">Total Order</span>
-          </button>
+          </label>
 
           {/* Love Like Count (Cyan) */}
-          <button
-            type="button"
-            onClick={() => toggleSeries("loveLikeCount")}
-            className={`flex items-center gap-2 text-xs font-semibold cursor-pointer transition-opacity ${
-              visibleSeries.loveLikeCount ? "opacity-100" : "opacity-35"
+          <label
+            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
+              visibleSeries.loveLikeCount ? "opacity-100" : "opacity-55 hover:opacity-80"
             }`}
           >
-            <div className="relative w-4 h-[2px] bg-[#3CC3DF] flex items-center justify-center">
-              <div className="w-[7px] h-[7px] rounded-full bg-[#1A1F26] border-2 border-[#3CC3DF]" />
-            </div>
+            <input
+              type="checkbox"
+              checked={visibleSeries.loveLikeCount}
+              onChange={() => toggleSeries("loveLikeCount")}
+              className="sr-only"
+            />
+            <span
+              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+              style={{
+                borderColor: "#3CC3DF",
+                backgroundColor: visibleSeries.loveLikeCount ? "#3CC3DF" : "transparent",
+              }}
+            >
+              {visibleSeries.loveLikeCount && (
+                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#14141C]" fill="none">
+                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </span>
             <span className="text-white">Love Like Count</span>
-          </button>
+          </label>
         </div>
 
         {/* Right Timeframe Selector */}

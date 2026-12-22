@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import {
@@ -21,7 +21,7 @@ export const CouponSummaryView: React.FC<CouponSummaryViewProps> = ({ summary })
       {/* Top 4 Summary Metric Highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1 */}
-        <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-4 shadow-xs">
+        <div className="bg-white border border-slate-200 rounded-[5px] p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#808080]">Campaign ROI</span>
             <div className="w-7 h-7 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366]">
@@ -43,7 +43,7 @@ export const CouponSummaryView: React.FC<CouponSummaryViewProps> = ({ summary })
         </div>
 
         {/* Metric 2 */}
-        <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-4 shadow-xs">
+        <div className="bg-white border border-slate-200 rounded-[5px] p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#808080]">Conversion Rate</span>
             <div className="w-7 h-7 rounded-full bg-[#1877F2]/10 flex items-center justify-center text-[#1877F2]">
@@ -65,7 +65,7 @@ export const CouponSummaryView: React.FC<CouponSummaryViewProps> = ({ summary })
         </div>
 
         {/* Metric 3 */}
-        <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-4 shadow-xs">
+        <div className="bg-white border border-slate-200 rounded-[5px] p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#808080]">Avg Order Value</span>
             <div className="w-7 h-7 rounded-full bg-[#822DFF]/10 flex items-center justify-center text-[#822DFF]">
@@ -87,7 +87,7 @@ export const CouponSummaryView: React.FC<CouponSummaryViewProps> = ({ summary })
         </div>
 
         {/* Metric 4 */}
-        <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-4 shadow-xs">
+        <div className="bg-white border border-slate-200 rounded-[5px] p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#808080]">Total Revenue</span>
             <div className="w-7 h-7 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366]">
@@ -107,7 +107,7 @@ export const CouponSummaryView: React.FC<CouponSummaryViewProps> = ({ summary })
 
       {/* Customer Segment Breakdown & Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs space-y-4">
+        <div className="bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <h4 className="font-bold text-sm text-[#4D4D4D] flex items-center gap-2">
               <Users size={16} className="text-[#1877F2]" />
@@ -147,7 +147,7 @@ export const CouponSummaryView: React.FC<CouponSummaryViewProps> = ({ summary })
         </div>
 
         {/* Campaign Effectiveness Insights */}
-        <div className="bg-white border border-[#9CA3AF] rounded-[5px] p-5 shadow-xs space-y-4">
+        <div className="bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <h4 className="font-bold text-sm text-[#4D4D4D] flex items-center gap-2">
               <Award size={16} className="text-[#25D366]" />

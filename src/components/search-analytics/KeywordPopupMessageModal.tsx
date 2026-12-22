@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import { X, MessageSquare, Check, Sparkles } from "lucide-react";
@@ -55,7 +55,7 @@ export const KeywordPopupMessageModal: React.FC<KeywordPopupMessageModalProps> =
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
       <div
-        className="relative w-full max-w-[560px] bg-white rounded-[10px] shadow-2xl border border-[#9CA3AF]/40 overflow-hidden"
+        className="relative w-full max-w-[560px] bg-white rounded-[10px] shadow-2xl border border-slate-200/40 overflow-hidden"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
@@ -88,7 +88,7 @@ export const KeywordPopupMessageModal: React.FC<KeywordPopupMessageModalProps> =
         {/* Content Body */}
         <div className="p-6 space-y-4">
           {/* Query Summary Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-[6px] bg-[#F1F4F7] border border-[#9CA3AF]/30 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-[6px] bg-[#F1F4F7] border border-slate-200/30 text-xs">
             <div>
               <span className="text-[10px] text-[#808080] block font-medium">Keyword</span>
               <span className="font-bold text-[#1877F2] truncate block">{row.keyword}</span>
@@ -137,7 +137,7 @@ export const KeywordPopupMessageModal: React.FC<KeywordPopupMessageModalProps> =
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Configure search redirect, synonym alias, or restock notification..."
-              className="w-full text-xs text-[#4D4D4D] p-3 rounded-[6px] border border-[#9CA3AF] bg-white focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2]"
+              className="w-full text-xs text-[#4D4D4D] p-3 rounded-[6px] border border-slate-200 bg-white focus:outline-none focus:border-[#1877F2] focus:ring-1 focus:ring-[#1877F2]"
             />
           </div>
         </div>
@@ -147,7 +147,7 @@ export const KeywordPopupMessageModal: React.FC<KeywordPopupMessageModalProps> =
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-[6px] text-xs font-semibold text-[#4D4D4D] bg-white border border-[#9CA3AF] hover:bg-gray-100 transition cursor-pointer"
+            className="px-4 py-2 rounded-[6px] text-xs font-semibold text-[#4D4D4D] bg-white border border-slate-200 hover:bg-gray-100 transition cursor-pointer"
           >
             Cancel
           </button>

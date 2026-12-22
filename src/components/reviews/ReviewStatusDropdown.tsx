@@ -1,4 +1,4 @@
-// admin/src/components/reviews/ReviewStatusDropdown.tsx
+﻿// admin/src/components/reviews/ReviewStatusDropdown.tsx
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -41,7 +41,7 @@ const STATUS_CONFIG: Record<
   },
   CANCELLED: {
     label: 'Cancel',
-    border: 'border-[#4D4D4D]',
+    border: 'border-slate-300',
     text: 'text-[#4D4D4D]',
     bg: 'bg-[#4D4D4D]/5',
   },

@@ -67,7 +67,7 @@ export const TransactionHeroBanner: React.FC<TransactionHeroBannerProps> = ({
     // Row 2: Channel Breakdown
     {
       id: "bkash",
-      label: "bkash",
+      label: "bKash",
       amount: "2450",
       trend: "+6.50%",
       trendDirection: "up",
@@ -105,23 +105,23 @@ export const TransactionHeroBanner: React.FC<TransactionHeroBannerProps> = ({
 
   return (
     <div
-      className="w-full rounded-[10px] p-5 sm:p-6 md:p-8 text-white shadow-md relative overflow-hidden"
+      className="w-full rounded-[10px] px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-md relative overflow-hidden"
       style={{
         background: "linear-gradient(135deg, #1877F2 0%, #822DFF 100%)",
       }}
     >
-      {/* Centered Title & Subtitle */}
-      <div className="text-center mb-6">
+      {/* Compact Header Row */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-2.5">
         <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#FFFFFF]">
           Transaction Summary
         </h1>
-        <p className="text-xs sm:text-[13px] font-normal text-[#CCFFFF] mt-1">
+        <p className="text-xs sm:text-[13px] font-normal text-[#CCFFFF]">
           Transaction History and Verification
         </p>
       </div>
 
       {/* 8 KPI Metric Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         {kpiMetrics.map((kpi) => {
           const isSelected =
             (kpi.channelFilter && activeChannel === kpi.channelFilter) ||
@@ -131,20 +131,20 @@ export const TransactionHeroBanner: React.FC<TransactionHeroBannerProps> = ({
             <div
               key={kpi.id}
               onClick={() => onSelectFilter?.(kpi.channelFilter, kpi.statusFilter)}
-              className={`bg-[#FFFFFF] rounded-[5px] p-3.5 sm:p-4 text-left transition-all duration-150 cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-0.5 ${
-                isSelected ? "ring-2 ring-white ring-offset-2 ring-offset-[#1877F2]" : ""
+              className={`bg-white/95 rounded-[6px] px-3 py-2 text-left transition-all duration-150 cursor-pointer shadow-xs hover:bg-white hover:shadow-md hover:-translate-y-0.5 ${
+                isSelected ? "ring-2 ring-white ring-offset-1 ring-offset-[#1877F2]" : ""
               }`}
             >
-              <div className="flex items-start justify-between gap-1">
-                <span className="text-xs font-semibold text-[#4D4D4D] truncate max-w-[130px]">
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="text-xs font-semibold text-[#4D4D4D] truncate">
                   {kpi.label}
                 </span>
 
                 {/* Trend Badge */}
                 <div
-                  className={`flex items-center text-[11px] font-bold ${
+                  className={`flex items-center shrink-0 text-[11px] font-bold ${
                     kpi.trendDirection === "up"
-                      ? "text-[#25D366]"
+                      ? "text-[#16A34A]"
                       : kpi.trendDirection === "down"
                       ? "text-[#FF3300]"
                       : "text-[#1877F2]"
@@ -159,11 +159,11 @@ export const TransactionHeroBanner: React.FC<TransactionHeroBannerProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-baseline justify-between mt-2.5">
-                <span className="text-xl font-bold text-[#1877F2] tracking-tight">
+              <div className="flex items-baseline justify-between mt-1">
+                <span className="text-xl font-bold text-[#1877F2] tracking-tight leading-tight">
                   {kpi.amount}
                 </span>
-                <span className="text-xs font-normal text-[#808080]">
+                <span className="text-xs font-medium text-[#64748B]">
                   {kpi.count}
                 </span>
               </div>

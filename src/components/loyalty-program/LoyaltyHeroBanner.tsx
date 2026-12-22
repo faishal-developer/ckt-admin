@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
@@ -10,9 +10,9 @@ interface LoyaltyHeroBannerProps {
 
 export const LoyaltyHeroBanner: React.FC<LoyaltyHeroBannerProps> = ({ cards }) => {
   return (
-    <div className="w-full rounded-[10px] p-6 bg-gradient-to-r from-[#1877F2] via-[#5052FA] to-[#822DFF] text-white shadow-sm">
+    <div className="w-full rounded-[10px] px-4 sm:px-6 py-3.5 bg-gradient-to-r from-[#1877F2] via-[#5052FA] to-[#822DFF] text-white shadow-sm">
       {/* Title & Subtitle Header */}
-      <div className="relative text-center mb-6">
+      <div className="relative text-center mb-2.5">
         <h1 className="text-[20px] font-bold text-white tracking-tight">
           Loyalty Program &amp; Discounts
         </h1>
@@ -28,7 +28,7 @@ export const LoyaltyHeroBanner: React.FC<LoyaltyHeroBannerProps> = ({ cards }) =
       </div>
 
       {/* 8 KPI Cards Grid: 2 rows x 4 columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {cards.map((card) => {
           const isPositive = card.trendPositive;
           const arrowColor = card.arrowColor || (isPositive ? '#25D366' : '#FF3300');

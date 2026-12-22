@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Plus, Minus, Trash2, Cpu } from "lucide-react";
@@ -91,7 +91,7 @@ export function OrderItemsTable({
                 {/* Product Thumbnail & Details */}
                 <td className="py-3 px-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-[50px] h-[50px] rounded-[5px] bg-[#F2F2F2] border border-[#4D4D4D] overflow-hidden flex items-center justify-center shrink-0">
+                    <div className="w-[50px] h-[50px] rounded-[5px] bg-[#F2F2F2] border border-slate-300 overflow-hidden flex items-center justify-center shrink-0">
                       {item.imageUrl ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
@@ -128,7 +128,7 @@ export function OrderItemsTable({
                     <button
                       type="button"
                       onClick={() => handleDecrement(item)}
-                      className="w-7 h-7 rounded border border-gray-300 bg-white hover:bg-gray-100 flex items-center justify-center text-[#4D4D4D] transition-colors"
+                      className="w-7 h-7 rounded border border-slate-200 bg-white hover:bg-gray-100 flex items-center justify-center text-[#4D4D4D] transition-colors"
                       title="Decrease quantity"
                     >
                       <Minus className="w-3.5 h-3.5" />
@@ -138,12 +138,12 @@ export function OrderItemsTable({
                       min={1}
                       value={item.quantity}
                       onChange={(e) => handleQuantityInputChange(item, e.target.value)}
-                      className="w-12 h-7 text-center font-bold border border-gray-300 rounded text-xs bg-white text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+                      className="w-12 h-7 text-center font-bold border border-slate-200 rounded text-xs bg-white text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
                     />
                     <button
                       type="button"
                       onClick={() => handleIncrement(item)}
-                      className="w-7 h-7 rounded border border-gray-300 bg-white hover:bg-gray-100 flex items-center justify-center text-[#4D4D4D] transition-colors"
+                      className="w-7 h-7 rounded border border-slate-200 bg-white hover:bg-gray-100 flex items-center justify-center text-[#4D4D4D] transition-colors"
                       title="Increase quantity"
                     >
                       <Plus className="w-3.5 h-3.5" />

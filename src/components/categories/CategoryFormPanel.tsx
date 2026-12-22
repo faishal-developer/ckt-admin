@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import {
@@ -169,7 +169,7 @@ export const CategoryFormPanel: React.FC<CategoryFormPanelProps> = ({
   }
 
   return (
-    <div className="mt-5 bg-white border border-gray-300 rounded-[5px] p-5 sm:p-6 space-y-5 shadow-xs">
+    <div className="mt-5 bg-white border border-slate-200 rounded-[5px] p-5 sm:p-6 space-y-5 shadow-xs">
       {/* 1. Breadcrumb Trail */}
       <div className="flex items-center gap-1.5 text-xs text-gray-500 overflow-x-auto pb-1">
         {breadcrumbItems.map((item, idx) => (
@@ -201,7 +201,7 @@ export const CategoryFormPanel: React.FC<CategoryFormPanelProps> = ({
               onChange={(e) => handleNameChange(e.target.value)}
               placeholder="e.g. Sanitary Ware"
               className={`w-full h-[42px] px-3 rounded-[4px] border text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2] ${
-                errors.name ? 'border-red-500 bg-red-50/20' : 'border-gray-400 bg-[#F9FAFB]'
+                errors.name ? 'border-red-500 bg-red-50/20' : 'border-slate-300 bg-[#F9FAFB]'
               }`}
             />
             {errors.name && <p className="text-xs text-red-500">{errors.name}</p>}
@@ -239,7 +239,7 @@ export const CategoryFormPanel: React.FC<CategoryFormPanelProps> = ({
               }
               placeholder="sanitary-ware"
               className={`w-full h-[42px] px-3 rounded-[4px] border text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2] disabled:opacity-75 disabled:bg-gray-100 ${
-                errors.slug ? 'border-red-500 bg-red-50/20' : 'border-gray-400 bg-[#F9FAFB]'
+                errors.slug ? 'border-red-500 bg-red-50/20' : 'border-slate-300 bg-[#F9FAFB]'
               }`}
             />
             <p className="text-[11px] text-gray-400 truncate">
@@ -292,7 +292,7 @@ export const CategoryFormPanel: React.FC<CategoryFormPanelProps> = ({
               }))
             }
             placeholder="Brief overview of products included in this category..."
-            className="w-full p-3 rounded-[4px] border border-gray-400 bg-[#F9FAFB] text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2] resize-none"
+            className="w-full p-3 rounded-[4px] border border-slate-300 bg-[#F9FAFB] text-xs sm:text-sm text-[#4D4D4D] focus:outline-none focus:bg-white focus:border-[#1877F2] resize-none"
           />
         </div>
 

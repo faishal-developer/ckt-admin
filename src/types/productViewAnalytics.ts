@@ -5,6 +5,10 @@ export interface ProductViewKpiMetric {
   label: string;
   value: string;
   trend: TrendDirection;
+  deviceBreakdown?: {
+    mobile: string;
+    laptop: string;
+  };
 }
 
 export type ProductViewTabId =
@@ -19,21 +23,21 @@ export interface ProductViewTab {
   label: string;
 }
 
-export type ChartTimeframe = "Daily" | "Weekly" | "Monthly" | "Yearly";
+export type ChartTimeframe = "Daily" | "Weekly" | "Monthly";
 
 export interface ProductViewSplinePoint {
   label: string;
   totalView: number;
   uniqueVisitor: number;
-  addToCartCount: number;
+  fullViewCount: number;
 }
 
-export type SplineSeriesKey = "totalView" | "uniqueVisitor" | "addToCartCount";
+export type SplineSeriesKey = "totalView" | "uniqueVisitor" | "fullViewCount";
 
 export interface SeriesVisibilityState {
   totalView: boolean;
   uniqueVisitor: boolean;
-  addToCartCount: boolean;
+  fullViewCount: boolean;
 }
 
 export interface SeriesConfigItem {

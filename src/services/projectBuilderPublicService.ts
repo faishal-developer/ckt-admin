@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import {
   BuildSelectionItem,
   ProjectAppearanceConfig,
@@ -8,30 +6,12 @@ import {
 import { DEFAULT_APPEARANCE_CONFIG } from "@/components/project-builder/appearancePresets";
 import { pbStore, persistPbCoreToDisk, syncPbCoreFromDisk } from "./projectBuilderStore";
 
-const APPEARANCE_STORE_FILE = path.join(process.cwd(), ".data", "appearances.json");
-
 function syncAppearancesFromDisk(): ProjectAppearanceConfig[] {
-  try {
-    if (fs.existsSync(APPEARANCE_STORE_FILE)) {
-      const raw = fs.readFileSync(APPEARANCE_STORE_FILE, "utf-8");
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        pbStore.appearances = parsed;
-      }
-    }
-  } catch {
-    // Fall back safely to in-memory seed
-  }
   return pbStore.appearances;
 }
 
-function persistAppearancesToDisk(rows: ProjectAppearanceConfig[]): void {
-  try {
-    fs.mkdirSync(path.dirname(APPEARANCE_STORE_FILE), { recursive: true });
-    fs.writeFileSync(APPEARANCE_STORE_FILE, JSON.stringify(rows, null, 2), "utf-8");
-  } catch {
-    // Ignore if filesystem is read-only
-  }
+function persistAppearancesToDisk(_rows: ProjectAppearanceConfig[]): void {
+  void _rows;
 }
 
 export function getPublicProjectTree(slug: string) {

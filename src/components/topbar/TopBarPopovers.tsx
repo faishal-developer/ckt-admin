@@ -23,19 +23,43 @@ export const QuickNotesPopover: React.FC<{
 
 export const AddNewDropdown: React.FC<{
   onClose: () => void;
-}> = ({ onClose }) => (
+  onCreateOrder: () => void;
+}> = ({ onClose, onCreateOrder }) => (
   <div className="absolute left-0 top-[46px] w-[calc(100vw-2rem)] max-w-xs sm:w-56 bg-white rounded-xl shadow-2xl border border-[#E7EBF2] p-2 z-50 text-slate-800 animate-in fade-in slide-in-from-top-2 duration-150">
-    {QUICK_ADD_ACTIONS.map((act) => (
-      <Link
-        key={act.id}
-        href={act.href}
-        onClick={onClose}
-        className="block px-3 py-2 rounded-lg hover:bg-blue-50 transition-colors group"
-      >
-        <p className="text-xs font-bold text-[#0C3B79] group-hover:text-[#1877F2]">{act.label}</p>
-        <p className="text-[10px] text-slate-500 leading-tight">{act.description}</p>
-      </Link>
-    ))}
+    {QUICK_ADD_ACTIONS.map((act) =>
+      act.id === "create-order" ? (
+        <button
+          key={act.id}
+          type="button"
+          onClick={() => {
+            onClose();
+            onCreateOrder();
+          }}
+          className="w-full text-left block px-3 py-2 rounded-lg hover:bg-blue-50 transition-colors group cursor-pointer"
+        >
+          <p className="text-xs font-bold text-[#0C3B79] group-hover:text-[#1877F2]">
+            {act.label}
+          </p>
+          <p className="text-[10px] text-slate-500 leading-tight">
+            {act.description}
+          </p>
+        </button>
+      ) : (
+        <Link
+          key={act.id}
+          href={act.href}
+          onClick={onClose}
+          className="block px-3 py-2 rounded-lg hover:bg-blue-50 transition-colors group"
+        >
+          <p className="text-xs font-bold text-[#0C3B79] group-hover:text-[#1877F2]">
+            {act.label}
+          </p>
+          <p className="text-[10px] text-slate-500 leading-tight">
+            {act.description}
+          </p>
+        </Link>
+      )
+    )}
   </div>
 );
 
@@ -64,7 +88,15 @@ export const NotificationsPopover: React.FC = () => (
 
 export const RemindersPopover: React.FC = () => (
   <div className="absolute left-0 sm:left-auto sm:right-0 top-[38px] w-[calc(100vw-2rem)] max-w-xs sm:w-72 bg-white rounded-xl shadow-2xl border border-[#E7EBF2] p-3 z-50 text-slate-800 animate-in fade-in duration-150">
-    <span className="text-xs font-bold text-[#0C3B79] block mb-2">Pending Reminders</span>
+    <div className="flex items-center justify-between mb-2">
+      <span className="text-xs font-bold text-[#0C3B79]">Pending Reminders</span>
+      <Link
+        href="/reminders"
+        className="text-[11px] font-semibold text-[#1877F2] hover:underline"
+      >
+        View All
+      </Link>
+    </div>
     <ul className="text-xs space-y-1.5 text-slate-600">
       <li className="flex items-center gap-1.5">⏰ Reorder ESP32 shipment from Shenzhen</li>
       <li className="flex items-center gap-1.5">⏰ Review 12 pending customer reviews</li>
@@ -107,5 +139,65 @@ export const CustomDatePopover: React.FC<{
         Apply Filter
       </button>
     </div>
+  </div>
+);
+
+export const ClientUrlPopover: React.FC<{
+  title?: string;
+  description?: string;
+  placeholder?: string;
+  value: string;
+  error?: string;
+  onChange: (val: string) => void;
+  onSave: () => void;
+  onClose: () => void;
+}> = ({
+  title = "Client Side URL",
+  description = "No client-side link is configured yet. Enter the URL below to save it.",
+  placeholder = "https://example.com",
+  value,
+  error,
+  onChange,
+  onSave,
+  onClose,
+}) => (
+  <div className="absolute left-0 top-[48px] w-[calc(100vw-2rem)] max-w-xs sm:w-80 bg-white rounded-xl shadow-2xl border border-[#E7EBF2] p-4 z-50 text-slate-800 animate-in fade-in duration-150">
+    <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+      <span className="text-xs font-bold text-[#0C3B79]">{title}</span>
+      <span className="text-[10px] text-slate-400">Saved locally</span>
+    </div>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSave();
+      }}
+      className="mt-2 space-y-2 text-xs"
+    >
+      <p className="text-[11px] text-slate-500">{description}</p>
+      <input
+        type="text"
+        autoFocus
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full p-2 bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+      />
+      {error && <p className="text-[11px] text-red-600">{error}</p>}
+      <div className="flex items-center justify-end gap-2 pt-1">
+        <button
+          type="button"
+          onClick={onClose}
+          className="px-3 py-1.5 rounded-md border border-slate-200 text-slate-600 font-medium hover:bg-slate-50 cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="px-3 py-1.5 rounded-md bg-[#1877F2] text-white font-semibold hover:bg-blue-600 transition-colors cursor-pointer"
+        >
+          Save Link
+        </button>
+      </div>
+    </form>
   </div>
 );

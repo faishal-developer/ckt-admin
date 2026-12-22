@@ -8,7 +8,7 @@ import { MOCK_SEARCH_KPIS } from "@/data/mockSearchAnalyticsData";
 export const SearchAnalyticsHero: React.FC = () => {
   return (
     <div
-      className="w-full min-h-[270px] rounded-[10px] py-6 px-4 sm:px-8 shadow-md flex flex-col justify-between"
+      className="w-full rounded-[10px] py-3.5 px-4 sm:px-8 shadow-md flex flex-col justify-between"
       style={{
         background: "linear-gradient(135deg, #1877F2 0%, #822DFF 100%)",
       }}
@@ -24,7 +24,7 @@ export const SearchAnalyticsHero: React.FC = () => {
       </div>
 
       {/* 4 × 2 Grid of White KPI Sub-Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 px-2 sm:px-6 mt-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 px-2 sm:px-6 mt-3">
         {MOCK_SEARCH_KPIS.map((kpi: SearchKpiCard) => {
           const isUp = kpi.trend === "up";
           const TrendIcon = isUp ? ArrowUpRight : ArrowDownRight;
@@ -32,11 +32,11 @@ export const SearchAnalyticsHero: React.FC = () => {
           return (
             <div
               key={kpi.id}
-              className="w-full h-[75px] rounded-[5px] bg-white px-4 py-2.5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
+              className="w-full h-[56px] rounded-[5px] bg-white px-4 py-1.5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
             >
               {/* Top Row: Label */}
               <div className="text-right">
-                <span className="text-xs font-medium text-[#4D4D4D] truncate block">
+                <span className="text-xs font-medium text-[#4D4D4D] truncate block leading-tight">
                   {kpi.label}
                 </span>
               </div>
@@ -54,7 +54,7 @@ export const SearchAnalyticsHero: React.FC = () => {
                   <TrendIcon className="size-3.5" />
                 </div>
 
-                <span className="text-xl font-bold text-[#1877F2] tracking-tight">
+                <span className="text-xl font-bold text-[#1877F2] tracking-tight leading-tight">
                   {kpi.value}
                 </span>
               </div>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useRef } from 'react';
 import { FolderPlus, Image as ImageIcon } from 'lucide-react';
@@ -36,7 +36,7 @@ export const BrandMediaCard: React.FC<BrandMediaCardProps> = ({ formData, onChan
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-[#4D4D4D] w-32">Logo:</span>
           <div className="flex items-center gap-4 flex-1 justify-end">
-            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-[#9CA3AF] flex items-center justify-center p-1 relative group overflow-hidden">
+            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-slate-200 flex items-center justify-center p-1 relative group overflow-hidden">
               {formData.logoUrl ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,7 +75,7 @@ export const BrandMediaCard: React.FC<BrandMediaCardProps> = ({ formData, onChan
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-[#4D4D4D] w-32">Banner:</span>
           <div className="flex items-center gap-4 flex-1 justify-end">
-            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-[#9CA3AF] flex items-center justify-center p-1 relative group overflow-hidden">
+            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-slate-200 flex items-center justify-center p-1 relative group overflow-hidden">
               {formData.bannerUrl ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -114,7 +114,7 @@ export const BrandMediaCard: React.FC<BrandMediaCardProps> = ({ formData, onChan
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-[#4D4D4D] w-32">Cover Image:</span>
           <div className="flex items-center gap-4 flex-1 justify-end">
-            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-[#9CA3AF] flex items-center justify-center p-1 relative group overflow-hidden">
+            <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-slate-200 flex items-center justify-center p-1 relative group overflow-hidden">
               {formData.coverImageUrl ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}

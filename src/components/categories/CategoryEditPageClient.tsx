@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CategoryFormView } from '@/components/categories/CategoryFormView';
 import { CategoryItem } from '@/components/categories/types';
-import { INITIAL_MOCK_CATEGORIES } from '@/components/categories/mockCategories';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 
 interface CategoryEditPageClientProps {
   id: string;
@@ -13,31 +13,9 @@ interface CategoryEditPageClientProps {
 export default function CategoryEditPageClient({ id }: CategoryEditPageClientProps) {
   const router = useRouter();
 
-  // Find initial category synchronously from mock catalog so SSR/prerender never bails out
-  const [category, setCategory] = useState<CategoryItem | null>(() => {
-    return INITIAL_MOCK_CATEGORIES.find((c) => c.id === id) || null;
+  const [category] = useState<CategoryItem | null>(() => {
+    return CategoryAdminService.getCategoryById(id);
   });
-
-  useEffect(() => {
-    let mounted = true;
-    async function loadCategory() {
-      try {
-        const res = await fetch(`/api/admin/categories/${id}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (mounted && data.category) {
-            setCategory(data.category);
-          }
-        }
-      } catch (err) {
-        console.warn('Could not refresh category from API, using cached state:', err);
-      }
-    }
-    loadCategory();
-    return () => {
-      mounted = false;
-    };
-  }, [id]);
 
   if (!category) {
     return (

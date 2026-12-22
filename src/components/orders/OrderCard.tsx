@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { useRouter } from "next/navigation";
@@ -84,7 +84,7 @@ export function OrderCard({
     }
     if (isCOD) {
       return (
-        <span className="h-[30px] rounded-full px-3.5 text-xs font-semibold border border-[#4D4D4D] text-[#4D4D4D] flex items-center gap-1.5 bg-white">
+        <span className="h-[30px] rounded-full px-3.5 text-xs font-semibold border border-slate-300 text-[#4D4D4D] flex items-center gap-1.5 bg-white">
           <Banknote className="w-3.5 h-3.5" />
           {order.paymentStatus.formattedText}
         </span>

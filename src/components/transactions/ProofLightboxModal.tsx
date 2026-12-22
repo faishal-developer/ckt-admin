@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { X, ZoomIn, ZoomOut, RotateCw } from "lucide-react";
@@ -76,7 +76,7 @@ export const ProofLightboxModal: React.FC<ProofLightboxModalProps> = ({
             }}
           >
             {/* If screenshotUrl exists, render styled receipt card simulation */}
-            <div className="bg-white rounded-md p-4 text-[#000000] w-[320px] shadow-2xl border border-gray-300 font-mono text-xs space-y-2">
+            <div className="bg-white rounded-md p-4 text-[#000000] w-[320px] shadow-2xl border border-slate-200 font-mono text-xs space-y-2">
               <div className="text-center pb-2 border-b border-gray-200">
                 <p className="font-bold text-sm text-[#E2136E] uppercase tracking-wider">
                   {transaction.method} Receipt
@@ -91,7 +91,7 @@ export const ProofLightboxModal: React.FC<ProofLightboxModalProps> = ({
                 <p><span className="text-gray-500">Time:</span> {transaction.time} {transaction.date}</p>
                 <p><span className="text-gray-500">Order Ref:</span> {transaction.orderId}</p>
               </div>
-              <div className="pt-2 border-t border-dashed border-gray-300 text-center text-[10px] text-gray-400">
+              <div className="pt-2 border-t border-dashed border-slate-200 text-center text-[10px] text-gray-400">
                 Verified against business MFS statement
               </div>
             </div>
@@ -106,7 +106,7 @@ export const ProofLightboxModal: React.FC<ProofLightboxModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded bg-white border border-gray-300 font-semibold text-gray-700 hover:bg-gray-50"
+            className="px-4 py-1.5 rounded bg-white border border-slate-200 font-semibold text-gray-700 hover:bg-gray-50"
           >
             Close Viewer
           </button>

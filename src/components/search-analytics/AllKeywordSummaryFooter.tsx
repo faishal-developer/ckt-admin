@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { KeywordTableSummary } from "@/types/searchAnalytics";
@@ -32,14 +32,14 @@ export const AllKeywordSummaryFooter: React.FC<AllKeywordSummaryFooterProps> = (
       </div>
 
       {/* 2. Horizontal Divider */}
-      <div className="my-2 border-t border-[#4D4D4D]/60" />
+      <div className="my-2 border-t border-slate-300/60" />
 
       {/* 3. Bottom White Metric Pills Row */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 items-center justify-items-center">
         {items.map((item) => (
           <div
             key={item.label}
-            className="w-[101px] h-[34px] rounded-[5px] bg-white flex items-center justify-center text-sm font-bold text-[#4D4D4D] shadow-2xs border border-[#9CA3AF]/30"
+            className="w-[101px] h-[34px] rounded-[5px] bg-white flex items-center justify-center text-sm font-bold text-[#4D4D4D] shadow-2xs border border-slate-200/30"
           >
             {item.value.toLocaleString()}
           </div>

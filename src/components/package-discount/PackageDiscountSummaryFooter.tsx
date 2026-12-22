@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { PackageSummaryTotals } from "./types";
@@ -41,7 +41,7 @@ export const PackageDiscountSummaryFooter: React.FC<PackageDiscountSummaryFooter
       </div>
 
       {/* Full-width Horizontal Divider */}
-      <div className="my-[6px] border-t border-[#4D4D4D] w-full" />
+      <div className="my-[6px] border-t border-slate-300 w-full" />
 
       {/* Bottom White Metric Value Boxes */}
       <div className="flex items-center justify-between px-4 sm:px-[116px]">

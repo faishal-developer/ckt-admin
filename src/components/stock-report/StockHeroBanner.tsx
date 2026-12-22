@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { StockKpiStats } from "@/types/stockReport";
@@ -23,7 +23,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
   onStatusFilterChange,
 }) => {
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[180px] rounded-[10px] bg-gradient-to-br from-[#1877F2] to-[#822DFF] px-7 py-5 shadow-sm text-white flex flex-col justify-between">
+    <div className="w-full max-w-[1080px] mx-auto rounded-[10px] bg-gradient-to-br from-[#1877F2] to-[#822DFF] px-5 py-3 shadow-sm text-white flex flex-col justify-between">
       {/* Top Header Bar inside Banner */}
       <div className="relative flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Left Metadata Pills */}
@@ -57,7 +57,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange?.(null)}
-            className={`w-[150px] h-[80px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
+            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
               statusFilter === null ? "ring-2 ring-white/80" : ""
             }`}
           >
@@ -77,7 +77,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
                 statusFilter === "in-stock" ? null : "in-stock"
               )
             }
-            className={`w-[150px] h-[80px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
+            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
               statusFilter === "in-stock" ? "ring-2 ring-[#25D366]" : ""
             }`}
           >
@@ -97,7 +97,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
                 statusFilter === "low-stock" ? null : "low-stock"
               )
             }
-            className={`w-[150px] h-[80px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
+            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
               statusFilter === "low-stock" ? "ring-2 ring-[#0059FF]" : ""
             }`}
           >
@@ -117,7 +117,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
                 statusFilter === "stock-out" ? null : "stock-out"
               )
             }
-            className={`w-[150px] h-[80px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
+            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
               statusFilter === "stock-out" ? "ring-2 ring-[#FF3300]" : ""
             }`}
           >
@@ -130,7 +130,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
           </button>
 
           {/* Card 5: Below Qty */}
-          <div className="w-[150px] h-[80px] rounded-[10px] bg-white/75 border border-dashed border-white p-2.5 flex flex-col items-center justify-between shadow-xs backdrop-blur-xs">
+          <div className="w-[150px] h-[62px] rounded-[10px] bg-white/75 border border-dashed border-white p-2.5 flex flex-col items-center justify-between shadow-xs backdrop-blur-xs">
             <span className="text-[14px] font-semibold text-[#585858]">
               Below Qty
             </span>
@@ -147,7 +147,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
           </div>
 
           {/* Card 6: Above Qty */}
-          <div className="w-[150px] h-[80px] rounded-[10px] bg-white/75 border border-dashed border-white p-2.5 flex flex-col items-center justify-between shadow-xs backdrop-blur-xs">
+          <div className="w-[150px] h-[62px] rounded-[10px] bg-white/75 border border-dashed border-white p-2.5 flex flex-col items-center justify-between shadow-xs backdrop-blur-xs">
             <span className="text-[14px] font-semibold text-[#585858]">
               Above Qty
             </span>

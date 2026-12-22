@@ -22,6 +22,8 @@ import { FaqPagination } from './FaqPagination';
 import { FaqBulkActionBar } from './FaqBulkActionBar';
 import { FaqFormModal } from './FaqFormModal';
 import { FaqDeleteModal } from './FaqDeleteModal';
+import { faqAdminService } from '@/services/faqAdminService';
+import { downloadCsvFile } from '@/lib/downloadCsv';
 
 export const FaqListContent: React.FC = () => {
   const [faqs, setFaqs] = useState<FaqItem[]>([]);
@@ -78,61 +80,31 @@ export const FaqListContent: React.FC = () => {
 
   // Fetch FAQs from API
   useEffect(() => {
-    let isCancelled = false;
-
-    const loadData = async () => {
-      setIsLoading(true);
-      try {
-        const queryParams = new URLSearchParams({
-          page: String(meta.page),
-          limit: String(meta.limit),
-          status: statusFilter,
-          questionVolume,
-          sortBy,
-        });
-
-        if (debouncedSearch) queryParams.set('search', debouncedSearch);
-        if (productId) queryParams.set('productId', productId);
-
-        const res = await fetch(`/api/admin/faqs?${queryParams.toString()}`);
-        if (!res.ok) throw new Error('Failed to fetch FAQs');
-        const json = await res.json();
-
-        if (!isCancelled) {
-          setFaqs(json.data || []);
-          if (json.meta) setMeta(json.meta);
-          if (json.statusCounts) setStatusCounts(json.statusCounts);
-        }
-      } catch (err: unknown) {
-        if (!isCancelled) {
-          const msg = err instanceof Error ? err.message : 'Error loading questions';
-          showToast(msg);
-        }
-      } finally {
-        if (!isCancelled) setIsLoading(false);
-      }
-    };
-
-    loadData();
-    return () => {
-      isCancelled = true;
-    };
+    setIsLoading(true);
+    try {
+      const result = faqAdminService.getFaqs({
+        page: meta.page,
+        limit: meta.limit,
+        search: debouncedSearch || undefined,
+        status: statusFilter,
+        productId: productId || undefined,
+        questionVolume,
+        sortBy,
+      });
+      setFaqs(result.data || []);
+      if (result.meta) setMeta(result.meta);
+      if (result.statusCounts) setStatusCounts(result.statusCounts);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error loading questions';
+      showToast(msg);
+    } finally {
+      setIsLoading(false);
+    }
   }, [debouncedSearch, statusFilter, productId, questionVolume, sortBy, meta.page, meta.limit, refreshToken]);
 
   // Extract catalog products once
   useEffect(() => {
-    fetch('/api/admin/faqs?limit=100')
-      .then((res) => res.json())
-      .then((json) => {
-        const prodsMap = new Map<string, ProductSummary>();
-        if (json.data) {
-          json.data.forEach((item: FaqItem) => {
-            if (item.product) prodsMap.set(item.product.id, item.product);
-          });
-        }
-        setProducts(Array.from(prodsMap.values()));
-      })
-      .catch(() => {});
+    setProducts(faqAdminService.getProductOptions());
   }, []);
 
   const handleToggleSelectAll = () => {
@@ -150,48 +122,32 @@ export const FaqListContent: React.FC = () => {
   };
 
   const handleStatusChange = async (id: string, status: FaqStatus) => {
-    try {
-      const res = await fetch(`/api/admin/faqs/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status }),
-      });
-      if (!res.ok) throw new Error('Failed to update status');
-      showToast(`Question status updated to ${status}`);
-      setRefreshToken((prev) => prev + 1);
-    } catch {
+    const updated = faqAdminService.updateFaqStatus(id, status);
+    if (!updated) {
       showToast('Error updating status');
+      return;
     }
+    showToast(`Question status updated to ${status}`);
+    setRefreshToken((prev) => prev + 1);
   };
 
   const handleBulkStatusChange = async (status: FaqStatus) => {
     if (selectedIds.length === 0) return;
-    try {
-      const res = await fetch('/api/admin/faqs/bulk-status', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids: selectedIds, status }),
-      });
-      if (!res.ok) throw new Error('Bulk status update failed');
-      showToast(`Updated ${selectedIds.length} question(s) to ${status}`);
-      setSelectedIds([]);
-      setRefreshToken((prev) => prev + 1);
-    } catch {
-      showToast('Error in bulk status update');
-    }
+    faqAdminService.bulkUpdateStatus(selectedIds, status);
+    showToast(`Updated ${selectedIds.length} question(s) to ${status}`);
+    setSelectedIds([]);
+    setRefreshToken((prev) => prev + 1);
   };
 
   const handleFormSubmit = async (data: FaqFormData) => {
     setIsSubmitting(true);
     try {
-      const url = editingFaq ? `/api/admin/faqs/${editingFaq.id}` : '/api/admin/faqs';
-      const method = editingFaq ? 'PATCH' : 'POST';
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error('Failed to save FAQ');
+      if (editingFaq) {
+        const updated = faqAdminService.updateFaq(editingFaq.id, data);
+        if (!updated) throw new Error('Failed to save FAQ');
+      } else {
+        faqAdminService.createFaq(data);
+      }
       showToast(editingFaq ? 'FAQ updated successfully' : 'New FAQ published');
       setIsFormModalOpen(false);
       setEditingFaq(null);
@@ -208,8 +164,8 @@ export const FaqListContent: React.FC = () => {
     if (!deletingFaq) return;
     setIsSubmitting(true);
     try {
-      const res = await fetch(`/api/admin/faqs/${deletingFaq.id}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error('Failed to delete FAQ');
+      const ok = faqAdminService.deleteFaq(deletingFaq.id);
+      if (!ok) throw new Error('Failed to delete FAQ');
       showToast('Question deleted successfully');
       setDeletingFaq(null);
       setSelectedIds((prev) => prev.filter((id) => id !== deletingFaq.id));
@@ -225,12 +181,7 @@ export const FaqListContent: React.FC = () => {
     if (selectedIds.length === 0) return;
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/admin/faqs/bulk-delete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids: selectedIds }),
-      });
-      if (!res.ok) throw new Error('Failed to bulk delete FAQs');
+      faqAdminService.bulkDelete(selectedIds);
       showToast(`Deleted ${selectedIds.length} question(s)`);
       setIsBulkDeleteOpen(false);
       setSelectedIds([]);
@@ -243,11 +194,14 @@ export const FaqListContent: React.FC = () => {
   };
 
   const handleExport = useCallback(() => {
-    const params = new URLSearchParams({ status: statusFilter, questionVolume, sortBy });
-    if (debouncedSearch) params.set('search', debouncedSearch);
-    if (productId) params.set('productId', productId);
-
-    window.open(`/api/admin/faqs/export?${params.toString()}`, '_blank');
+    const csv = faqAdminService.exportFaqsCsv({
+      search: debouncedSearch || undefined,
+      status: statusFilter,
+      productId: productId || undefined,
+      questionVolume,
+      sortBy,
+    });
+    downloadCsvFile(`faqs-${new Date().toISOString().split('T')[0]}.csv`, csv);
     showToast('Exporting FAQs CSV...');
   }, [debouncedSearch, statusFilter, productId, questionVolume, sortBy]);
 

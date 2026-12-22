@@ -15,6 +15,8 @@ import {
   BrandPaginationMeta,
 } from './types';
 import { INITIAL_MOCK_BRANDS } from './mockBrands';
+import { BrandAdminService } from '@/services/brandAdminService';
+import { downloadCsvFile } from '@/lib/downloadCsv';
 
 export const BrandListContent: React.FC = () => {
   const [brands, setBrands] = useState<BrandItem[]>(INITIAL_MOCK_BRANDS);
@@ -43,34 +45,16 @@ export const BrandListContent: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    let isMounted = true;
-    async function loadBrands() {
-      try {
-        const params = new URLSearchParams();
-        params.set('page', String(paginationMeta.page));
-        params.set('limit', String(paginationMeta.limit));
-        if (searchQuery.trim()) params.set('search', searchQuery.trim());
-        if (selectedCategoryId) params.set('categoryId', selectedCategoryId);
-        if (statusFilter !== 'all') params.set('status', statusFilter);
-        if (sortBy) params.set('sortBy', sortBy);
-
-        const res = await fetch(`/api/admin/brands?${params.toString()}`);
-        if (res.ok) {
-          const json = await res.json();
-          if (isMounted && json.data) {
-            setBrands(json.data);
-            setPaginationMeta(json.meta);
-          }
-        }
-      } catch (err) {
-        console.warn('Failed to fetch brands:', err);
-      }
-    }
-
-    loadBrands();
-    return () => {
-      isMounted = false;
-    };
+    const result = BrandAdminService.getBrands({
+      page: paginationMeta.page,
+      limit: paginationMeta.limit,
+      search: searchQuery.trim() || undefined,
+      categoryId: selectedCategoryId || undefined,
+      status: statusFilter,
+      sortBy,
+    });
+    setBrands(result.data);
+    setPaginationMeta(result.meta);
   }, [paginationMeta.page, paginationMeta.limit, searchQuery, selectedCategoryId, statusFilter, sortBy, refreshToken]);
 
   // Search input handler with pagination reset
@@ -120,14 +104,7 @@ export const BrandListContent: React.FC = () => {
     );
 
     try {
-      const res = await fetch(`/api/admin/brands/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ field: 'isActive' }),
-      });
-      if (!res.ok) {
-        setBrands(prevBrands);
-      }
+      BrandAdminService.toggleStatus(id, 'isActive');
     } catch {
       setBrands(prevBrands);
     }
@@ -135,8 +112,8 @@ export const BrandListContent: React.FC = () => {
 
   // Delete confirm handler
   const handleDeleteConfirm = async (id: string) => {
-    const res = await fetch(`/api/admin/brands/${id}`, { method: 'DELETE' });
-    if (res.ok) {
+    try {
+      BrandAdminService.deleteBrand(id);
       setBrands((prev) => prev.filter((b) => b.id !== id));
       setSelectedIds((prev) => {
         const next = new Set(prev);
@@ -144,18 +121,20 @@ export const BrandListContent: React.FC = () => {
         return next;
       });
       refreshBrands();
+    } catch {
+      // Ignore missing record
     }
   };
 
   // Export CSV handler
   const handleExport = () => {
-    const params = new URLSearchParams();
-    if (searchQuery.trim()) params.set('search', searchQuery.trim());
-    if (selectedCategoryId) params.set('categoryId', selectedCategoryId);
-    if (statusFilter !== 'all') params.set('status', statusFilter);
-    if (sortBy) params.set('sortBy', sortBy);
-
-    window.open(`/api/admin/brands/export?${params.toString()}`, '_blank');
+    const csv = BrandAdminService.getExportCsv({
+      search: searchQuery.trim() || undefined,
+      categoryId: selectedCategoryId || undefined,
+      status: statusFilter,
+      sortBy,
+    });
+    downloadCsvFile(`brands-${new Date().toISOString().split('T')[0]}.csv`, csv);
   };
 
   const handleOpenAddModal = () => {

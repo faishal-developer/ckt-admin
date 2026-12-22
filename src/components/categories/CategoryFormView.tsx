@@ -15,6 +15,7 @@ import { CategoryStatusToggles } from './CategoryStatusToggles';
 import { CategoryHierarchyCard } from './CategoryHierarchyCard';
 import { CategoryMediaCard } from './CategoryMediaCard';
 import { CategoryFormFooter } from './CategoryFormFooter';
+import { CategoryAdminService } from '@/services/categoryAdminService';
 
 interface CategoryFormViewProps {
   initialCategory?: CategoryItem | null;
@@ -86,39 +87,17 @@ export const CategoryFormView: React.FC<CategoryFormViewProps> = ({
     };
   });
 
-  // Fetch all categories and next-id if not loaded
+  // Load all categories and next-id from local service
   useEffect(() => {
-    let mounted = true;
-    async function loadInitialData() {
-      try {
-        if (categories.length === 0) {
-          const res = await fetch('/api/admin/categories');
-          if (res.ok) {
-            const data = await res.json();
-            if (mounted && data.categories) {
-              setCategories(data.categories);
-            }
-          }
-        }
-
-        if (!isEditMode) {
-          const idRes = await fetch('/api/admin/categories/next-id');
-          if (idRes.ok) {
-            const idData = await idRes.json();
-            if (mounted && idData.nextCode) {
-              setNextCode(idData.nextCode);
-            }
-          }
-        }
-      } catch (err) {
-        console.warn('Using client-side fallback categories:', err);
+    if (categories.length === 0) {
+      const { categories: loaded } = CategoryAdminService.getAllCategories();
+      if (loaded.length > 0) {
+        setCategories(loaded);
       }
     }
-
-    loadInitialData();
-    return () => {
-      mounted = false;
-    };
+    if (!isEditMode) {
+      setNextCode(CategoryAdminService.getNextCategoryCode());
+    }
   }, [categories.length, isEditMode]);
 
   const handleFieldChange = <K extends keyof CategoryFormData>(
@@ -171,25 +150,15 @@ export const CategoryFormView: React.FC<CategoryFormViewProps> = ({
     setSuccessMessage(null);
 
     try {
-      const endpoint = isEditMode
-        ? `/api/admin/categories/${initialCategory?.id}`
-        : '/api/admin/categories';
-      const method = isEditMode ? 'PATCH' : 'POST';
-
       const payload = {
         ...formData,
         code: isEditMode ? formData.code : nextCode,
       };
 
-      const res = await fetch(endpoint, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || 'Failed to save category');
+      if (isEditMode && initialCategory?.id) {
+        CategoryAdminService.updateCategory(initialCategory.id, payload);
+      } else {
+        CategoryAdminService.createCategory(payload);
       }
 
       setSuccessMessage(

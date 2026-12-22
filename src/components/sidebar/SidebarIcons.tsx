@@ -70,8 +70,16 @@ export const BoxArchiveIcon: React.FC<IconProps> = ({ size = 20, className, ...p
 
 export const CouponIcon: React.FC<IconProps> = ({ size = 20, className, ...props }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
-    <path d="M2 9C3.66 9 5 7.66 5 6H19C19 7.66 20.34 9 22 9V15C20.34 15 19 16.34 19 18H5C5 16.34 3.66 15 2 15V9Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-    <path d="M9 10L15 14M10 14H10.01M14 10H14.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <path
+      d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M9 15l6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="9.5" cy="9.5" r="1" fill="currentColor" />
+    <circle cx="14.5" cy="14.5" r="1" fill="currentColor" />
   </svg>
 );
 

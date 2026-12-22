@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { CustomerSummaryTotals } from "@/types/customer-analytics";
@@ -21,8 +21,8 @@ export const CustomerSummaryFooterCard: React.FC<CustomerSummaryFooterCardProps>
   ];
 
   return (
-    <div className="w-full bg-[#F9FAFB] border border-[#9CA3AF] rounded-[10px] p-4 text-center">
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 pb-2.5 text-xs font-semibold text-[#808080] border-b border-[#9CA3AF]">
+    <div className="w-full bg-[#F9FAFB] border border-slate-200 rounded-[10px] p-4 text-center">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 pb-2.5 text-xs font-semibold text-[#808080] border-b border-slate-200">
         {fields.map((f, i) => (
           <div key={i}>{f.label}</div>
         ))}

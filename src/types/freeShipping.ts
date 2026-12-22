@@ -4,7 +4,7 @@ export type FreeShippingTabId =
   | "only-dhaka"
   | "all-bangladesh";
 
-export type TimeframeId = "Daily" | "Weekly" | "Monthly" | "Yearly";
+export type TimeframeId = "Daily" | "Weekly" | "Monthly";
 
 export type FreeShippingSortOption =
   | "newest"

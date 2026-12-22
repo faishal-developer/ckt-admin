@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { ChevronDown, Plus, Search } from 'lucide-react';
@@ -32,7 +32,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
   onOpenAddCosting,
 }) => {
   return (
-    <div className="w-full bg-white rounded-[5px] p-3 md:p-4 border border-[#9CA3AF] shadow-xs space-y-3">
+    <div className="w-full bg-white rounded-[5px] p-3 md:p-4 border border-slate-200 shadow-xs space-y-3">
       {/* Top Row: Search Input + Sort Dropdown + '+ Add Costing' Button */}
       <div className="flex flex-col sm:flex-row items-center gap-2.5 md:gap-3">
         {/* Search Input (~65% width) */}
@@ -42,7 +42,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search By Keyword"
-            className="w-full pl-4 pr-10 py-2 text-[13px] bg-[#F9FAFB] text-[#4D4D4D] placeholder-[#9CA3AF] border border-[#9CA3AF] rounded-full focus:outline-none focus:border-[#1877F2] transition-colors"
+            className="w-full pl-4 pr-10 py-2 text-[13px] bg-[#F9FAFB] text-[#4D4D4D] placeholder-[#9CA3AF] border border-slate-200 rounded-full focus:outline-none focus:border-[#1877F2] transition-colors"
           />
           <Search className="w-4 h-4 text-[#4D4D4D] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -52,7 +52,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
           <select
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value as SortOption)}
-            className="w-full appearance-none pl-4 pr-8 py-2 text-[12.5px] bg-[#F9FAFB] text-[#4D4D4D] font-medium border border-[#9CA3AF] rounded-full focus:outline-none focus:border-[#1877F2] transition-colors cursor-pointer"
+            className="w-full appearance-none pl-4 pr-8 py-2 text-[12.5px] bg-[#F9FAFB] text-[#4D4D4D] font-medium border border-slate-200 rounded-full focus:outline-none focus:border-[#1877F2] transition-colors cursor-pointer"
           >
             <option value="newest">Sort By: Date (Newest)</option>
             <option value="oldest">Sort By: Date (Oldest)</option>
@@ -77,7 +77,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
       </div>
 
       {/* Bottom Row: View Tabs + Timeframe Filters + Grouping Selector */}
-      <div className="w-full bg-[#F9FAFB] p-2 rounded-full border border-[#9CA3AF]/40 overflow-x-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 scrollbar-thin">
+      <div className="w-full bg-[#F9FAFB] p-2 rounded-full border border-slate-200/40 overflow-x-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 scrollbar-thin">
         {/* Primary View Tabs */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
@@ -86,7 +86,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
             className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
               activeTab === 'all_report'
                 ? 'bg-[#1877F2] text-white shadow-xs'
-                : 'bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-100'
+                : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-100'
             }`}
           >
             All Report
@@ -97,7 +97,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
             className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
               activeTab === 'this_month'
                 ? 'bg-[#1877F2] text-white shadow-xs'
-                : 'bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-100'
+                : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-100'
             }`}
           >
             This Month Expense
@@ -108,7 +108,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
             className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
               activeTab === 'summary'
                 ? 'bg-[#1877F2] text-white shadow-xs'
-                : 'bg-white text-[#4D4D4D] border border-[#9CA3AF] hover:bg-gray-100'
+                : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-100'
             }`}
           >
             Summary
@@ -122,7 +122,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
             <select
               value={timeframe}
               onChange={(e) => onTimeframeChange(e.target.value as TimeframeFilter)}
-              className="appearance-none pl-3 pr-7 py-1 text-[11.5px] bg-white text-[#4D4D4D] font-medium border border-[#9CA3AF] rounded-full focus:outline-none focus:border-[#1877F2] cursor-pointer"
+              className="appearance-none pl-3 pr-7 py-1 text-[11.5px] bg-white text-[#4D4D4D] font-medium border border-slate-200 rounded-full focus:outline-none focus:border-[#1877F2] cursor-pointer"
             >
               <option value="today">Today</option>
               <option value="this_week">This Week</option>
@@ -137,7 +137,7 @@ export const FinancialFilterBar: React.FC<FinancialFilterBarProps> = ({
           </div>
 
           {/* Grouping Mode (Day, Month, Year) */}
-          <div className="flex items-center bg-white border border-[#9CA3AF] rounded-full p-0.5 text-[11px] font-medium">
+          <div className="flex items-center bg-white border border-slate-200 rounded-full p-0.5 text-[11px] font-medium">
             <button
               type="button"
               onClick={() => onGroupingChange('day')}

@@ -1,4 +1,4 @@
-// admin/src/components/reviews/ReviewTableHeader.tsx
+﻿// admin/src/components/reviews/ReviewTableHeader.tsx
 'use client';
 
 import React from 'react';
@@ -24,7 +24,7 @@ export const ReviewTableHeader: React.FC<ReviewTableHeaderProps> = ({
             checked={allSelected}
             onChange={onSelectAll}
             disabled={!hasItems}
-            className="w-4 h-4 rounded border-gray-300 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
+            className="w-4 h-4 rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
           />
         )}
         <span>SN | Img</span>

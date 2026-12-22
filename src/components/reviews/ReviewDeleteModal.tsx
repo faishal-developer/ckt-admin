@@ -1,4 +1,4 @@
-// admin/src/components/reviews/ReviewDeleteModal.tsx
+﻿// admin/src/components/reviews/ReviewDeleteModal.tsx
 'use client';
 
 import React from 'react';
@@ -24,7 +24,7 @@ export const ReviewDeleteModal: React.FC<ReviewDeleteModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-[460px] bg-white rounded-lg border border-gray-300 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div className="w-full max-w-[460px] bg-white rounded-lg border border-slate-200 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         <div className="p-6 text-center space-y-4">
           <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
             <AlertTriangle className="w-6 h-6" />
@@ -65,7 +65,7 @@ export const ReviewDeleteModal: React.FC<ReviewDeleteModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              className="px-5 py-2 rounded-full border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+              className="px-5 py-2 rounded-full border border-slate-200 text-xs font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
             >
               Cancel
             </button>

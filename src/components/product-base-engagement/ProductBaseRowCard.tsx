@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Check, ChevronRight, Pencil, CheckCircle2, X } from "lucide-react";
@@ -131,21 +131,21 @@ export const ProductBaseRowCard: React.FC<ProductBaseRowCardProps> = ({
                   type="number"
                   value={editPrice}
                   onChange={(e) => setEditPrice(e.target.value)}
-                  className="w-12 h-[20px] bg-white rounded px-1 text-[11px] font-bold text-[#585858] border border-[#9CA3AF]"
+                  className="w-12 h-[20px] bg-white rounded px-1 text-[11px] font-bold text-[#585858] border border-slate-200"
                   title="Current Price"
                 />
                 <input
                   type="number"
                   value={editOriginalPrice}
                   onChange={(e) => setEditOriginalPrice(e.target.value)}
-                  className="w-12 h-[20px] bg-white rounded px-1 text-[11px] text-[#BFBFBF] border border-[#9CA3AF]"
+                  className="w-12 h-[20px] bg-white rounded px-1 text-[11px] text-[#BFBFBF] border border-slate-200"
                   title="Original Price"
                 />
                 <input
                   type="number"
                   value={editActiveStock}
                   onChange={(e) => setEditActiveStock(e.target.value)}
-                  className="w-10 h-[20px] bg-white rounded px-1 text-[11px] font-bold text-[#0059FF] border border-[#9CA3AF]"
+                  className="w-10 h-[20px] bg-white rounded px-1 text-[11px] font-bold text-[#0059FF] border border-slate-200"
                   title="Active Stock"
                 />
                 <span className="text-[10px] text-[#BFBFBF]">&gt;</span>
@@ -153,7 +153,7 @@ export const ProductBaseRowCard: React.FC<ProductBaseRowCardProps> = ({
                   type="number"
                   value={editSecondaryStock}
                   onChange={(e) => setEditSecondaryStock(e.target.value)}
-                  className="w-10 h-[20px] bg-white rounded px-1 text-[11px] font-bold text-[#BFBFBF] border border-[#9CA3AF]"
+                  className="w-10 h-[20px] bg-white rounded px-1 text-[11px] font-bold text-[#BFBFBF] border border-slate-200"
                   title="Secondary Stock"
                 />
                 <button

@@ -58,9 +58,9 @@ export function buildMatrixColumns(
       key = year;
       label = year;
     } else {
-      // Month
+      // Month: show clean month heading (e.g., "December", "November", "October")
       key = `${year}-${parts[1]}`;
-      label = `${monthName} ${year}`;
+      label = monthName;
     }
 
     if (!groupsMap.has(key)) {

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { MoreVertical, Pencil, Share2 } from "lucide-react";
@@ -54,7 +54,7 @@ export const PaymentWalletTable: React.FC<PaymentWalletTableProps> = ({
     <div className="w-full overflow-x-auto no-scrollbar">
       <div className="min-w-[1000px] flex flex-col gap-1">
         {/* Table Header */}
-        <div className="h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[5px] px-3 grid grid-cols-[44px_60px_280px_80px_1fr_105px_130px] items-center text-xs font-bold text-[#4D4D4D]">
+        <div className="h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[5px] px-3 grid grid-cols-[44px_60px_280px_80px_1fr_105px_130px] items-center text-xs font-bold text-[#4D4D4D]">
           <div className="flex items-center justify-center">
             <input
               type="checkbox"
@@ -151,7 +151,7 @@ export const PaymentWalletTable: React.FC<PaymentWalletTableProps> = ({
 
                 {/* Logo */}
                 <div className="flex items-center justify-center">
-                  <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-[#4D4D4D] overflow-hidden flex items-center justify-center">
+                  <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F2F2F2] border border-slate-300 overflow-hidden flex items-center justify-center">
                     {acc.logoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={acc.logoUrl} alt={acc.name} className="w-full h-full object-contain" />
@@ -188,7 +188,7 @@ export const PaymentWalletTable: React.FC<PaymentWalletTableProps> = ({
                   <button
                     type="button"
                     onClick={() => onToggleStatus(acc)}
-                    className="relative w-[75px] h-[30px] rounded-full bg-white border border-[#4D4D4D] flex items-center px-1 cursor-pointer"
+                    className="relative w-[75px] h-[30px] rounded-full bg-white border border-slate-300 flex items-center px-1 cursor-pointer"
                   >
                     <span
                       className={`w-[22px] h-[22px] rounded-full transition-transform ${
@@ -226,7 +226,7 @@ export const PaymentWalletTable: React.FC<PaymentWalletTableProps> = ({
                   </button>
 
                   {openMenuId === acc.id && (
-                    <div className="absolute right-0 top-[34px] z-30 w-48 bg-white border border-[#9CA3AF] rounded-[5px] shadow-lg overflow-hidden text-xs">
+                    <div className="absolute right-0 top-[34px] z-30 w-48 bg-white border border-slate-200 rounded-[5px] shadow-lg overflow-hidden text-xs">
                       <button
                         type="button"
                         onClick={() => {

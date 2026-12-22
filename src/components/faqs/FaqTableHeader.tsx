@@ -1,4 +1,4 @@
-// admin/src/components/faqs/FaqTableHeader.tsx
+﻿// admin/src/components/faqs/FaqTableHeader.tsx
 'use client';
 
 import React from 'react';
@@ -13,7 +13,7 @@ export const FaqTableHeader: React.FC<FaqTableHeaderProps> = ({
   onToggleSelectAll,
 }) => {
   return (
-    <div className="w-full min-w-[1080px] h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[2px] px-3.5 flex items-center text-xs font-bold text-[#4D4D4D]">
+    <div className="w-full min-w-[1080px] h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-3.5 flex items-center text-xs font-bold text-[#4D4D4D]">
       {/* Col 1: Selection & Serial & Img (~190px) */}
       <div className="w-[190px] shrink-0 flex items-center gap-3">
         <input
@@ -21,7 +21,7 @@ export const FaqTableHeader: React.FC<FaqTableHeaderProps> = ({
           checked={isAllSelected}
           onChange={onToggleSelectAll}
           aria-label="Select all questions"
-          className="w-[24.5px] h-[25.7px] rounded-[5px] border-[0.5px] border-[#4D4D4D] accent-[#1877F2] cursor-pointer bg-white"
+          className="w-[24.5px] h-[25.7px] rounded-[5px] border border-slate-200 accent-[#1877F2] cursor-pointer bg-white"
         />
         <span className="w-5 text-center">SN</span>
         <span className="pl-4">Img</span>

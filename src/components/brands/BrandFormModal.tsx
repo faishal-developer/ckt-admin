@@ -1,10 +1,11 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { X, Plus, Loader2 } from 'lucide-react';
 import { BrandItem, BrandFormData, BrandFormErrors } from './types';
 import { BrandGeneralInfoCard } from './BrandGeneralInfoCard';
 import { BrandMediaCard } from './BrandMediaCard';
+import { BrandAdminService } from '@/services/brandAdminService';
 
 interface BrandFormModalProps {
   isOpen: boolean;
@@ -62,22 +63,10 @@ const BrandFormModalDialog: React.FC<BrandFormModalDialogProps> = ({
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
-    let isMounted = true;
     if (!brandToEdit) {
-      fetch('/api/admin/brands/next-id')
-        .then((res) => res.json())
-        .then((data) => {
-          if (isMounted && data.nextId) {
-            setNextDisplayId(data.nextId);
-          }
-        })
-        .catch(() => {
-          if (isMounted) setNextDisplayId('#BRD-007');
-        });
+      const { nextId } = BrandAdminService.getNextBrandCode();
+      setNextDisplayId(nextId);
     }
-    return () => {
-      isMounted = false;
-    };
   }, [brandToEdit]);
 
   const handleFieldChange = <K extends keyof BrandFormData>(
@@ -107,23 +96,11 @@ const BrandFormModalDialog: React.FC<BrandFormModalDialogProps> = ({
 
     setIsSubmitting(true);
     try {
-      const url = isEditMode
-        ? `/api/admin/brands/${brandToEdit!.id}`
-        : '/api/admin/brands';
-      const method = isEditMode ? 'PATCH' : 'POST';
+      const savedBrand = isEditMode
+        ? BrandAdminService.updateBrand(brandToEdit!.id, formData)
+        : BrandAdminService.createBrand(formData);
 
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-      if (!res.ok || (!data.success && !data.brand)) {
-        throw new Error(data.message || 'Operation failed');
-      }
-
-      onSuccess(data.brand);
+      onSuccess(savedBrand);
       onClose();
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'An error occurred.');
@@ -149,7 +126,7 @@ const BrandFormModalDialog: React.FC<BrandFormModalDialogProps> = ({
         <div className="relative pt-2 pb-4">
           {/* Top-Left ID Pill */}
           <div className="sm:absolute sm:left-0 sm:top-2 mb-3 sm:mb-0 flex items-center">
-            <div className="w-[149.5px] h-[29.5px] rounded-full bg-white border-[0.5px] border-[#9CA3AF] text-[#9CA3AF] text-xs font-medium flex items-center justify-center select-none shadow-2xs">
+            <div className="w-[149.5px] h-[29.5px] rounded-full bg-white border border-slate-200 text-[#9CA3AF] text-xs font-medium flex items-center justify-center select-none shadow-2xs">
               Generated ID: {nextDisplayId}
             </div>
           </div>
@@ -173,7 +150,7 @@ const BrandFormModalDialog: React.FC<BrandFormModalDialogProps> = ({
               <button
                 type="button"
                 onClick={() => handleFieldChange('isActive', !formData.isActive)}
-                className={`w-[99px] h-[39px] rounded-full bg-white border border-[#9CA3AF] p-1 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
+                className={`w-[99px] h-[39px] rounded-full bg-white border border-slate-200 p-1 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
                   formData.isActive ? 'justify-end' : 'justify-start'
                 }`}
               >
@@ -198,7 +175,7 @@ const BrandFormModalDialog: React.FC<BrandFormModalDialogProps> = ({
               <button
                 type="button"
                 onClick={() => handleFieldChange('frontView', !formData.frontView)}
-                className={`w-[99px] h-[39px] rounded-full bg-white border border-[#9CA3AF] p-1 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
+                className={`w-[99px] h-[39px] rounded-full bg-white border border-slate-200 p-1 flex items-center transition-all duration-200 relative select-none cursor-pointer ${
                   formData.frontView ? 'justify-end' : 'justify-start'
                 }`}
               >

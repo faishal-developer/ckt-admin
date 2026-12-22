@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { BundleDiscountType, OutOfStockBehavior, ProjectGeneralSettings } from "./types";
@@ -14,7 +14,7 @@ interface GeneralSettingsCardsProps {
 }
 
 const inputCls =
-  "w-full h-[49px] px-3.5 rounded-[5px] bg-white border border-[#9CA3AF] text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]";
+  "w-full h-[49px] px-3.5 rounded-[5px] bg-white border border-slate-200 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]";
 
 export const GeneralSettingsCards: React.FC<GeneralSettingsCardsProps> = ({
   projectName,
@@ -25,7 +25,7 @@ export const GeneralSettingsCards: React.FC<GeneralSettingsCardsProps> = ({
   return (
     <div className="flex flex-col gap-5">
       {/* Card 1 — Identity, Storefront Copy & SEO */}
-      <div className="bg-[#F9FAFB] border border-[#9CA3AF] rounded-[10px] p-5 flex flex-col gap-4">
+      <div className="bg-[#F9FAFB] border border-slate-200 rounded-[10px] p-5 flex flex-col gap-4">
         <div className="grid grid-cols-1 md:grid-cols-[230px_1fr] gap-2 md:gap-4 items-start">
           <label className="text-sm font-semibold text-[#4D4D4D] pt-3">
             Store / Project Name <span className="text-[#FF3300]">*</span>
@@ -74,7 +74,7 @@ export const GeneralSettingsCards: React.FC<GeneralSettingsCardsProps> = ({
               rows={2}
               value={settings.description}
               onChange={(e) => onUpdateField("description", e.target.value)}
-              className="w-full min-h-[49px] p-3 rounded-[5px] bg-white border border-[#9CA3AF] text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+              className="w-full min-h-[49px] p-3 rounded-[5px] bg-white border border-slate-200 text-sm text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
             />
             <input
               type="text"
@@ -109,7 +109,7 @@ export const GeneralSettingsCards: React.FC<GeneralSettingsCardsProps> = ({
       </div>
 
       {/* Card 2 — Regional, Currency & Localization Settings */}
-      <div className="bg-[#F9FAFB] border border-[#9CA3AF] rounded-[10px] p-5 flex flex-col gap-4">
+      <div className="bg-[#F9FAFB] border border-slate-200 rounded-[10px] p-5 flex flex-col gap-4">
         {[
           { label: "Country", key: "country" as const, placeholder: "Bangladesh" },
           { label: "Currency (default/taka)", key: "currency" as const, placeholder: "BDT (৳)" },
@@ -134,7 +134,7 @@ export const GeneralSettingsCards: React.FC<GeneralSettingsCardsProps> = ({
       </div>
 
       {/* Card 3 — Contact, Location & Builder Rules */}
-      <div className="bg-[#F9FAFB] border border-[#9CA3AF] rounded-[10px] p-5 flex flex-col gap-4">
+      <div className="bg-[#F9FAFB] border border-slate-200 rounded-[10px] p-5 flex flex-col gap-4">
         {[
           { label: "Store / Support Email", key: "storeEmail" as const },
           { label: "Store / Support Phone", key: "storePhone" as const },
@@ -203,7 +203,7 @@ export const GeneralSettingsCards: React.FC<GeneralSettingsCardsProps> = ({
               <option value="SHOW_DISABLED">Show Out-of-Stock (Disabled)</option>
               <option value="HIDE">Auto-Hide Out-of-Stock</option>
             </select>
-            <label className="h-[49px] px-3.5 rounded-[5px] bg-white border border-[#9CA3AF] flex items-center justify-between text-xs font-semibold text-[#4D4D4D] cursor-pointer">
+            <label className="h-[49px] px-3.5 rounded-[5px] bg-white border border-slate-200 flex items-center justify-between text-xs font-semibold text-[#4D4D4D] cursor-pointer">
               <span>Allow Custom Build Quote</span>
               <input
                 type="checkbox"

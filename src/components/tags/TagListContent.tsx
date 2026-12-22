@@ -15,6 +15,7 @@ import {
   TagPaginationMeta,
 } from './types';
 import { INITIAL_MOCK_TAGS } from './mockTags';
+import { TagAdminService } from '@/services/tagAdminService';
 
 export const TagListContent: React.FC = () => {
   const [tags, setTags] = useState<TagItem[]>(INITIAL_MOCK_TAGS);
@@ -43,34 +44,16 @@ export const TagListContent: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    let isMounted = true;
-    async function loadTags() {
-      try {
-        const params = new URLSearchParams();
-        params.set('page', String(paginationMeta.page));
-        params.set('limit', String(paginationMeta.limit));
-        if (searchQuery.trim()) params.set('search', searchQuery.trim());
-        if (selectedCategoryId) params.set('categoryId', selectedCategoryId);
-        if (statusFilter !== 'all') params.set('status', statusFilter);
-        if (sortBy) params.set('sortBy', sortBy);
-
-        const res = await fetch(`/api/admin/tags?${params.toString()}`);
-        if (res.ok) {
-          const json = await res.json();
-          if (isMounted && json.data) {
-            setTags(json.data);
-            setPaginationMeta(json.meta);
-          }
-        }
-      } catch (err) {
-        console.warn('Failed to fetch tags:', err);
-      }
-    }
-
-    loadTags();
-    return () => {
-      isMounted = false;
-    };
+    const result = TagAdminService.getTags({
+      page: paginationMeta.page,
+      limit: paginationMeta.limit,
+      search: searchQuery.trim() || undefined,
+      categoryId: selectedCategoryId || undefined,
+      status: statusFilter,
+      sortBy,
+    });
+    setTags(result.data);
+    setPaginationMeta(result.meta);
   }, [
     paginationMeta.page,
     paginationMeta.limit,
@@ -127,24 +110,16 @@ export const TagListContent: React.FC = () => {
       current.map((t) => (t.id === id ? { ...t, isActive: !t.isActive } : t))
     );
 
-    try {
-      const res = await fetch(`/api/admin/tags/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ field: 'isActive' }),
-      });
-      if (!res.ok) {
-        setTags(prevTags);
-      }
-    } catch {
+    const updated = TagAdminService.toggleTagStatus(id, 'isActive');
+    if (!updated) {
       setTags(prevTags);
     }
   };
 
   // Delete confirm handler
   const handleDeleteConfirm = async (id: string) => {
-    const res = await fetch(`/api/admin/tags/${id}`, { method: 'DELETE' });
-    if (res.ok) {
+    const deleted = TagAdminService.deleteTag(id);
+    if (deleted) {
       setTags((prev) => prev.filter((t) => t.id !== id));
       setSelectedIds((prev) => {
         const next = new Set(prev);

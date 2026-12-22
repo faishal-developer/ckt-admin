@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { Cpu, Plus } from "lucide-react";
@@ -30,7 +30,7 @@ export const ComponentSlotPills: React.FC<ComponentSlotPillsProps> = ({
             className={`w-[200px] h-[40px] rounded-full pl-1 pr-3 flex items-center gap-2 transition-all cursor-pointer ${
               isActive
                 ? "bg-[#1877F2] text-white shadow-sm"
-                : "bg-white border border-[#9CA3AF] text-[#4D4D4D] hover:border-[#1877F2]"
+                : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2]"
             }`}
           >
             <span className="w-[35px] h-[35px] shrink-0 rounded-full bg-[#AFD8F0] overflow-hidden flex items-center justify-center">

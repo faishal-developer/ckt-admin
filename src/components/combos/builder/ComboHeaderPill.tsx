@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { RotateCcw } from "lucide-react";
@@ -15,7 +15,7 @@ export const ComboHeaderPill: React.FC<ComboHeaderPillProps> = ({
   onResetToNew,
 }) => {
   return (
-    <div className="w-full max-w-[600px] mx-auto min-h-[50px] rounded-full bg-slate-200 border border-gray-400 flex items-center justify-between px-4 sm:px-6 shadow-2xs">
+    <div className="w-full max-w-[600px] mx-auto min-h-[50px] rounded-full bg-slate-200 border border-slate-300 flex items-center justify-between px-4 sm:px-6 shadow-2xs">
       <div className="flex items-center gap-2.5 min-w-0">
         <h1 className="text-[#4D4D4D] font-bold text-base sm:text-lg tracking-tight shrink-0">
           New Combo / Edit Combo
@@ -35,7 +35,7 @@ export const ComboHeaderPill: React.FC<ComboHeaderPillProps> = ({
         <button
           type="button"
           onClick={onResetToNew}
-          className="text-xs font-semibold text-[#1877F2] hover:text-[#1664d9] flex items-center gap-1 shrink-0 transition-colors cursor-pointer bg-white/70 hover:bg-white px-2.5 py-1 rounded-full border border-gray-300"
+          className="text-xs font-semibold text-[#1877F2] hover:text-[#1664d9] flex items-center gap-1 shrink-0 transition-colors cursor-pointer bg-white/70 hover:bg-white px-2.5 py-1 rounded-full border border-slate-200"
           title="Reset to New Combo"
         >
           <RotateCcw className="w-3 h-3" />

@@ -32,7 +32,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ children }) => {
         <TopBar onMobileMenuToggle={() => setIsMobileOpen(true)} />
 
         {/* Dynamic Workspace Canvas */}
-        <main className="flex-1 min-w-0 p-2 sm:p-4 lg:p-6 max-w-[1600px] w-full mx-auto overflow-x-hidden">
+        <main className="flex-1 min-w-0 px-2 pt-2 pb-4 sm:px-4 sm:pt-3 sm:pb-5 lg:px-6 lg:pt-3 lg:pb-6 max-w-[1600px] w-full mx-auto overflow-x-hidden">
           {children}
         </main>
       </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
@@ -22,7 +22,7 @@ export const ProductTableHeader: React.FC<ProductTableHeaderProps> = ({
   }, [isIndeterminate]);
 
   return (
-    <div className="w-full min-w-[1340px] h-[42px] bg-[#F9FAFB] border border-[#9CA3AF] rounded-[2px] px-[9px] flex items-center select-none">
+    <div className="w-full min-w-[1340px] h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-[9px] flex items-center select-none">
       <div className="w-full grid grid-cols-[48px_75px_95px_minmax(300px,1fr)_250px_80px_80px_100px_110px_80px_120px] gap-2 items-center text-[12px] font-bold text-[#4D4D4D]">
         {/* 1. Checkbox */}
         <div className="flex items-center justify-center">
@@ -31,7 +31,7 @@ export const ProductTableHeader: React.FC<ProductTableHeaderProps> = ({
             type="checkbox"
             checked={isAllSelected}
             onChange={onToggleSelectAll}
-            className="w-4 h-4 rounded border-[#9CA3AF] text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
+            className="w-4 h-4 rounded border-slate-200 text-[#1877F2] focus:ring-[#1877F2] cursor-pointer"
             aria-label="Select all products"
           />
         </div>

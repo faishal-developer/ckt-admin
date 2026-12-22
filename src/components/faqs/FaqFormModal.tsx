@@ -1,4 +1,4 @@
-// admin/src/components/faqs/FaqFormModal.tsx
+﻿// admin/src/components/faqs/FaqFormModal.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -158,7 +158,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
                   placeholder="Filter product by name, #code, or SKU..."
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
-                  className="w-full h-8.5 pl-8 pr-3 text-xs rounded border border-gray-300 focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+                  className="w-full h-8.5 pl-8 pr-3 text-xs rounded border border-slate-200 focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
                 />
                 <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
               </div>
@@ -166,7 +166,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
               <select
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
-                className="h-8.5 px-3 text-xs rounded border border-gray-300 bg-white font-medium focus:outline-none focus:ring-1 focus:ring-[#1877F2] max-w-[240px] truncate cursor-pointer"
+                className="h-8.5 px-3 text-xs rounded border border-slate-200 bg-white font-medium focus:outline-none focus:ring-1 focus:ring-[#1877F2] max-w-[240px] truncate cursor-pointer"
               >
                 <option value="">General Store FAQ (No Product)</option>
                 {filteredProducts.map((p) => (
@@ -227,7 +227,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
                 onChange={(e) => setAskerName(e.target.value)}
                 placeholder="e.g. Abdul Kudus, Social Media Customer"
                 className={`w-full h-9 px-3 text-xs rounded border bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                  errors.askerName ? 'border-red-500' : 'border-gray-300'
+                  errors.askerName ? 'border-red-500' : 'border-slate-200'
                 }`}
               />
               {errors.askerName && (
@@ -242,7 +242,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
               <select
                 value={source}
                 onChange={(e) => setSource(e.target.value as FaqSource)}
-                className="w-full h-9 px-3 text-xs rounded border border-gray-300 bg-white font-medium focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer"
+                className="w-full h-9 px-3 text-xs rounded border border-slate-200 bg-white font-medium focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer"
               >
                 <option value="ADMIN">Admin Direct Entry</option>
                 <option value="WEBSITE">Website Form / Storefront</option>
@@ -264,7 +264,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Type the customer's question here..."
               className={`w-full p-2.5 text-xs rounded border bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2] ${
-                errors.question ? 'border-red-500' : 'border-gray-300'
+                errors.question ? 'border-red-500' : 'border-slate-200'
               }`}
             />
             {errors.question && (
@@ -287,7 +287,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
               value={answer}
               onChange={(e) => handleAnswerChange(e.target.value)}
               placeholder="Write the official technical answer or support reply here..."
-              className="w-full p-2.5 text-xs rounded border border-gray-300 bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
+              className="w-full p-2.5 text-xs rounded border border-slate-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#1877F2]"
             />
           </div>
 
@@ -299,7 +299,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as FaqStatus)}
-              className="w-full h-9 px-3 text-xs rounded border border-gray-300 bg-white font-semibold text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer"
+              className="w-full h-9 px-3 text-xs rounded border border-slate-200 bg-white font-semibold text-[#4D4D4D] focus:outline-none focus:ring-1 focus:ring-[#1877F2] cursor-pointer"
             >
               <option value="ANSWERED">Answered (Published to Storefront)</option>
               <option value="APPROVED">Approved (Visible on Storefront)</option>
@@ -315,7 +315,7 @@ export const FaqFormModal: React.FC<FaqFormModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2 text-xs font-semibold rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+              className="px-5 py-2 text-xs font-semibold rounded-md border border-slate-200 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
             >
               Cancel
             </button>

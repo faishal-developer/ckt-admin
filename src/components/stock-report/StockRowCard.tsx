@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Check, Pencil, CheckCircle2, X } from "lucide-react";
@@ -169,7 +169,7 @@ export const StockRowCard: React.FC<StockRowCardProps> = ({
                 type="number"
                 value={tempOriginalPrice}
                 onChange={(e) => setTempOriginalPrice(e.target.value)}
-                className="w-12 h-6 border border-[#9CA3AF] rounded px-1 text-xs text-[#BFBFBF]"
+                className="w-12 h-6 border border-slate-200 rounded px-1 text-xs text-[#BFBFBF]"
                 title="Original Price"
               />
               <button
