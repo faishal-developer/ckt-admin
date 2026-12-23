@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { EngagementSummaryMetrics } from "./types";
@@ -9,7 +9,7 @@ interface EngagementSummaryBarProps {
 
 export const EngagementSummaryBar: React.FC<EngagementSummaryBarProps> = ({ metrics }) => {
   return (
-    <div className="w-full max-w-[1080px] mt-[50px] h-[90px] bg-[#F9FAFB] rounded-[5px] shadow-[0_0_1px_rgba(0,0,0,0.2)] px-5 py-2.5 flex flex-col justify-between">
+    <div className="w-full mt-[50px] h-[90px] bg-[#F9FAFB] rounded-[5px] shadow-[0_0_1px_rgba(0,0,0,0.2)] px-5 py-2.5 flex flex-col justify-between">
       {/* Top Labels Row */}
       <div className="grid grid-cols-5 items-center text-[12px] text-[#4D4D4D] px-4">
         <div className="text-left font-medium">Total View / Full View</div>

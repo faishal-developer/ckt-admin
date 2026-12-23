@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { PackageSummaryTotals } from "./types";
@@ -15,7 +15,7 @@ export const PackageDiscountSummaryFooter: React.FC<PackageDiscountSummaryFooter
   selectedCount = 0,
 }) => {
   return (
-    <footer className="w-full max-w-[1080px] mx-auto min-h-[90px] rounded-[5px] bg-[#F9FAFB] shadow-[0_0_1px_rgba(0,0,0,0.2)] px-[20px] py-[14px] mt-[32px] border border-[#E2E8F0]/50 flex flex-col justify-between">
+    <footer className="w-full mx-auto min-h-[90px] rounded-[5px] bg-[#F9FAFB] shadow-[0_0_1px_rgba(0,0,0,0.2)] px-[20px] py-[14px] mt-[32px] border border-[#E2E8F0]/50 flex flex-col justify-between">
       {isSelectionActive && (
         <div className="text-[11px] text-[#1877F2] font-semibold mb-1 text-center">
           Calculated for {selectedCount} selected package{selectedCount > 1 ? "s" : ""}:

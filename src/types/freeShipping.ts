@@ -47,6 +47,10 @@ export interface ChartDataPoint {
   discountValue: number; // in thousands e.g. 35 for 35K
   rawOrderValue: number; // e.g. 150000
   rawDiscountValue: number; // e.g. 35000
+  freeShipCount: number;
+  orderCount: number;
+  freeShipUserCount: number;
+  freeShipProductSoldCount: number;
 }
 
 export interface FreeShippingSummaryMetrics {

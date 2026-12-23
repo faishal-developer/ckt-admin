@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
@@ -10,13 +10,13 @@ interface LoyaltyHeroBannerProps {
 
 export const LoyaltyHeroBanner: React.FC<LoyaltyHeroBannerProps> = ({ cards }) => {
   return (
-    <div className="w-full rounded-[10px] px-4 sm:px-6 py-3.5 bg-gradient-to-r from-[#1877F2] via-[#5052FA] to-[#822DFF] text-white shadow-sm">
+    <div className="w-full rounded-[10px] px-4 sm:px-5 py-2.5 bg-gradient-to-r from-[#1877F2] via-[#5052FA] to-[#822DFF] text-white shadow-sm">
       {/* Title & Subtitle Header */}
-      <div className="relative text-center mb-2.5">
+      <div className="relative text-center mb-2">
         <h1 className="text-[20px] font-bold text-white tracking-tight">
           Loyalty Program &amp; Discounts
         </h1>
-        <p className="text-[13px] text-[#CCFFFF] font-normal mt-1">
+        <p className="text-[13px] text-[#CCFFFF] font-normal mt-0">
           Track and manage customer rewards.
         </p>
 
@@ -28,7 +28,7 @@ export const LoyaltyHeroBanner: React.FC<LoyaltyHeroBannerProps> = ({ cards }) =
       </div>
 
       {/* 8 KPI Cards Grid: 2 rows x 4 columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {cards.map((card) => {
           const isPositive = card.trendPositive;
           const arrowColor = card.arrowColor || (isPositive ? '#25D366' : '#FF3300');
@@ -37,16 +37,16 @@ export const LoyaltyHeroBanner: React.FC<LoyaltyHeroBannerProps> = ({ cards }) =
           return (
             <div
               key={card.id}
-              className="bg-white rounded-[8px] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-[#E2E8F0]/40 flex flex-col justify-between"
+              className="bg-white rounded-[8px] px-3 py-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-[#E2E8F0]/40 flex flex-col justify-between"
             >
               {/* Top row: Label */}
-              <div className="text-[12px] font-medium text-[#777777] truncate">
+              <div className="text-[12px] font-medium text-[#777777] truncate leading-tight">
                 {card.label}
               </div>
 
               {/* Middle row: Big Value + Trend badge */}
-              <div className="flex items-baseline justify-between mt-2">
-                <span className="text-[24px] font-bold text-[#1877F2] tracking-tight">
+              <div className="flex items-baseline justify-between mt-0.5 leading-none">
+                <span className="text-[24px] font-bold text-[#1877F2] tracking-tight leading-tight">
                   {card.value}
                 </span>
 
@@ -64,7 +64,7 @@ export const LoyaltyHeroBanner: React.FC<LoyaltyHeroBannerProps> = ({ cards }) =
               </div>
 
               {/* Bottom row: Comparison Context */}
-              <div className="text-[11px] text-[#808080] mt-1.5 flex items-center justify-between">
+              <div className="text-[11px] text-[#808080] mt-0.5 leading-tight flex items-center justify-between">
                 <span>Prev: {card.comparisonCount}</span>
                 <span className="text-[10px] text-[#BFBFBF]">Last Period</span>
               </div>

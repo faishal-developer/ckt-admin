@@ -15,7 +15,7 @@ export const CouponBarGraph: React.FC<CouponBarGraphProps> = ({ bars }) => {
   const displayBars = bars.slice(0, 5);
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto mt-[69px]">
+    <div className="w-full mx-auto mt-[69px]">
       <div
         className="w-full h-[367px] rounded-[4px] bg-[#F8FAFC] shadow-[0px_1px_1px_rgba(0,0,0,0.25)] p-[4px] relative flex items-end justify-between overflow-visible"
         role="region"

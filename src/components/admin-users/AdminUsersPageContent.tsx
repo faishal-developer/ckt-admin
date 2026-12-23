@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -241,7 +241,7 @@ export const AdminUsersPageContent: React.FC = () => {
       )}
 
       {/* Top Action Bar Card (Figma: 1080 × 60) */}
-      <div className="w-full max-w-[1080px] min-h-[60px] bg-white rounded-[5px] shadow-[0_1px_4px_rgba(0,0,0,0.08)] border border-[#E2E8F0] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="w-full min-h-[60px] bg-white rounded-[5px] shadow-[0_1px_4px_rgba(0,0,0,0.08)] border border-[#E2E8F0] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[20px] sm:text-[24px] font-bold text-[#1877F2] tracking-tight">
           User Control
         </h1>
@@ -268,7 +268,7 @@ export const AdminUsersPageContent: React.FC = () => {
 
       {/* Table Wrapper */}
       <div className="w-full overflow-x-auto pb-2">
-        <div className="min-w-[1020px] space-y-4">
+        <div className="min-w-[1020px] divide-y divide-slate-200 border border-slate-200 rounded-[5px] overflow-hidden bg-white">
           {/* Table Header Strip (Figma: h-[42px], bg-[#F9FAFB], border-slate-200) */}
           <div className="h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-6 grid grid-cols-[minmax(380px,1.5fr)_minmax(240px,1fr)_220px_140px] items-center gap-4 text-[13px] font-semibold text-[#4D4D4D]">
             <span className="pl-20">Name (Mail + Mobile + Location)</span>
@@ -328,7 +328,7 @@ export const AdminUsersPageContent: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2 text-[12px] text-[#94A3B8] min-w-0">
-                      <span className="w-[24px] h-[24px] rounded-full border border-[#777777]/70 text-[#777777] flex items-center justify-center shrink-0">
+                      <span className="w-[24px] h-[24px] rounded-full border border-slate-300 text-[#777777] flex items-center justify-center shrink-0">
                         <MapPin className="w-3.5 h-3.5" />
                       </span>
                       <span className="truncate">{user.location}</span>

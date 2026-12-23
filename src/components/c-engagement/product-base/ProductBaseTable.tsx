@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import { Check, X, MessageSquare, Phone, Info } from "lucide-react";
@@ -30,10 +30,10 @@ export const ProductBaseTable: React.FC<ProductBaseTableProps> = ({
     !isAllSelected;
 
   return (
-    <div className="w-full max-w-[1340px] mt-[48px] overflow-x-auto">
-      <div className="min-w-[1200px]">
+    <div className="w-full mt-3 overflow-x-auto">
+      <div className="w-full min-w-[1200px] border border-slate-200 rounded-[5px] bg-white overflow-hidden divide-y divide-slate-200">
         {/* Table Header Bar */}
-        <div className="w-full h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-1 flex items-center mb-2">
+        <div className="w-full h-[42px] bg-[#F9FAFB] px-1 flex items-center">
           {/* 1. Checkbox Column */}
           <div className="w-[48px] shrink-0 flex items-center justify-center">
             <button
@@ -106,7 +106,7 @@ export const ProductBaseTable: React.FC<ProductBaseTableProps> = ({
         </div>
 
         {/* Product Row Cards Stack */}
-        <div className="space-y-1">
+        <div className="divide-y divide-slate-200">
           {items.map((item) => (
             <ProductBaseRow
               key={item.id}

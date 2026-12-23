@@ -114,7 +114,7 @@ export const FreeShippingPageContent: React.FC = () => {
 
   return (
     <div className="w-full min-h-screen bg-white">
-      <div className="max-w-[1080px] mx-auto w-full space-y-6 p-4 md:p-6">
+      <div className=" mx-auto w-full space-y-6 p-4 md:p-6">
         {/* Top Section: Free Shipping Analytics Hero Banner */}
         <FreeShippingHero cards={FREE_SHIPPING_KPIS} />
 

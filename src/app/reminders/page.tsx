@@ -11,7 +11,7 @@ export const metadata = {
 export default function RemindersPage() {
   return (
     <AdminShell>
-      <div className="w-full max-w-[1080px] mx-auto py-2">
+      <div className="w-full mx-auto py-2">
         <Suspense
           fallback={
             <div className="py-12 text-center text-sm text-[#64748B]">

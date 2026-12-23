@@ -14,7 +14,7 @@ export const CustomerTabBar: React.FC<CustomerTabBarProps> = ({
   onTabChange,
 }) => {
   return (
-    <div className="w-full mt-5 bg-white rounded-[5px] border border-[#4B5563] px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full mt-3 bg-white rounded-[5px] border border-slate-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
       {CUSTOMER_ANALYTICS_TABS.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
@@ -22,10 +22,10 @@ export const CustomerTabBar: React.FC<CustomerTabBarProps> = ({
             key={tab.id}
             type="button"
             onClick={() => onTabChange(tab.id)}
-            className={`h-[44px] min-w-[180px] rounded-full text-sm font-medium transition-all flex items-center justify-center shrink-0 cursor-pointer ${
+            className={`h-[34px] min-w-[180px] rounded-full text-sm font-medium transition-colors flex items-center justify-center shrink-0 cursor-pointer border ${
               isActive
-                ? "bg-[#1877F2] text-white border-[0.5px] border-[#4B5563] shadow-xs"
-                : "bg-white text-[#4B5563] border-[0.5px] border-[#4B5563] hover:bg-gray-50"
+                ? "bg-[#1877F2] text-white border-[#1877F2] shadow-xs"
+                : "bg-white text-[#4B5563] border-slate-200 hover:border-[#1877F2]/70 hover:text-[#1877F2] hover:bg-blue-50/40"
             }`}
           >
             {tab.label}

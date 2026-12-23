@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Plus, AlertCircle, Loader2 } from 'lucide-react';
 import { CreateFlashSaleHeader } from './CreateFlashSaleHeader';
 import { FlashSaleGeneralInfoCard } from './FlashSaleGeneralInfoCard';
 import { FlashSaleItemCard } from './FlashSaleItemCard';
 import { FlashSaleAdminService } from '@/services/flashSaleAdminService';
 import {
+  FlashSaleCampaign,
   FlashSaleFormData,
   FlashSaleFormErrors,
   FlashSaleItemForm,
@@ -17,7 +18,37 @@ interface CreateFlashSaleModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess?: (created: FlashSaleRecord) => void;
+  editingCampaign?: FlashSaleCampaign | null;
+  onUpdate?: (campaignId: string, updated: FlashSaleFormData) => void;
 }
+
+const parseCampaignDateTime = (dateStr: string, timeStr: string, fallbackIso: string): string => {
+  try {
+    const dateParts = dateStr.split('/').map((p) => parseInt(p, 10));
+    if (dateParts.length !== 3 || dateParts.some((n) => Number.isNaN(n))) {
+      return fallbackIso;
+    }
+    const [day, month, year] = dateParts;
+    let hours = 0;
+    let minutes = 0;
+    let seconds = 0;
+
+    const timeMatch = timeStr.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+    if (timeMatch) {
+      hours = parseInt(timeMatch[1], 10);
+      minutes = parseInt(timeMatch[2], 10);
+      seconds = timeMatch[3] ? parseInt(timeMatch[3], 10) : 0;
+      const meridiem = timeMatch[4]?.toUpperCase();
+      if (meridiem === 'PM' && hours < 12) hours += 12;
+      if (meridiem === 'AM' && hours === 12) hours = 0;
+    }
+
+    const parsed = new Date(year, month - 1, day, hours, minutes, seconds);
+    return Number.isNaN(parsed.getTime()) ? fallbackIso : parsed.toISOString();
+  } catch {
+    return fallbackIso;
+  }
+};
 
 const createDefaultItem = (index: number): FlashSaleItemForm => ({
   id: `item-${Date.now()}-${index}`,
@@ -44,15 +75,76 @@ const INITIAL_FORM: FlashSaleFormData = {
   items: [createDefaultItem(1)],
 };
 
+const buildFormFromCampaign = (campaign?: FlashSaleCampaign | null): FlashSaleFormData => {
+  if (!campaign) {
+    return {
+      ...INITIAL_FORM,
+      startDate: new Date().toISOString(),
+      endDate: new Date(Date.now() + 7 * 86400000).toISOString(),
+      items: [createDefaultItem(1)],
+    };
+  }
+  const fullName = [campaign.name, campaign.nameLine2]
+    .filter(Boolean)
+    .join(' ')
+    .trim();
+  const startIso = parseCampaignDateTime(
+    campaign.startDate,
+    campaign.startTime,
+    new Date().toISOString()
+  );
+  const endIso = parseCampaignDateTime(
+    campaign.endDate,
+    campaign.endTime,
+    new Date(Date.now() + 7 * 86400000).toISOString()
+  );
+  return {
+    name: fullName,
+    discountType:
+      campaign.discountVariant === 'pct-blue' || campaign.discountLabel.includes('%')
+        ? 'PERCENTAGE'
+        : 'FIXED_AMOUNT',
+    bannerText: campaign.nameLine2 || '',
+    bannerColor: campaign.discountVariant === 'flat-purple' ? '#9A3BF9' : '#1877F2',
+    bannerImageUrl: '',
+    isActive: campaign.status === 'Running' || campaign.status === 'Scheduled',
+    startDate: startIso,
+    endDate: endIso,
+    items: [
+      {
+        ...createDefaultItem(1),
+        targetType: campaign.discountScope === 'On Category' ? 'CATEGORY' : 'PRODUCT',
+        targetLabel: fullName,
+        flashPrice: campaign.discountValueNumber || '',
+        flashStock: campaign.totalStock || '',
+      },
+    ],
+  };
+};
+
 export const CreateFlashSaleModal: React.FC<CreateFlashSaleModalProps> = ({
   isOpen,
   onClose,
   onSuccess,
+  editingCampaign,
+  onUpdate,
 }) => {
-  const [formData, setFormData] = useState<FlashSaleFormData>(INITIAL_FORM);
+  const isEditMode = Boolean(editingCampaign);
+  const [formData, setFormData] = useState<FlashSaleFormData>(() =>
+    buildFormFromCampaign(editingCampaign)
+  );
   const [errors, setErrors] = useState<FlashSaleFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [generalError, setGeneralError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -136,7 +228,7 @@ export const CreateFlashSaleModal: React.FC<CreateFlashSaleModalProps> = ({
     formData.items.forEach((it) => {
       const curErr: { flashPrice?: string; flashStock?: string; target?: string } = {};
 
-      if (!it.productId && !it.categoryId) {
+      if (!isEditMode && !it.productId && !it.categoryId) {
         curErr.target = 'Please select a target Product or Category';
       }
 
@@ -193,10 +285,13 @@ export const CreateFlashSaleModal: React.FC<CreateFlashSaleModalProps> = ({
         })),
       };
 
-      const created = FlashSaleAdminService.createFlashSale(payload);
-
-      if (onSuccess) {
-        onSuccess(created);
+      if (isEditMode && editingCampaign && onUpdate) {
+        onUpdate(editingCampaign.id, payload);
+      } else {
+        const created = FlashSaleAdminService.createFlashSale(payload);
+        if (onSuccess) {
+          onSuccess(created);
+        }
       }
       onClose();
     } catch (err) {
@@ -207,98 +302,105 @@ export const CreateFlashSaleModal: React.FC<CreateFlashSaleModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-      <div className="w-full max-w-[908px] bg-[#F9FAFB] border-2 border-[#E2E8F0] rounded-[5px] p-[22px_18px] my-8 space-y-6 shadow-2xl relative">
-        {/* Top Close Button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-1.5 rounded-full hover:bg-gray-200 transition-colors cursor-pointer"
-          aria-label="Close Modal"
-        >
-          <X className="w-6 h-6" />
-        </button>
+    <div
+      className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-1.5 sm:p-2 animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !isSubmitting) onClose();
+      }}
+    >
+      <div className="w-full max-w-[920px] max-h-[98vh] flex flex-col bg-[#F9FAFB] border border-slate-200 rounded-[8px] shadow-2xl overflow-hidden">
+        {/* Pinned Top Header Bar */}
+        <div className="shrink-0 relative px-4 py-2 bg-[#F9FAFB] border-b border-slate-200">
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute top-1/2 -translate-y-1/2 right-3 text-gray-400 hover:text-gray-700 p-1 rounded-full hover:bg-gray-200 transition-colors cursor-pointer z-10"
+            aria-label="Close Modal"
+          >
+            <X className="w-4 h-4" />
+          </button>
 
-        {/* Top Header Bar */}
-        <CreateFlashSaleHeader
-          isActive={formData.isActive}
-          onToggleActive={(active) => handleFieldChange('isActive', active)}
-        />
-
-        {/* General Error Banner */}
-        {generalError && (
-          <div className="p-3 bg-red-50 border border-red-200 rounded-[5px] flex items-center gap-2 text-sm text-red-600">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{generalError}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Section 1: General Info Card */}
-          <FlashSaleGeneralInfoCard
-            formData={formData}
-            errors={errors}
-            onChange={handleFieldChange}
+          <CreateFlashSaleHeader
+            isActive={formData.isActive}
+            onToggleActive={(active) => handleFieldChange('isActive', active)}
+            mode={isEditMode ? 'edit' : 'create'}
           />
+        </div>
 
-          {/* Section 2: Banner / Add Product Section Header */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#1877F2]">
-                Banner * / Add Product
-              </h3>
-              <span className="text-xs text-gray-500">
-                {formData.items.length} Product{formData.items.length > 1 ? 's' : ''} in Campaign
-              </span>
+        <form onSubmit={handleSubmit} className="flex-1 min-h-0 flex flex-col">
+          {/* Scrollable Form Body */}
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-5">
+            {/* General Error Banner */}
+            {generalError && (
+              <div className="p-3 bg-red-50 border border-red-200 rounded-[5px] flex items-center gap-2 text-sm text-red-600">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{generalError}</span>
+              </div>
+            )}
+
+            {/* Section 1: General Info Card */}
+            <FlashSaleGeneralInfoCard
+              formData={formData}
+              errors={errors}
+              onChange={handleFieldChange}
+            />
+
+            {/* Section 2: Banner / Add Product Section Header */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold text-[#1877F2]">
+                  Banner * / Add Product
+                </h3>
+                <span className="text-xs text-gray-500">
+                  {formData.items.length} Product{formData.items.length > 1 ? 's' : ''} in Campaign
+                </span>
+              </div>
+              <div className="w-full h-[2px] bg-[#1877F2]" />
             </div>
-            <div className="w-full h-[2px] bg-[#1877F2]" />
+
+            {/* Section 3: Repeatable Flash Item Cards */}
+            <div className="space-y-4">
+              {formData.items.map((item, index) => (
+                <FlashSaleItemCard
+                  key={item.id}
+                  index={index}
+                  item={item}
+                  discountType={formData.discountType}
+                  errors={errors.items?.[item.id]}
+                  onUpdate={(updated) => handleUpdateItem(index, updated)}
+                  onRemove={() => handleRemoveItem(index)}
+                  canRemove={formData.items.length > 1}
+                />
+              ))}
+            </div>
+
+            {/* Section 4: Add New Product's Pill Button */}
+            <div className="pt-1 pb-2 text-center">
+              <button
+                type="button"
+                onClick={handleAddItem}
+                className="w-full sm:w-[299px] h-[48px] rounded-full bg-white border border-[#1877F2] text-[#1877F2] font-bold text-sm flex items-center justify-center gap-2 hover:bg-blue-50 transition-colors mx-auto cursor-pointer shadow-xs"
+              >
+                <Plus className="w-4 h-4 text-[#1877F2]" />
+                <span>Add New Product&apos;s</span>
+              </button>
+            </div>
           </div>
 
-          {/* Section 3: Repeatable Flash Item Cards */}
-          <div className="space-y-4">
-            {formData.items.map((item, index) => (
-              <FlashSaleItemCard
-                key={item.id}
-                index={index}
-                item={item}
-                discountType={formData.discountType}
-                errors={errors.items?.[item.id]}
-                onUpdate={(updated) => handleUpdateItem(index, updated)}
-                onRemove={() => handleRemoveItem(index)}
-                canRemove={formData.items.length > 1}
-              />
-            ))}
-          </div>
-
-          {/* Section 4: Add New Product's Pill Button */}
-          <div className="pt-2 text-center">
-            <button
-              type="button"
-              onClick={handleAddItem}
-              className="w-full sm:w-[299px] h-[56px] rounded-full bg-white border border-[#1877F2] text-[#1877F2] font-bold text-base flex items-center justify-center gap-2 hover:bg-blue-50 transition-colors mx-auto cursor-pointer shadow-xs"
-            >
-              <Plus className="w-5 h-5 text-[#1877F2]" />
-              <span>Add New Product&apos;s</span>
-            </button>
-          </div>
-
-          {/* Bottom Divider */}
-          <div className="w-full h-[2px] bg-[#1877F2]" />
-
-          {/* Action Footer Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          {/* Pinned Action Footer Buttons */}
+          <div className="shrink-0 bg-white border-t border-slate-200 px-4 py-2 flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full sm:w-[227px] h-[57px] rounded-full bg-[#1877F2] text-white font-bold text-lg hover:bg-[#166fe5] shadow-md transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+              className="w-full sm:w-[170px] h-[36px] rounded-full bg-[#1877F2] text-white font-bold text-sm hover:bg-[#166fe5] shadow-sm transition-colors flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Creating...</span>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>{isEditMode ? 'Saving...' : 'Creating...'}</span>
                 </>
               ) : (
-                <span>Create</span>
+                <span>{isEditMode ? 'Save Changes' : 'Create'}</span>
               )}
             </button>
 
@@ -306,7 +408,7 @@ export const CreateFlashSaleModal: React.FC<CreateFlashSaleModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="w-full sm:w-[153px] h-[57px] rounded-full bg-[#E2E8F0] text-[#4D4D4D] font-bold text-lg hover:bg-slate-300 transition-colors flex items-center justify-center cursor-pointer"
+              className="w-full sm:w-[120px] h-[36px] rounded-full bg-[#E2E8F0] text-[#4D4D4D] font-bold text-sm hover:bg-slate-300 transition-colors flex items-center justify-center cursor-pointer"
             >
               <span>Cancel</span>
             </button>

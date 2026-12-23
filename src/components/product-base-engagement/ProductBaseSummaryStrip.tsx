@@ -12,7 +12,7 @@ export const ProductBaseSummaryStrip: React.FC<ProductBaseSummaryStripProps> = (
   summary = MOCK_PRODUCT_BASE_SUMMARY,
 }) => {
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[90px] rounded-[5px] bg-[#F9FAFB] shadow-[0px_0px_1px_rgba(0,0,0,0.2)] p-3.5 flex flex-col justify-between space-y-2.5">
+    <div className="w-full mx-auto min-h-[90px] rounded-[5px] bg-[#F9FAFB] shadow-[0px_0px_1px_rgba(0,0,0,0.2)] p-3.5 flex flex-col justify-between space-y-2.5">
       {/* Top Row: Metric Labels (text-[13px] font-medium text-[#4D4D4D]) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 px-2 text-[13px] font-medium text-[#4D4D4D] text-center">
         <div className="truncate">Total View / Full View</div>

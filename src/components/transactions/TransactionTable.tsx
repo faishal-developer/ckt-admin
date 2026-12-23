@@ -28,7 +28,7 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
     transactions.length > 0 && selectedIds.length === transactions.length;
 
   return (
-    <div className="w-full space-y-2.5 overflow-x-auto pb-2">
+    <div className="w-full space-y-1 overflow-x-auto pb-2">
       {/* Table Header Row (40px, #F9FAFB, soft muted border) */}
       <div className="min-w-full w-max h-10 bg-[#F9FAFB] border border-slate-200 rounded-[4px] px-3.5 flex items-center gap-2.5 text-xs font-bold text-[#4D4D4D]">
         {/* 1. Master Checkbox */}
@@ -77,7 +77,7 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
       </div>
 
       {/* Row Cards Stack (10px vertical gap) */}
-      <div className="space-y-2.5">
+      <div className="space-y-1">
         {transactions.length > 0 ? (
           transactions.map((tx) => (
             <TransactionRow

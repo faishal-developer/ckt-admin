@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useMemo, useRef } from "react";
 import { ProductItem, ProductFilterTab, ProductSortOption } from "./types";
@@ -217,7 +217,7 @@ export const ProductListContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1340px] mx-auto space-y-4 px-2 sm:px-4 py-4">
+    <div className="w-full mx-auto space-y-4 px-2 sm:px-4 py-4">
       {/* 1. TOP CONTROL PANEL & HEADER */}
       <ProductStatusCards
         activeTab={activeTab}
@@ -249,7 +249,7 @@ export const ProductListContent: React.FC = () => {
 
       {/* 2. TABLE / CARDS CONTAINER */}
       <div ref={tableTopRef} className="w-full overflow-x-auto no-scrollbar pt-2">
-        <div className="min-w-[1340px] space-y-3">
+        <div className="min-w-[1340px] space-y-0 divide-y divide-slate-200">
           <ProductTableHeader
             isAllSelected={isAllSelected}
             isIndeterminate={isIndeterminate}

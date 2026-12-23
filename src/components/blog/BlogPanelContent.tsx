@@ -719,7 +719,7 @@ export const BlogPanelContent: React.FC = () => {
 
       {/* Blog Table (Scoped Horizontal Scroll) */}
       <div className="w-full overflow-x-auto pb-2">
-        <div className="min-w-[1080px] space-y-3">
+        <div className="min-w-[1080px] space-y-0 divide-y divide-slate-200">
           {/* Header Strip */}
           <div className="h-[44px] bg-[#F9FAFB] border border-slate-200 rounded-[4px] grid grid-cols-[44px_minmax(320px,2.2fr)_minmax(180px,1.1fr)_minmax(210px,1.3fr)_140px_190px] items-center px-3 text-xs font-bold text-[#4D4D4D]">
             <div className="flex items-center justify-center">
@@ -1347,7 +1347,7 @@ export const BlogPanelContent: React.FC = () => {
                   </div>
 
                   {/* Highlighted Products Storefront Preview */}
-                  <div className="space-y-2.5">
+                  <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-[#1877F2]" />
                       <h3 className="text-sm font-extrabold text-[#0C3B79]">

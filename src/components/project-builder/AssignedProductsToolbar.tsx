@@ -39,7 +39,7 @@ export const AssignedProductsToolbar: React.FC<AssignedProductsToolbarProps> = (
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search By ID or Name or SKU"
             disabled={disabled}
-            className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] hover:border-[#1877F2]/70 transition-colors"
+            className="w-full h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 pl-4 pr-10 text-xs text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1877F2] hover:border-[#1877F2]/70 transition-colors"
           />
           <Search className="w-4 h-4 text-[#9CA3AF] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>

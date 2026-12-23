@@ -61,7 +61,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
   onOpenCreateModal,
 }) => {
   return (
-    <div className="w-full max-w-[1340px] mx-auto bg-white border border-slate-200 rounded-[5px] p-4 space-y-4">
+    <div className="w-full max-w-[1340px] mx-auto bg-white border border-slate-200 rounded-[5px] px-4 py-2.5 space-y-2.5">
       {/* Row 1: Search, Sort, Export & Create CTA */}
       <div className="flex items-center gap-3 flex-wrap">
         {/* Search Input Pill (max-w-[660px]) */}
@@ -100,7 +100,7 @@ export const FaqFilterBar: React.FC<FaqFilterBarProps> = ({
         <button
           type="button"
           onClick={onExport}
-          className="w-[110px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center gap-1.5 transition-colors cursor-pointer hover:border-[#1877F2]/70 focus-within:border-[#1877F2]"
+          className="w-[110px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 text-xs font-semibold text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center gap-1.5 transition-colors cursor-pointer hover:border-[#1877F2]/70 focus-within:border-[#1877F2]"
         >
           <Download className="w-4 h-4 text-[#9CA3AF]" />
           <span>Export</span>

@@ -65,12 +65,12 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Top Filter & Status Card (max-w-[1080px]) */}
-      <div className="w-full max-w-[1080px] min-h-[155px] bg-white border border-slate-200 rounded-[5px] p-[10px] shadow-xs space-y-4">
+      {/* Top Filter & Status Card () */}
+      <div className="w-full min-h-[155px] bg-white border border-slate-200 rounded-[5px] p-[10px] shadow-xs space-y-4">
         {/* Row 1 — Search, Dropdowns & Export */}
         <div className="flex flex-col lg:flex-row items-center gap-[15px]">
           {/* 1. Search Input */}
-          <div className="w-full lg:w-[515px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
+          <div className="w-full lg:w-[515px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
             <input
               type="text"
               value={searchQuery}
@@ -82,7 +82,7 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
           </div>
 
           {/* 2. Category Filter Select */}
-          <div className="w-full sm:w-[200px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-3 flex items-center justify-between relative cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
+          <div className="w-full sm:w-[200px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-3 flex items-center justify-between relative cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
             <select
               value={selectedCategoryId}
               onChange={(e) => onCategoryChange(e.target.value)}
@@ -101,7 +101,7 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
             <button
               type="button"
               onClick={() => setIsSortOpen((prev) => !prev)}
-              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors text-xs text-[#4D4D4D] font-medium"
+              className="w-full h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors text-xs text-[#4D4D4D] font-medium"
             >
               <span className="truncate">{currentSortLabel}</span>
               <ChevronDown className={`w-4 h-4 text-[#4D4D4D] transition-transform ${isSortOpen ? 'rotate-180' : ''}`} />
@@ -131,7 +131,7 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
           <button
             type="button"
             onClick={onExport}
-            className="w-full sm:w-[100px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 hover:border-[#1877F2] flex items-center justify-center gap-1.5 cursor-pointer text-xs font-semibold text-[#9CA3AF] hover:text-[#1877F2] transition-colors"
+            className="w-full sm:w-[100px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 hover:border-[#1877F2] flex items-center justify-center gap-1.5 cursor-pointer text-xs font-semibold text-[#9CA3AF] hover:text-[#1877F2] transition-colors"
           >
             <Download className="w-4 h-4 text-[#4D4D4D]" />
             <span>Export</span>
@@ -144,7 +144,7 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('all')}
-            className={`w-[150px] h-[45px] rounded-full flex items-center justify-center font-bold text-sm transition-all cursor-pointer ${statusFilter === 'all'
+            className={`w-[150px] h-[32px] rounded-full flex items-center justify-center font-bold text-sm transition-all cursor-pointer ${statusFilter === 'all'
               ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
               : 'bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]'
               }`}
@@ -156,7 +156,7 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('active')}
-            className={`w-[150px] h-[45px] rounded-full flex items-center justify-center font-bold text-sm transition-all cursor-pointer ${statusFilter === 'active'
+            className={`w-[150px] h-[32px] rounded-full flex items-center justify-center font-bold text-sm transition-all cursor-pointer ${statusFilter === 'active'
               ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
               : 'bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]'
               }`}
@@ -168,7 +168,7 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('inactive')}
-            className={`w-[150px] h-[45px] rounded-full flex items-center justify-center font-bold text-sm transition-all cursor-pointer ${statusFilter === 'inactive'
+            className={`w-[150px] h-[32px] rounded-full flex items-center justify-center font-bold text-sm transition-all cursor-pointer ${statusFilter === 'inactive'
               ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
               : 'bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]'
               }`}
@@ -179,7 +179,7 @@ export const BrandFilterBar: React.FC<BrandFilterBarProps> = ({
       </div>
 
       {/* Primary Action Button: + Add New Brand */}
-      <div className="w-full max-w-[1080px] flex justify-end">
+      <div className="w-full flex justify-end">
         <button
           type="button"
           onClick={onOpenAddModal}

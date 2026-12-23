@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
@@ -11,7 +11,7 @@ interface CouponHeroBannerProps {
 export const CouponHeroBanner: React.FC<CouponHeroBannerProps> = ({ cards }) => {
   return (
     <div
-      className="w-full max-w-[1080px] mx-auto rounded-[10px] px-4 sm:px-6 py-3.5 text-white shadow-md relative overflow-hidden"
+      className="w-full mx-auto rounded-[10px] px-4 sm:px-6 py-3.5 text-white shadow-md relative overflow-hidden"
       style={{
         background: "linear-gradient(112deg, #1877F2 0%, #822DFF 100%)",
       }}

@@ -239,7 +239,7 @@ export const SearchSubViews: React.FC<SearchSubViewsProps> = ({
       <div className="w-full space-y-3">
         {/* Scrollable table matching Figma Summary SVG */}
         <div className="w-full overflow-x-auto pb-1">
-          <div className="min-w-[880px] space-y-2.5">
+          <div className="min-w-[880px] space-y-0 divide-y divide-slate-200">
             {/* Header Strip */}
             <div className="h-[44px] bg-[#F9FAFB] border border-slate-200 rounded-[4px] grid grid-cols-[54px_60px_1fr_95px_100px_140px_125px_100px] items-center px-3 text-xs font-semibold text-[#4D4D4D] select-none">
               <div className="flex items-center justify-center">

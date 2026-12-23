@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useMemo } from "react";
 import { MessageSquare, Check } from "lucide-react";
@@ -173,7 +173,7 @@ export const AllKeywordTable: React.FC<AllKeywordTableProps> = ({
                     ? "bg-[#1877F2] border-[#1877F2] text-white"
                     : isPartiallySelected
                     ? "bg-[#1877F2]/20 border-[#1877F2]"
-                    : "bg-white border-[#AAAAAA] hover:border-[#1877F2]"
+                    : "bg-white border-slate-300 hover:border-[#1877F2]"
                 }`}
                 aria-label="Select all rows on page"
               >
@@ -218,7 +218,7 @@ export const AllKeywordTable: React.FC<AllKeywordTableProps> = ({
                         className={`size-4 rounded-[3px] border flex items-center justify-center transition-colors cursor-pointer ${
                           isSelected
                             ? "bg-[#1877F2] border-[#1877F2] text-white"
-                            : "bg-white border-[#AAAAAA] hover:border-[#1877F2]"
+                            : "bg-white border-slate-300 hover:border-[#1877F2]"
                         }`}
                         aria-label={`Select row ${row.sn}`}
                       >

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import {
@@ -44,7 +44,7 @@ export const ProductBasePaginationFooter: React.FC<
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[60px] rounded-[5px] bg-[#E2EDF4] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full mx-auto min-h-[60px] rounded-[5px] bg-[#E2EDF4] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4">
       {/* Left Controls */}
       <div className="flex items-center gap-3">
         {/* Label pill: "2 Select" (w-[150px], h-[42px], rounded-[5px], bg-white, border border-slate-200, text #808080) */}

@@ -23,7 +23,7 @@ export const ProductAnalyticsTable: React.FC<ProductAnalyticsTableProps> = ({
     products.length > 0 && products.every((p) => selectedIds.has(p.id));
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto overflow-x-auto">
+    <div className="w-full mx-auto overflow-x-auto">
       <div className="min-w-[1056px] w-full border border-slate-200 rounded-[5px] divide-y divide-slate-200 bg-white overflow-hidden">
         {/* Table Header Bar */}
         <div className="h-[42px] bg-[#F9FAFB] px-4 grid grid-cols-[74px_80px_minmax(240px,1fr)_105px_115px_80px_80px_72px_76px_58px] items-center gap-1 text-[13px] font-semibold text-[#4D4D4D]">
@@ -95,7 +95,7 @@ export const ProductAnalyticsTable: React.FC<ProductAnalyticsTableProps> = ({
                   <button
                     type="button"
                     onClick={() => onToggleSelectRow(product.id)}
-                    className={`w-[25px] h-[26px] rounded-[5px] border-[0.5px] border-[#777777] flex items-center justify-center cursor-pointer transition-colors ${
+                    className={`w-[25px] h-[26px] rounded-[5px] border border-slate-200 flex items-center justify-center cursor-pointer transition-colors ${
                       isSelected ? "bg-[#1877F2] border-[#1877F2]" : "bg-white"
                     }`}
                   >
@@ -110,7 +110,7 @@ export const ProductAnalyticsTable: React.FC<ProductAnalyticsTableProps> = ({
 
                 {/* Col 2: Image & SKU */}
                 <div className="flex flex-col items-start">
-                  <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F2F2F2] border border-[#777777]/50 flex items-center justify-center overflow-hidden">
+                  <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F2F2F2] border border-slate-300 flex items-center justify-center overflow-hidden">
                     <Cpu className="w-7 h-7 text-[#777777]/70" />
                   </div>
                   <span className="mt-1.5 text-[12px] font-bold text-[#585858]">

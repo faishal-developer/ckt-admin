@@ -14,49 +14,67 @@ import {
 } from "@/data/mock-customer-analytics";
 import { getSplinePath, getAreaPath } from "./splineUtils";
 import { CustomerChartTooltip } from "./CustomerChartTooltip";
-import { SplineChartDefs } from "./SplineChartDefs";
+
+type SeriesKey = keyof Omit<CustomerTimeGraphPoint, "timestamp">;
+
+const SERIES_CONFIG: Array<{
+  key: SeriesKey;
+  label: string;
+  color: string;
+  gradId: string;
+}> = [
+  { key: "totalView", label: "Total View", color: "#3CC3DF", gradId: "cust-grad-view" },
+  { key: "comparisonView", label: "Comparison View", color: "#8979FF", gradId: "cust-grad-compare" },
+  { key: "wishList", label: "Wish List", color: "#F59E0B", gradId: "cust-grad-wish" },
+  { key: "addToCart", label: "Add to Cart", color: "#38BDF8", gradId: "cust-grad-cart" },
+  { key: "checkoutStarted", label: "Checkout Started", color: "#A78BFA", gradId: "cust-grad-checkout" },
+  { key: "order", label: "Order", color: "#25D366", gradId: "cust-grad-order" },
+  { key: "cancelled", label: "Cancelled", color: "#FF5C5C", gradId: "cust-grad-cancelled" },
+];
 
 export const TimeGraphPanel: React.FC = () => {
   const [granularity, setGranularity] = useState<TimeGranularity>("Weekly");
   const [period, setPeriod] = useState<TimePeriod>("Last 30 Days");
   const [isPeriodOpen, setIsPeriodOpen] = useState(false);
-  const [visibleSeries, setVisibleSeries] = useState({
-    view: true,
+  const [visibleSeries, setVisibleSeries] = useState<Record<SeriesKey, boolean>>({
+    totalView: true,
+    comparisonView: true,
+    wishList: true,
+    addToCart: true,
+    checkoutStarted: true,
     order: true,
-    value: true,
+    cancelled: true,
   });
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // Active series dataset
   const data: CustomerTimeGraphPoint[] = useMemo(() => {
     if (granularity === "Daily") return MOCK_DAILY_TIME_SERIES;
     if (granularity === "Weekly") return MOCK_WEEKLY_TIME_SERIES;
     return MOCK_MONTHLY_TIME_SERIES;
   }, [granularity]);
 
-  // Dimensions
   const svgWidth = 1000;
-  const svgHeight = 360;
-  const padLeft = 60;
-  const padRight = 65;
+  const svgHeight = 380;
+  const padLeft = 58;
+  const padRight = 30;
   const padTop = 30;
   const padBottom = 40;
   const plotWidth = svgWidth - padLeft - padRight;
   const plotHeight = svgHeight - padTop - padBottom;
   const baselineY = svgHeight - padBottom;
 
-  // Max scales
   const maxCount = useMemo(() => {
-    const maxVal = Math.max(...data.map((d) => Math.max(d.totalView, d.totalOrder * 4)), 100);
-    return Math.ceil(maxVal / 500) * 500 || 1000;
-  }, [data]);
+    const activeKeys = SERIES_CONFIG.filter((s) => visibleSeries[s.key]).map(
+      (s) => s.key
+    );
+    const keysToCheck = activeKeys.length > 0 ? activeKeys : ["totalView" as SeriesKey];
+    const maxVal = Math.max(
+      ...data.flatMap((d) => keysToCheck.map((k) => d[k])),
+      100
+    );
+    return Math.ceil(maxVal / 500) * 500 || Math.ceil(maxVal / 100) * 100 || 500;
+  }, [data, visibleSeries]);
 
-  const maxValue = useMemo(() => {
-    const maxVal = Math.max(...data.map((d) => d.totalOrderValue), 50000);
-    return Math.ceil(maxVal / 100000) * 100000 || 600000;
-  }, [data]);
-
-  // Coordinate mappers
   const getX = useCallback(
     (idx: number) => {
       if (data.length <= 1) return padLeft + plotWidth / 2;
@@ -65,36 +83,23 @@ export const TimeGraphPanel: React.FC = () => {
     [data.length, padLeft, plotWidth]
   );
 
-  const getYCount = useCallback(
+  const getY = useCallback(
     (val: number) => baselineY - (val / maxCount) * plotHeight,
     [baselineY, maxCount, plotHeight]
   );
 
-  const getYValue = useCallback(
-    (val: number) => baselineY - (val / maxValue) * plotHeight,
-    [baselineY, maxValue, plotHeight]
-  );
+  const seriesPoints = useMemo(() => {
+    const map = {} as Record<SeriesKey, [number, number][]>;
+    SERIES_CONFIG.forEach((s) => {
+      map[s.key] = data.map((d, i) => [getX(i), getY(d[s.key])]);
+    });
+    return map;
+  }, [data, getX, getY]);
 
-  const viewPoints = useMemo<[number, number][]>(
-    () => data.map((d, i) => [getX(i), getYCount(d.totalView)]),
-    [data, getX, getYCount]
-  );
-
-  const orderPoints = useMemo<[number, number][]>(
-    () => data.map((d, i) => [getX(i), getYCount(d.totalOrder * 4)]),
-    [data, getX, getYCount]
-  );
-
-  const valuePoints = useMemo<[number, number][]>(
-    () => data.map((d, i) => [getX(i), getYValue(d.totalOrderValue)]),
-    [data, getX, getYValue]
-  );
-
-  // Y-axis grid tick levels
   const yTicks = [0, 0.25, 0.5, 0.75, 1];
 
   return (
-    <div className="w-full bg-[#1A1F26] rounded-[10px] p-6 text-white mt-6 shadow-md border border-white/5">
+    <div className="w-full bg-[#1A1F26] rounded-[10px] p-6 text-white mt-4 shadow-md border border-white/5">
       {/* Chart Heading */}
       <div className="mb-3">
         <h2 className="text-[20px] font-medium text-white tracking-wide">
@@ -102,104 +107,61 @@ export const TimeGraphPanel: React.FC = () => {
         </h2>
       </div>
 
-      {/* Top Controls Bar */}
+      {/* Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
-        {/* Left Interactive Legend */}
-        <div className="flex flex-wrap items-center gap-5">
-          {/* Total View Legend */}
-          <label
-            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
-              visibleSeries.view ? "opacity-100" : "opacity-55 hover:opacity-80"
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={visibleSeries.view}
-              onChange={() =>
-                setVisibleSeries((s) => ({ ...s, view: !s.view }))
-              }
-              className="sr-only"
-            />
-            <span
-              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
-              style={{
-                borderColor: "#3CC3DF",
-                backgroundColor: visibleSeries.view ? "#3CC3DF" : "transparent",
-              }}
-            >
-              {visibleSeries.view && (
-                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#1A1F26]" fill="none">
-                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </span>
-            <span className="text-white">Total View</span>
-          </label>
-
-          {/* Total Order Legend */}
-          <label
-            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
-              visibleSeries.order ? "opacity-100" : "opacity-55 hover:opacity-80"
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={visibleSeries.order}
-              onChange={() =>
-                setVisibleSeries((s) => ({ ...s, order: !s.order }))
-              }
-              className="sr-only"
-            />
-            <span
-              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
-              style={{
-                borderColor: "#FF928A",
-                backgroundColor: visibleSeries.order ? "#FF928A" : "transparent",
-              }}
-            >
-              {visibleSeries.order && (
-                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#1A1F26]" fill="none">
-                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </span>
-            <span className="text-white">Total Order</span>
-          </label>
-
-          {/* Total Order Value Legend */}
-          <label
-            className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
-              visibleSeries.value ? "opacity-100" : "opacity-55 hover:opacity-80"
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={visibleSeries.value}
-              onChange={() =>
-                setVisibleSeries((s) => ({ ...s, value: !s.value }))
-              }
-              className="sr-only"
-            />
-            <span
-              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
-              style={{
-                borderColor: "#8979FF",
-                backgroundColor: visibleSeries.value ? "#8979FF" : "transparent",
-              }}
-            >
-              {visibleSeries.value && (
-                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#1A1F26]" fill="none">
-                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </span>
-            <span className="text-white">Total Order Value</span>
-          </label>
+        {/* Interactive Circular Checkbox Legend (7 Series) */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {SERIES_CONFIG.map((s) => {
+            const isVis = visibleSeries[s.key];
+            return (
+              <label
+                key={s.key}
+                className={`inline-flex items-center gap-2 text-xs font-semibold cursor-pointer select-none transition-opacity ${
+                  isVis ? "opacity-100" : "opacity-55 hover:opacity-80"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={isVis}
+                  onChange={() =>
+                    setVisibleSeries((prev) => ({
+                      ...prev,
+                      [s.key]: !prev[s.key],
+                    }))
+                  }
+                  className="sr-only"
+                />
+                <span
+                  className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+                  style={{
+                    borderColor: s.color,
+                    backgroundColor: isVis ? s.color : "transparent",
+                  }}
+                >
+                  {isVis && (
+                    <svg
+                      viewBox="0 0 12 12"
+                      className="w-2.5 h-2.5 text-[#1A1F26]"
+                      fill="none"
+                    >
+                      <path
+                        d="M2.5 6.2L5 8.7L9.5 3.5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </span>
+                <span className="text-white">{s.label}</span>
+              </label>
+            );
+          })}
         </div>
 
         {/* Right Time Interval Switcher */}
         <div className="flex items-center gap-4">
-          {/* Granularity Tabs */}
           <div className="flex items-center gap-3 text-sm font-medium text-[#898989]">
             {(["Daily", "Weekly", "Monthly"] as TimeGranularity[]).map((tab) => (
               <button
@@ -217,20 +179,26 @@ export const TimeGraphPanel: React.FC = () => {
             ))}
           </div>
 
-          {/* Period Selector Dropdown Pill */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setIsPeriodOpen((prev) => !prev)}
-              className="bg-[#29292C] text-white text-sm px-4 py-2 rounded-[4px] flex items-center gap-2 cursor-pointer hover:bg-[#343438] transition-colors"
+              className="bg-[#29292C] text-white text-sm px-4 py-1.5 rounded-[4px] flex items-center gap-2 cursor-pointer hover:bg-[#343438] transition-colors"
             >
               <span>{period}</span>
               <ChevronDown className="w-4 h-4 text-white/70" />
             </button>
 
             {isPeriodOpen && (
-              <div className="absolute top-[40px] right-0 bg-[#29292C] border border-white/10 rounded-[6px] shadow-xl py-1 z-30 min-w-[130px]">
-                {(["Last 30 Days", "Last 7 Days", "Today", "Last 24 Hours"] as TimePeriod[]).map((opt) => (
+              <div className="absolute top-[38px] right-0 bg-[#29292C] border border-white/10 rounded-[6px] shadow-xl py-1 z-30 min-w-[130px]">
+                {(
+                  [
+                    "Last 30 Days",
+                    "Last 7 Days",
+                    "Today",
+                    "Last 24 Hours",
+                  ] as TimePeriod[]
+                ).map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -238,7 +206,7 @@ export const TimeGraphPanel: React.FC = () => {
                       setPeriod(opt);
                       setIsPeriodOpen(false);
                     }}
-                    className={`w-full text-left px-3.5 py-1.5 text-xs transition-colors ${
+                    className={`w-full text-left px-3.5 py-1.5 text-xs transition-colors cursor-pointer ${
                       period === opt
                         ? "bg-[#1877F2] text-white font-semibold"
                         : "text-white/80 hover:bg-white/10"
@@ -260,27 +228,38 @@ export const TimeGraphPanel: React.FC = () => {
           className="w-full h-auto min-w-[700px]"
           onMouseLeave={() => setHoveredIdx(null)}
         >
-          <SplineChartDefs />
+          <defs>
+            {SERIES_CONFIG.map((s) => (
+              <linearGradient
+                key={s.gradId}
+                id={s.gradId}
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop offset="0%" stopColor={s.color} stopOpacity="0.22" />
+                <stop offset="100%" stopColor={s.color} stopOpacity="0.01" />
+              </linearGradient>
+            ))}
+          </defs>
 
           {/* Gridlines & Y-Axis Labels */}
           {yTicks.map((tick, i) => {
             const y = baselineY - tick * plotHeight;
             const leftVal = Math.round(tick * maxCount);
-            const rightVal = Math.round((tick * maxValue) / 1000);
 
             return (
               <g key={i}>
-                {/* Horizontal Dashed Line */}
                 <line
                   x1={padLeft}
                   y1={y}
                   x2={svgWidth - padRight}
                   y2={y}
-                  stroke="rgba(217, 217, 255, 0.25)"
+                  stroke="rgba(217, 217, 255, 0.2)"
                   strokeDasharray="2 2"
                   strokeWidth="0.75"
                 />
-                {/* Left Y-axis (Count) */}
                 <text
                   x={padLeft - 10}
                   y={y + 4}
@@ -289,18 +268,7 @@ export const TimeGraphPanel: React.FC = () => {
                   fontSize="11"
                   fontWeight="500"
                 >
-                  {leftVal}
-                </text>
-                {/* Right Y-axis (Currency ৳) */}
-                <text
-                  x={svgWidth - padRight + 10}
-                  y={y + 4}
-                  textAnchor="start"
-                  fill="#898989"
-                  fontSize="11"
-                  fontWeight="500"
-                >
-                  ৳{rightVal}k
+                  {leftVal.toLocaleString()}
                 </text>
               </g>
             );
@@ -316,7 +284,7 @@ export const TimeGraphPanel: React.FC = () => {
                   y1={padTop}
                   x2={x}
                   y2={baselineY}
-                  stroke="rgba(217, 217, 255, 0.25)"
+                  stroke="rgba(217, 217, 255, 0.2)"
                   strokeDasharray="2 2"
                   strokeWidth="0.75"
                 />
@@ -335,64 +303,54 @@ export const TimeGraphPanel: React.FC = () => {
           })}
 
           {/* Area Fills */}
-          {visibleSeries.value && (
-            <path d={getAreaPath(valuePoints, baselineY)} fill="url(#grad-violet)" />
-          )}
-          {visibleSeries.view && (
-            <path d={getAreaPath(viewPoints, baselineY)} fill="url(#grad-cyan)" />
-          )}
-          {visibleSeries.order && (
-            <path d={getAreaPath(orderPoints, baselineY)} fill="url(#grad-coral)" />
+          {SERIES_CONFIG.map(
+            (s) =>
+              visibleSeries[s.key] && (
+                <path
+                  key={`area-${s.key}`}
+                  d={getAreaPath(seriesPoints[s.key], baselineY)}
+                  fill={`url(#${s.gradId})`}
+                />
+              )
           )}
 
           {/* Spline Lines */}
-          {visibleSeries.value && (
-            <path
-              d={getSplinePath(valuePoints)}
-              fill="none"
-              stroke="#8979FF"
-              strokeWidth="2"
-              filter="url(#glow-violet)"
-            />
-          )}
-          {visibleSeries.view && (
-            <path
-              d={getSplinePath(viewPoints)}
-              fill="none"
-              stroke="#3CC3DF"
-              strokeWidth="2"
-              filter="url(#glow-cyan)"
-            />
-          )}
-          {visibleSeries.order && (
-            <path
-              d={getSplinePath(orderPoints)}
-              fill="none"
-              stroke="#FF928A"
-              strokeWidth="2"
-              filter="url(#glow-coral)"
-            />
+          {SERIES_CONFIG.map(
+            (s) =>
+              visibleSeries[s.key] && (
+                <path
+                  key={`line-${s.key}`}
+                  d={getSplinePath(seriesPoints[s.key])}
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth="2"
+                />
+              )
           )}
 
-          {/* Circular Data Point Markers */}
+          {/* Circular Data Point Markers & Hover Hitboxes */}
           {data.map((_, i) => {
             const x = getX(i);
             const isHov = hoveredIdx === i;
             return (
               <g key={i}>
-                {visibleSeries.value && (
-                  <circle cx={x} cy={valuePoints[i][1]} r={isHov ? 5 : 3.5} fill="#1A1F26" stroke="#8979FF" strokeWidth="2" />
-                )}
-                {visibleSeries.view && (
-                  <circle cx={x} cy={viewPoints[i][1]} r={isHov ? 5 : 3.5} fill="#1A1F26" stroke="#3CC3DF" strokeWidth="2" />
-                )}
-                {visibleSeries.order && (
-                  <circle cx={x} cy={orderPoints[i][1]} r={isHov ? 5 : 3.5} fill="#1A1F26" stroke="#FF928A" strokeWidth="2" />
+                {SERIES_CONFIG.map(
+                  (s) =>
+                    visibleSeries[s.key] && (
+                      <circle
+                        key={`pt-${s.key}-${i}`}
+                        cx={x}
+                        cy={seriesPoints[s.key][i][1]}
+                        r={isHov ? 4.5 : 3}
+                        fill="#1A1F26"
+                        stroke={s.color}
+                        strokeWidth="2"
+                      />
+                    )
                 )}
 
-                {/* Invisible Hover Hitbox */}
                 <rect
-                  x={x - (plotWidth / data.length) / 2}
+                  x={x - plotWidth / data.length / 2}
                   y={padTop}
                   width={plotWidth / data.length}
                   height={plotHeight}
@@ -419,7 +377,6 @@ export const TimeGraphPanel: React.FC = () => {
           )}
         </svg>
 
-        {/* Hover Tooltip Overlay */}
         {hoveredIdx !== null && (
           <CustomerChartTooltip
             point={data[hoveredIdx]}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import { Image as ImageIcon, Eye, X, Check } from "lucide-react";
@@ -39,7 +39,7 @@ export const CouponDetailsTab: React.FC<CouponDetailsTabProps> = ({
   const isSomeSelected = rows.some((r) => selectedRowIds.has(r.id)) && !isAllSelected;
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto flex flex-col gap-[20px]">
+    <div className="w-full mx-auto flex flex-col gap-[20px]">
       {/* Part A — Top Scrollable Coupon Cards Grid (h-[350px]) */}
       <div
         className="w-full h-[350px] bg-white rounded-[10px] p-[20px] overflow-y-auto relative shadow-xs"
@@ -93,7 +93,7 @@ export const CouponDetailsTab: React.FC<CouponDetailsTabProps> = ({
       </div>
 
       {/* Part B — Details Data Table */}
-      <div className="w-full max-w-[1080px] overflow-x-auto">
+      <div className="w-full overflow-x-auto">
         <div className="min-w-[1080px]">
           {/* Table Header */}
           <div

@@ -210,7 +210,7 @@ export const StockReportPageContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto space-y-4">
+    <div className="w-full mx-auto space-y-4">
       {/* 1. Gradient Hero Banner & KPI Summary Strip */}
       <StockHeroBanner
         stats={computedStats}
@@ -233,15 +233,15 @@ export const StockReportPageContent: React.FC = () => {
       />
 
       {/* 3 & 4. Stock Data Table Header & Stacked Product Rows */}
-      <div className="w-full overflow-x-auto scrollbar-thin space-y-2.5">
-        <div className="min-w-[1020px] space-y-2.5">
+      <div className="w-full overflow-x-auto scrollbar-thin space-y-1">
+        <div className="min-w-[1020px] space-y-0 divide-y divide-slate-200">
           <StockTableHeader
             isAllSelected={isAllSelected}
             isPartiallySelected={isPartiallySelected}
             onToggleSelectAll={handleToggleSelectAll}
           />
 
-          <div className="space-y-2.5">
+          <div className="space-y-1">
             {paginatedProducts.map((item) => (
               <StockRowCard
                 key={item.id}

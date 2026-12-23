@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -45,7 +45,7 @@ export const ProductRowCard: React.FC<ProductRowCardProps> = ({
 
   return (
     <div
-      className={`w-full min-w-[1340px] bg-white border-2 rounded-[4px] p-[9px] mb-3 space-y-2.5 transition-all ${
+      className={`w-full min-w-[1340px] bg-white border-2 rounded-[4px] p-[9px] mb-0 space-y-1 transition-all ${
         isSelected ? "border-[#1877F2] shadow-xs" : "border-[#E2E8F0] hover:border-[#CBD5E1]"
       }`}
     >

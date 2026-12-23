@@ -12,7 +12,6 @@ const TABS: ProductViewTab[] = [
   { id: "time-graph", label: "Time Graph" },
   { id: "product-base", label: "Product Base" },
   { id: "category-base", label: "Category Base" },
-  { id: "comparison-base", label: "Comparison Base" },
   { id: "visitor-base", label: "Visitor Base" },
 ];
 

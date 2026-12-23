@@ -65,7 +65,7 @@ export const ProductAnalyticsPagination: React.FC<ProductAnalyticsPaginationProp
   const pageSizeOptions = [10, 20, 50];
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[60px] bg-[#E2EDF4] rounded-[5px] px-7 py-2.5 flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full mx-auto min-h-[60px] bg-[#E2EDF4] rounded-[5px] px-7 py-2.5 flex flex-wrap items-center justify-between gap-4">
       {/* Left Controls */}
       <div className="flex items-center gap-3">
         {/* Selected Counter Box */}

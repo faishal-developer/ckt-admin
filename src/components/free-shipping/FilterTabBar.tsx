@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { Search, ChevronDown } from "lucide-react";
@@ -25,7 +25,7 @@ const TABS: Array<{ id: FreeShippingTabId; label: string }> = [
   { id: "time-graph", label: "Time Graph" },
   { id: "all-free-ship", label: "All Free Ship" },
   { id: "only-dhaka", label: "Only Dhaka" },
-  { id: "all-bangladesh", label: "All Bangladesh" },
+  { id: "all-bangladesh", label: "Outside Dhaka" }, // Filters orders outside Dhaka City (!isDhaka)
 ];
 
 export const FilterTabBar: React.FC<FilterTabBarProps> = ({
@@ -53,11 +53,11 @@ export const FilterTabBar: React.FC<FilterTabBarProps> = ({
     SORT_OPTIONS.find((opt) => opt.value === selectedSort)?.label || "Sort By";
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-[5px] p-5 space-y-5 shadow-xs">
+    <div className="w-full bg-white border border-slate-200 rounded-[5px] px-4 py-3 space-y-2.5 shadow-xs">
       {/* Top Filter & Sort Controls Row */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Search Input */}
-        <div className="w-full md:flex-1 max-w-[700px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-300/50 px-5 flex items-center justify-between focus-within:border-[#1877F2] transition-colors">
+        <div className="w-full md:flex-1 max-w-[700px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-300/50 px-5 flex items-center justify-between focus-within:border-[#1877F2] transition-colors">
           <input
             type="text"
             value={searchQuery}
@@ -73,7 +73,7 @@ export const FilterTabBar: React.FC<FilterTabBarProps> = ({
           <button
             type="button"
             onClick={() => setIsSortOpen((prev) => !prev)}
-            className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-300/50 px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
+            className="w-full h-[34px] rounded-full bg-[#F9FAFB] border border-slate-300/50 px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
           >
             <span className="text-xs md:text-sm text-[#4D4D4D] font-medium truncate">
               {currentSortLabel}
@@ -120,7 +120,7 @@ export const FilterTabBar: React.FC<FilterTabBarProps> = ({
               key={tab.id}
               type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`w-full sm:w-[calc(50%-8px)] lg:w-[225px] h-[44px] rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center justify-center ${
+              className={`w-full sm:w-[calc(50%-8px)] lg:w-[225px] h-[32px] rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center justify-center ${
                 isActive
                   ? "bg-[#1877F2] text-white border border-slate-300/50 shadow-xs"
                   : "bg-white text-[#4D4D4D] border border-slate-200 hover:border-[#1877F2]"

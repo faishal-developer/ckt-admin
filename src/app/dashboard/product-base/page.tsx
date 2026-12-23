@@ -7,7 +7,7 @@ import { ProductBasePageContent } from "@/components/product-base-engagement/Pro
 export default function ProductBaseDashboardPage() {
   return (
     <AdminShell>
-      <div className="w-full max-w-[1080px] mx-auto py-6 space-y-5">
+      <div className="w-full mx-auto py-6 space-y-5">
         <ProductBasePageContent />
       </div>
     </AdminShell>

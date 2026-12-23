@@ -511,7 +511,7 @@ export const CustomersPageContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1344px] mx-auto space-y-4 pb-6">
+    <div className="w-full mx-auto space-y-4 pb-6">
       {/* Toast */}
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-[#0C3B79] text-white px-4 py-2 text-xs font-semibold shadow-lg">
@@ -521,7 +521,7 @@ export const CustomersPageContent: React.FC = () => {
       )}
 
       {/* Top Filter Card */}
-      <div className="w-full max-w-[1082px] bg-white border border-slate-200 rounded-[5px] p-3 sm:p-4 space-y-3 shadow-xs">
+      <div className="w-full bg-white border border-slate-200 rounded-[5px] p-3 sm:p-4 space-y-3 shadow-xs">
         {/* Row 1: Search, Sort By, Export */}
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
           <div className="relative flex-1 min-w-[220px]">
@@ -630,7 +630,7 @@ export const CustomersPageContent: React.FC = () => {
 
       {/* Scoped Horizontal Scroll Container for Table & Customer Row Cards */}
       <div className="w-full overflow-x-auto pb-2">
-        <div className="min-w-[1080px] space-y-3">
+        <div className="min-w-[1080px] space-y-0 divide-y divide-slate-200">
           {/* Table Header Strip */}
           <div className="h-[44px] bg-[#F9FAFB] border border-slate-200 rounded-[4px] grid grid-cols-[44px_minmax(340px,2.2fr)_minmax(150px,1fr)_minmax(150px,1fr)_minmax(200px,1.2fr)_140px] items-center px-3 text-xs font-bold text-[#4D4D4D]">
             <div className="flex items-center justify-center">

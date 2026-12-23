@@ -14,7 +14,7 @@ export const CouponSummaryFooterCard: React.FC<CouponSummaryFooterCardProps> = (
 }) => {
   return (
     <div
-      className={`w-full max-w-[1080px] mx-auto h-[90px] bg-[#F9FAFB] rounded-[5px] shadow-[0_0_1px_rgba(0,0,0,0.25)] px-6 py-2.5 flex flex-col justify-between ${className}`}
+      className={`w-full mx-auto h-[90px] bg-[#F9FAFB] rounded-[5px] shadow-[0_0_1px_rgba(0,0,0,0.25)] px-6 py-2.5 flex flex-col justify-between ${className}`}
     >
       {/* Top Labels Row */}
       <div className="grid grid-cols-[150px_150px_240px_280px] justify-between items-center text-[13px] font-medium text-[#4D4D4D] px-3">

@@ -17,15 +17,13 @@ interface StockFilterBarProps {
 export const StockFilterBar: React.FC<StockFilterBarProps> = ({
   searchQuery,
   onSearchChange,
-  activeMode,
-  onModeChange,
   selectedCategory,
   onCategoryChange,
 }) => {
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[65px] rounded-[5px] bg-white border border-slate-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+    <div className="w-full mx-auto min-h-[65px] rounded-[5px] bg-white border border-slate-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
       {/* Search Input (w-[400px], h-[42px], rounded-full, bg-[#F9FAFB], border border-slate-200) */}
       <div className="relative w-full sm:w-[400px] h-[42px]">
         <input
@@ -38,33 +36,6 @@ export const StockFilterBar: React.FC<StockFilterBarProps> = ({
         <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
           <Search className="w-4 h-4 text-[#4D4D4D]" />
         </div>
-      </div>
-
-      {/* Mode Switcher Pills (flex gap-6) */}
-      <div className="flex items-center gap-6">
-        <button
-          type="button"
-          onClick={() => onModeChange("all-product")}
-          className={`w-[153px] h-[40px] rounded-full text-sm font-semibold transition-all cursor-pointer ${
-            activeMode === "all-product"
-              ? "bg-[#1877F2] text-white shadow-xs"
-              : "bg-white border border-slate-200 text-[#4D4D4D] hover:bg-gray-50"
-          }`}
-        >
-          All Product
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onModeChange("category-base")}
-          className={`w-[153px] h-[40px] rounded-full text-sm font-semibold transition-all cursor-pointer ${
-            activeMode === "category-base"
-              ? "bg-[#1877F2] text-white shadow-xs"
-              : "bg-white border border-slate-200 text-[#4D4D4D] hover:bg-gray-50"
-          }`}
-        >
-          Category Base
-        </button>
       </div>
 
       {/* Category Dropdown (w-[230px], h-[42px], rounded-full, bg-[#F9FAFB], border border-slate-200) */}

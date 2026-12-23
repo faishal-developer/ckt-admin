@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
@@ -217,7 +217,7 @@ export const ProductAnalyticsTable: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleToggleSelect(row.id)}
-                        className={`w-[22px] h-[22px] rounded-[4.5px] border border-[#AAAAAA] flex items-center justify-center cursor-pointer transition-colors ${
+                        className={`w-[22px] h-[22px] rounded-[4.5px] border border-slate-300 flex items-center justify-center cursor-pointer transition-colors ${
                           isSelected ? "bg-[#1877F2] border-[#1877F2]" : "bg-white"
                         }`}
                         title="Select Row"

@@ -20,12 +20,12 @@ export default function CustomerEngagementAnalyticsPage() {
         }`}
       >
         {/* Section 1: Hero KPI Summary Banner */}
-        <div className={isProductBase ? "max-w-[1080px]" : "w-full"}>
+        <div className={isProductBase ? "" : "w-full"}>
           <EngagementHeroBanner />
         </div>
 
         {/* Section 2: Category Filter Bar */}
-        <div className={isProductBase ? "max-w-[1080px]" : "w-full"}>
+        <div className={isProductBase ? "" : "w-full"}>
           <EngagementFilterBar activeTab={activeTab} onTabChange={setActiveTab} />
         </div>
 

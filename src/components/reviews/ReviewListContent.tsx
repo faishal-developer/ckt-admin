@@ -208,7 +208,7 @@ export const ReviewListContent: React.FC = () => {
 
       {/* Reviews Data Table Section */}
       <div className="w-full overflow-x-auto pb-2 no-scrollbar">
-        <div className="space-y-2.5 min-w-[1080px]">
+        <div className="space-y-1 min-w-[1080px]">
           <ReviewTableHeader
             allSelected={reviews.length > 0 && selectedIds.size === reviews.length}
             onSelectAll={handleSelectAll}

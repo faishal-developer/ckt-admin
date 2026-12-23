@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import {
@@ -42,27 +42,27 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[60px] rounded-[5px] bg-[#E2EDF4] px-4 sm:px-7 py-2.5 flex flex-wrap items-center justify-between gap-4">
+    <div className="w-full mx-auto min-h-[44px] rounded-[5px] bg-[#E2EDF4] px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2.5">
       {/* Left Controls */}
-      <div className="flex items-center gap-3">
-        {/* Selected count box: "2 Select" (w-[150px], h-[42px], rounded-[5px], bg-white, border border-slate-200, font-bold text-[#808080]) */}
-        <div className="w-[150px] h-[42px] rounded-[5px] bg-white border border-slate-200 flex items-center justify-center text-sm font-bold text-[#808080] shadow-xs">
+      <div className="flex items-center gap-2">
+        {/* Selected count box */}
+        <div className="h-[32px] px-3 rounded-[5px] bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-[#808080] shadow-xs">
           {selectedCount} Select
         </div>
 
-        {/* Per-page dropdown: "10" with downward chevron (w-[100px], h-[42px], rounded-[5px], bg-white, border border-slate-200, font-bold text-[#808080]) */}
-        <div className="relative w-[100px] h-[42px]">
+        {/* Per-page dropdown */}
+        <div className="relative w-[76px] h-[32px]">
           <button
             type="button"
             onClick={() => setIsSizeOpen((prev) => !prev)}
-            className="w-full h-full rounded-[5px] bg-white border border-slate-200 px-3 flex items-center justify-between text-sm font-bold text-[#808080] shadow-xs focus:outline-none cursor-pointer"
+            className="w-full h-full rounded-[5px] bg-white border border-slate-200 px-2.5 flex items-center justify-between text-xs font-bold text-[#808080] shadow-xs focus:outline-none cursor-pointer"
           >
             <span>{pageSize}</span>
-            <ChevronDown className="w-4 h-4 text-[#808080]" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#808080]" />
           </button>
 
           {isSizeOpen && (
-            <div className="absolute left-0 bottom-[46px] w-full bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-20">
+            <div className="absolute left-0 bottom-[36px] w-full bg-white border border-slate-200 rounded-[5px] shadow-lg py-1 z-20">
               {[10, 20, 50].map((size) => (
                 <button
                   key={size}
@@ -85,24 +85,24 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
         </div>
       </div>
 
-      {/* Center Pagination (40px circles) */}
-      <div className="flex items-center gap-2">
+      {/* Center Pagination (32px circles) */}
+      <div className="flex items-center gap-1.5">
         {/* First Page (|<) */}
         <button
           type="button"
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
-          className="w-[40px] h-[40px] rounded-full bg-white flex items-center justify-center text-[#808080] hover:text-[#1877F2] transition-colors shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="w-[32px] h-[32px] rounded-full bg-white flex items-center justify-center text-[#808080] hover:text-[#1877F2] transition-colors shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           title="First Page"
         >
-          <ChevronsLeft className="w-4 h-4" />
+          <ChevronsLeft className="w-3.5 h-3.5" />
         </button>
 
         {/* Page 1 */}
         <button
           type="button"
           onClick={() => onPageChange(1)}
-          className={`w-[40px] h-[40px] rounded-full flex items-center justify-center text-sm font-bold shadow-xs transition-colors cursor-pointer ${
+          className={`w-[32px] h-[32px] rounded-full flex items-center justify-center text-xs font-bold shadow-xs transition-colors cursor-pointer ${
             currentPage === 1
               ? "bg-[#1877F2] text-white"
               : "bg-white text-[#808080] hover:bg-gray-50"
@@ -116,7 +116,7 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
           <button
             type="button"
             onClick={() => onPageChange(2)}
-            className={`w-[40px] h-[40px] rounded-full flex items-center justify-center text-sm font-bold shadow-xs transition-colors cursor-pointer ${
+            className={`w-[32px] h-[32px] rounded-full flex items-center justify-center text-xs font-bold shadow-xs transition-colors cursor-pointer ${
               currentPage === 2
                 ? "bg-[#1877F2] text-white"
                 : "bg-white text-[#808080] hover:bg-gray-50"
@@ -131,7 +131,7 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
           <button
             type="button"
             onClick={() => onPageChange(3)}
-            className={`w-[40px] h-[40px] rounded-full flex items-center justify-center text-sm font-bold shadow-xs transition-colors cursor-pointer ${
+            className={`w-[32px] h-[32px] rounded-full flex items-center justify-center text-xs font-bold shadow-xs transition-colors cursor-pointer ${
               currentPage === 3
                 ? "bg-[#1877F2] text-white"
                 : "bg-white text-[#808080] hover:bg-gray-50"
@@ -141,19 +141,19 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
           </button>
         )}
 
-        {/* Ellipsis (...... in #666666) */}
+        {/* Ellipsis */}
         {totalPages > 4 && (
-          <span className="px-1 text-[12px] font-bold text-[#666666] tracking-widest select-none">
+          <span className="px-1 text-[11px] font-bold text-[#666666] tracking-widest select-none">
             ......
           </span>
         )}
 
-        {/* Page 25 / Last page if > 3 */}
+        {/* Last page if > 3 */}
         {totalPages > 3 && (
           <button
             type="button"
             onClick={() => onPageChange(totalPages)}
-            className={`w-[40px] h-[40px] rounded-full flex items-center justify-center text-sm font-bold shadow-xs transition-colors cursor-pointer ${
+            className={`w-[32px] h-[32px] rounded-full flex items-center justify-center text-xs font-bold shadow-xs transition-colors cursor-pointer ${
               currentPage === totalPages
                 ? "bg-[#1877F2] text-white"
                 : "bg-white text-[#808080] hover:bg-gray-50"
@@ -168,28 +168,28 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
           type="button"
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
-          className="w-[40px] h-[40px] rounded-full bg-white flex items-center justify-center text-[#808080] hover:text-[#1877F2] transition-colors shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="w-[32px] h-[32px] rounded-full bg-white flex items-center justify-center text-[#808080] hover:text-[#1877F2] transition-colors shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           title="Last Page"
         >
-          <ChevronsRight className="w-4 h-4" />
+          <ChevronsRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Right Info & Export */}
-      <div className="flex items-center gap-3">
-        {/* Fraction badge box: "3/25" (w-[100px], h-[42px], rounded-[5px], bg-white, border border-slate-200, font-bold text-[#808080]) */}
-        <div className="w-[100px] h-[42px] rounded-[5px] bg-white border border-slate-200 flex items-center justify-center text-sm font-bold text-[#808080] shadow-xs">
+      <div className="flex items-center gap-2">
+        {/* Fraction badge box */}
+        <div className="h-[32px] px-3 rounded-[5px] bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-[#808080] shadow-xs">
           {currentPage}/{totalPages}
         </div>
 
-        {/* Label: "Total: 130" (font-bold text-[#808080]) */}
-        <span className="text-sm font-bold text-[#808080]">
+        {/* Total label */}
+        <span className="text-xs font-bold text-[#808080]">
           Total: {totalRecords}
         </span>
 
-        {/* Form: "Go To" + jump input (w-[75px], h-[42px]) */}
-        <form onSubmit={handleJumpSubmit} className="flex items-center gap-2">
-          <span className="text-sm font-bold text-[#808080]">Go To</span>
+        {/* Go To input */}
+        <form onSubmit={handleJumpSubmit} className="flex items-center gap-1.5">
+          <span className="text-xs font-bold text-[#808080]">Go To</span>
           <input
             type="number"
             min={1}
@@ -197,18 +197,18 @@ export const StockPaginationFooter: React.FC<StockPaginationFooterProps> = ({
             value={jumpPage}
             onChange={(e) => setJumpPage(e.target.value)}
             placeholder="#"
-            className="w-[75px] h-[42px] rounded-[5px] bg-white border border-slate-200 px-2 text-center text-sm font-bold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
+            className="w-[56px] h-[32px] rounded-[5px] bg-white border border-slate-200 px-2 text-center text-xs font-bold text-[#4D4D4D] focus:outline-none focus:border-[#1877F2]"
           />
         </form>
 
-        {/* Export button: 40px white circle with document-search icon (#808080) */}
+        {/* Export button */}
         <button
           type="button"
           onClick={onExportCsv}
-          className="w-[40px] h-[40px] rounded-full bg-white flex items-center justify-center text-[#808080] hover:text-[#1877F2] hover:bg-gray-50 transition-colors shadow-xs cursor-pointer"
+          className="w-[32px] h-[32px] rounded-full bg-white flex items-center justify-center text-[#808080] hover:text-[#1877F2] hover:bg-gray-50 transition-colors shadow-xs cursor-pointer"
           title="Export CSV Stock Report"
         >
-          <FileSpreadsheet className="w-4 h-4" />
+          <FileSpreadsheet className="w-3.5 h-3.5" />
         </button>
       </div>
     </div>

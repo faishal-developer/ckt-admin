@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useState } from "react";
 import {
@@ -396,7 +396,7 @@ export const HotNewsPageContent: React.FC = () => {
 
       {/* CRUD Table */}
       <div className="w-full overflow-x-auto pb-2">
-        <div className="min-w-[820px] space-y-2.5">
+        <div className="min-w-[820px] space-y-0 divide-y divide-slate-200">
           <div className="h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-4 grid grid-cols-[64px_1fr_180px_110px_110px_110px] items-center gap-3 text-[13px] font-semibold text-[#4D4D4D]">
             <span className="text-center">Order</span>
             <span>Headline (EN / BN)</span>

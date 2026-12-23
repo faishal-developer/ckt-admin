@@ -6,6 +6,7 @@ import { PackageDiscountFilterBar } from "./PackageDiscountFilterBar";
 import { PackageDiscountTable } from "./PackageDiscountTable";
 import { PackageDiscountSummaryFooter } from "./PackageDiscountSummaryFooter";
 import { PackageDiscountModal } from "./PackageDiscountModal";
+import { TablePaginationFooter } from "@/components/dashboard/TablePaginationFooter";
 import {
   PackageTabId,
   PackageSortOption,
@@ -25,6 +26,8 @@ export const PackageDiscountPageContent: React.FC = () => {
   const [sortBy, setSortBy] = useState<PackageSortOption>("default");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [inspectedPackage, setInspectedPackage] = useState<PackageDiscountRow | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   // Filter & sort rows based on activeTab, searchQuery, and sortBy
   const displayedRows = useMemo(() => {
@@ -72,6 +75,59 @@ export const PackageDiscountPageContent: React.FC = () => {
 
     return result;
   }, [packages, activeTab, searchQuery, sortBy]);
+
+  const totalRecords = displayedRows.length;
+  const totalPages = Math.max(1, Math.ceil(totalRecords / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedRows = displayedRows.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize
+  );
+
+  const handleExportCsv = () => {
+    const headers = [
+      "SN",
+      "Package Code",
+      "Package Name",
+      "Bundle Count",
+      "Type",
+      "Discount Value",
+      "Regular Price",
+      "Package Price",
+      "Orders",
+      "Status",
+    ];
+    const rowsToExport =
+      selectedIds.size > 0
+        ? displayedRows.filter((r) => selectedIds.has(r.id))
+        : displayedRows;
+    const csvLines = [
+      headers.join(","),
+      ...rowsToExport.map((r) =>
+        [
+          r.sn,
+          r.packageCode,
+          `"${r.packageName.replace(/"/g, '""')}"`,
+          r.bundleCount,
+          r.discountTypeLabel,
+          r.discountValue,
+          r.regularPrice,
+          r.packagePrice,
+          r.orderCount,
+          r.isActive ? "Active" : "Inactive",
+        ].join(",")
+      ),
+    ];
+    const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "package-discount-report.csv";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
 
   // Selection handlers
   const handleToggleSelect = (id: string) => {
@@ -129,18 +185,22 @@ export const PackageDiscountPageContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto space-y-5 pb-14">
+    <div className="w-full mx-auto space-y-5 pb-14">
       {/* 1. Gradient Hero Banner & 8-Card KPI Grid */}
       <PackageDiscountHero kpis={MOCK_PACKAGE_KPIS} />
 
       {/* 2. Search, Sort & 4-Tab Switcher Card */}
       <PackageDiscountFilterBar
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={(q) => {
+          setSearchQuery(q);
+          setCurrentPage(1);
+        }}
         activeTab={activeTab}
         onTabChange={(tab) => {
           setActiveTab(tab);
           setSelectedIds(new Set()); // Reset selection on tab change
+          setCurrentPage(1);
         }}
         sortBy={sortBy}
         onSortChange={setSortBy}
@@ -162,7 +222,7 @@ export const PackageDiscountPageContent: React.FC = () => {
 
       {/* 4. Package Bundle Data Table */}
       <PackageDiscountTable
-        rows={displayedRows}
+        rows={paginatedRows}
         selectedIds={selectedIds}
         onToggleSelect={handleToggleSelect}
         onToggleSelectAll={handleToggleSelectAll}
@@ -176,7 +236,22 @@ export const PackageDiscountPageContent: React.FC = () => {
         selectedCount={selectedIds.size}
       />
 
-      {/* 6. Detail Inspection Modal */}
+      {/* 6. Common Pagination Footer */}
+      <TablePaginationFooter
+        selectedCount={selectedIds.size}
+        currentPage={safePage}
+        totalPages={totalPages}
+        pageSize={pageSize}
+        totalRecords={totalRecords}
+        onPageChange={setCurrentPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setCurrentPage(1);
+        }}
+        onExportClick={handleExportCsv}
+      />
+
+      {/* 7. Detail Inspection Modal */}
       <PackageDiscountModal
         packageItem={inspectedPackage}
         onClose={() => setInspectedPackage(null)}

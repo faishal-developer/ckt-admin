@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -61,7 +61,7 @@ export const ProductBaseFooter: React.FC<ProductBaseFooterProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[1080px] mt-[20px] h-[60px] bg-[#E2EDF4] rounded-[5px] px-[30px] flex items-center justify-between gap-3 overflow-x-auto scrollbar-none">
+    <div className="w-full mt-[20px] h-[60px] bg-[#E2EDF4] rounded-[5px] px-[30px] flex items-center justify-between gap-3 overflow-x-auto scrollbar-none">
       {/* 1. Bulk Action Dropdown */}
       <div className="relative shrink-0" ref={bulkRef}>
         <button

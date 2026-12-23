@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { Search, ChevronDown, Check, Cpu, Pencil } from "lucide-react";
@@ -144,12 +144,12 @@ export const ProductBasePanel: React.FC = () => {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-3">
       {/* A. Search & Funnel Filter Card */}
-      <div className="mt-6 bg-white rounded-[5px] border border-slate-200 p-5 space-y-4">
+      <div className="bg-white rounded-[5px] border border-slate-200 px-4 py-3 space-y-2.5">
         {/* Top Row: Search & Sort */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex-1 max-w-[700px] h-[40px] bg-[#F9FAFB] border border-slate-200 rounded-full px-5 flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex-1 max-w-[700px] h-[34px] bg-[#F9FAFB] border border-slate-200 rounded-full px-5 flex items-center justify-between hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
             <input
               type="text"
               value={searchQuery}
@@ -164,7 +164,7 @@ export const ProductBasePanel: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsSortOpen((prev) => !prev)}
-              className="w-full h-[40px] bg-[#F9FAFB] border border-slate-200 rounded-full px-5 flex items-center justify-between cursor-pointer"
+              className="w-full h-[34px] bg-[#F9FAFB] border border-slate-200 rounded-full px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]"
             >
               <span className="text-sm font-medium text-[#9CA3AF] truncate">
                 {sortOption === "most-viewed" ? "Sort By" : currentSortLabel}
@@ -173,7 +173,7 @@ export const ProductBasePanel: React.FC = () => {
             </button>
 
             {isSortOpen && (
-              <div className="absolute top-[46px] right-0 w-full bg-white border border-slate-200 rounded-[8px] shadow-lg py-1.5 z-30">
+              <div className="absolute top-[40px] right-0 w-full bg-white border border-slate-200 rounded-[8px] shadow-lg py-1.5 z-30">
                 {PRODUCT_SORT_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -197,7 +197,7 @@ export const ProductBasePanel: React.FC = () => {
         </div>
 
         {/* Bottom Row: Funnel Stage Sub-Tabs */}
-        <div className="bg-[#F9FAFB] rounded-[32.5px] p-2.5 flex flex-wrap items-center justify-between gap-2 overflow-x-auto">
+        <div className="bg-[#F9FAFB] rounded-full px-2 py-1.5 flex flex-wrap items-center justify-between gap-2 overflow-x-auto">
           {FUNNEL_FILTER_TABS.map((tab) => {
             const isActive = activeFunnel === tab.id;
             return (
@@ -205,10 +205,10 @@ export const ProductBasePanel: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveFunnel(tab.id)}
-                className={`h-[45px] min-w-[150px] rounded-full text-sm font-medium transition-all flex items-center justify-center shrink-0 cursor-pointer ${
+                className={`h-[32px] min-w-[150px] rounded-full text-sm font-medium transition-colors flex items-center justify-center shrink-0 cursor-pointer border ${
                   isActive
-                    ? "bg-[#1877F2] text-white border border-slate-200 shadow-xs"
-                    : "bg-white text-[#4D4D4D] border border-slate-200 hover:shadow-xs"
+                    ? "bg-[#1877F2] text-white border-[#1877F2] shadow-xs"
+                    : "bg-white text-[#4D4D4D] border-slate-200 hover:border-[#1877F2]/70 hover:text-[#1877F2]"
                 }`}
               >
                 {tab.label}
@@ -220,9 +220,9 @@ export const ProductBasePanel: React.FC = () => {
 
       {/* B. Product Analytics Data Table */}
       <div className="w-full overflow-x-auto">
-        <div className="min-w-[1200px]">
+        <div className="w-full min-w-[1200px] border border-slate-200 rounded-[5px] bg-white overflow-hidden divide-y divide-slate-200">
           {/* Table Header Bar */}
-          <div className="mt-6 bg-[#F9FAFB] border border-slate-200 rounded-[2px] h-[42px] px-5 flex items-center text-[13px] font-medium text-[#4D4D4D]">
+          <div className="bg-[#F9FAFB] h-[42px] px-5 flex items-center text-[13px] font-medium text-[#4D4D4D]">
             <div className="w-10">
               <button
                 type="button"
@@ -260,14 +260,14 @@ export const ProductBasePanel: React.FC = () => {
           </div>
 
           {/* Product Row Cards */}
-          <div className="mt-2.5 space-y-2.5">
+          <div className="divide-y divide-slate-200">
             {filteredProducts.map((p) => {
               const isSelected = selectedIds.has(p.id);
               return (
                 <div
                   key={p.id}
-                  className={`bg-white border rounded-[5px] p-3.5 min-h-[119px] flex items-center gap-3 hover:border-slate-200 transition-colors ${
-                    isSelected ? "border-[#1877F2] bg-[#F4F8FB]/30" : "border-[#E2E8F0]"
+                  className={`px-5 py-2.5 flex items-center gap-3 transition-colors ${
+                    isSelected ? "bg-[#F4F8FB]/70" : "bg-white hover:bg-slate-50/60"
                   }`}
                 >
                   {/* Row Checkbox */}
@@ -275,7 +275,7 @@ export const ProductBasePanel: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleToggleRow(p.id)}
-                      className={`w-[24px] h-[25px] rounded-[5px] border-[0.5px] border-[#777777] flex items-center justify-center cursor-pointer ${
+                      className={`w-[24px] h-[25px] rounded-[5px] border border-slate-200 flex items-center justify-center cursor-pointer ${
                         isSelected ? "bg-[#1877F2] border-[#1877F2]" : "bg-white"
                       }`}
                     >
@@ -294,7 +294,7 @@ export const ProductBasePanel: React.FC = () => {
 
                   {/* Product Thumbnail */}
                   <div className="w-20">
-                    <div className="w-[69px] h-[69px] rounded-[4.5px] bg-[#F1F4F7] border border-[#777777] overflow-hidden flex items-center justify-center">
+                    <div className="w-[69px] h-[69px] rounded-[4.5px] bg-[#F1F4F7] border border-slate-300 overflow-hidden flex items-center justify-center">
                       <Cpu className="w-7 h-7 text-[#777777]/70" />
                     </div>
                   </div>

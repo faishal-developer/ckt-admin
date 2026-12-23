@@ -11,7 +11,7 @@ export const metadata = {
 export default function TransactionsPage() {
   return (
     <AdminShell>
-      <div className="w-full max-w-[1080px] mx-auto px-2 sm:px-4 py-4">
+      <div className="w-full mx-auto px-2 sm:px-4 py-4">
         <TransactionManagementContent />
       </div>
     </AdminShell>

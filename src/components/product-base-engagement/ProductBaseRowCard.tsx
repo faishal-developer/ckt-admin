@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import { Check, ChevronRight, Pencil, CheckCircle2, X } from "lucide-react";
@@ -57,12 +57,12 @@ export const ProductBaseRowCard: React.FC<ProductBaseRowCardProps> = ({
       }`}
     >
       <div className="w-full grid grid-cols-[36px_36px_minmax(340px,1fr)_120px_85px_85px_75px_105px_105px] items-center gap-3">
-        {/* Col 1: Checkbox (24px x 24px, rounded-[5px], border-[0.5px] border-[#777777]) */}
+        {/* Col 1: Checkbox (24px x 24px, rounded-[5px], border border-slate-200) */}
         <div className="flex items-center">
           <button
             type="button"
             onClick={() => onToggleSelect(item.id)}
-            className={`w-[24px] h-[24px] rounded-[5px] border-[0.5px] border-[#777777] flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-[24px] h-[24px] rounded-[5px] border border-slate-200 flex items-center justify-center transition-colors cursor-pointer ${
               isSelected ? "bg-[#1877F2] border-[#1877F2]" : "bg-white"
             }`}
             aria-label={`Select product ${item.sku}`}
@@ -82,7 +82,7 @@ export const ProductBaseRowCard: React.FC<ProductBaseRowCardProps> = ({
         <div className="flex items-start gap-4">
           {/* Thumbnail & SKU Block */}
           <div className="flex flex-col items-center shrink-0">
-            <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-[#777777] flex items-center justify-center overflow-hidden">
+            <div className="w-[69px] h-[69px] rounded-[5px] bg-[#F1F4F7] border border-slate-300 flex items-center justify-center overflow-hidden">
               <svg
                 className="w-8 h-8 text-[#777777]"
                 viewBox="0 0 24 24"

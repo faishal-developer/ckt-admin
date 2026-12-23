@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import {
@@ -17,7 +17,7 @@ interface CouponSummaryViewProps {
 
 export const CouponSummaryView: React.FC<CouponSummaryViewProps> = ({ summary }) => {
   return (
-    <div className="w-full max-w-[1080px] mx-auto mt-[40px] space-y-6">
+    <div className="w-full mx-auto mt-[40px] space-y-6">
       {/* Top 4 Summary Metric Highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1 */}

@@ -49,7 +49,7 @@ export const ProductBaseToolbar: React.FC<ProductBaseToolbarProps> = ({
     "Sort By";
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto bg-white border border-slate-200 rounded-[5px] px-4 py-3 space-y-3">
+    <div className="w-full mx-auto bg-white border border-slate-200 rounded-[5px] px-4 py-3 space-y-3">
       {/* Top Row (Search + Sort) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Keyword Search Input */}

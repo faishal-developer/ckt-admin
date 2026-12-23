@@ -35,7 +35,7 @@ export const ProductBaseControlCard: React.FC<ProductBaseControlCardProps> = ({
     "Short By";
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto bg-white rounded-[5px] border border-slate-200 p-4 sm:p-5 space-y-4 shadow-xs">
+    <div className="w-full mx-auto bg-white rounded-[5px] border border-slate-200 p-4 sm:p-5 space-y-4 shadow-xs">
       {/* Top Row: Search & Sort Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Left Search Input (w-[700px], h-[40px], rounded-full, bg-[#F9FAFB], border border-slate-200) */}
@@ -106,7 +106,7 @@ export const ProductBaseControlCard: React.FC<ProductBaseControlCardProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => onTabChange(tab.id)}
-                className={`w-[140px] h-[45px] rounded-full border border-slate-200 text-[13px] transition-all flex items-center justify-center shrink-0 cursor-pointer ${
+                className={`w-[140px] h-[32px] rounded-full border border-slate-200 text-[13px] transition-all flex items-center justify-center shrink-0 cursor-pointer ${
                   isActive
                     ? "bg-[#1877F2] text-white font-semibold shadow-xs border-[#1877F2]"
                     : "bg-white text-[#4D4D4D] hover:bg-gray-50"

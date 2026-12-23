@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import {
@@ -117,7 +117,7 @@ export const CategoryBasePanel: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* 1. Search & Filter Bar */}
-      <div className="w-full bg-white border border-[#4B5563] rounded-[10px] p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div className="w-full bg-white border border-slate-200 rounded-[10px] p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         <div className="relative flex-1 min-w-[280px]">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#808080]" />
           <input
@@ -162,9 +162,10 @@ export const CategoryBasePanel: React.FC = () => {
       </div>
 
       {/* 2. Category Performance Table */}
-      <div className="w-full space-y-3">
-        {/* Table Header */}
-        <div className="w-full bg-[#F9FAFB] border border-[#4B5563] rounded-[10px] px-4 py-3 flex items-center text-xs font-bold text-[#4D4D4D] shadow-sm select-none">
+      <div className="w-full overflow-x-auto">
+        <div className="w-full min-w-[1080px] border border-slate-200 rounded-[5px] bg-white overflow-hidden divide-y divide-slate-200">
+          {/* Table Header */}
+          <div className="w-full bg-[#F9FAFB] px-4 py-3 flex items-center text-xs font-bold text-[#4D4D4D] select-none">
           <div className="w-[40px] flex items-center justify-center">
             <button
               type="button"
@@ -189,14 +190,14 @@ export const CategoryBasePanel: React.FC = () => {
         </div>
 
         {/* Category Rows */}
-        <div className="space-y-3">
+        <div className="divide-y divide-slate-200">
           {filteredCategories.map((cat) => {
             const isSelected = selectedIds.has(cat.id);
             return (
               <div
                 key={cat.id}
-                className={`w-full bg-white border rounded-[10px] px-4 py-4 flex items-center text-xs text-[#4D4D4D] shadow-sm transition-all ${
-                  isSelected ? "border-[#1877F2] ring-1 ring-[#1877F2]/20" : "border-[#E2E8F0] hover:border-slate-200"
+                className={`w-full px-4 py-3 flex items-center text-xs text-[#4D4D4D] transition-colors ${
+                  isSelected ? "bg-[#F4F8FB]/70" : "bg-white hover:bg-slate-50/60"
                 }`}
               >
                 <div className="w-[40px] flex items-center justify-center">
@@ -258,6 +259,7 @@ export const CategoryBasePanel: React.FC = () => {
             );
           })}
         </div>
+      </div>
       </div>
 
       {/* 3. Summary Footer Card */}

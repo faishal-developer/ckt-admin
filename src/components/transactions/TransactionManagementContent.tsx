@@ -216,7 +216,7 @@ export const TransactionManagementContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto space-y-5 pb-12 font-sans">
+    <div className="w-full mx-auto space-y-5 pb-12 font-sans">
       {/* 1. Top Transaction Summary Hero Banner */}
       <TransactionHeroBanner
         onSelectFilter={handleKpiFilter}

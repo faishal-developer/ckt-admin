@@ -59,7 +59,7 @@ export const ProductAnalyticsRowCard: React.FC<ProductAnalyticsRowCardProps> = (
 
         {/* Thumbnail Box & Tag */}
         <div className="flex flex-col items-center shrink-0">
-          <div className="w-[69px] h-[69px] bg-[#F2F2F2] border border-[#777777] rounded-[5px] flex items-center justify-center overflow-hidden shrink-0 relative shadow-inner">
+          <div className="w-[69px] h-[69px] bg-[#F2F2F2] border border-slate-300 rounded-[5px] flex items-center justify-center overflow-hidden shrink-0 relative shadow-inner">
             <Package className="w-8 h-8 text-[#777777] stroke-[1.5]" />
           </div>
           <span className="text-[11px] font-bold text-[#4D4D4D] text-center mt-1 tracking-tight">

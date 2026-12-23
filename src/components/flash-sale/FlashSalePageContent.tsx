@@ -4,11 +4,13 @@ import React, { useState, useMemo } from "react";
 import { FlashSaleInsightsBanner } from "./FlashSaleInsightsBanner";
 import { FlashSaleFilterBar } from "./FlashSaleFilterBar";
 import { FlashSaleTable } from "./FlashSaleTable";
+import { ActiveFlashOrdersTable } from "./ActiveFlashOrdersTable";
 import { FlashSaleSummaryFooter } from "./FlashSaleSummaryFooter";
 import { FlashSaleDetailModal } from "./FlashSaleDetailModal";
 import { CreateFlashSaleModal } from "./CreateFlashSaleModal";
 import {
   FlashSaleCampaign,
+  FlashSaleFormData,
   ViewMode,
   SortOption,
   FlashSaleSummaryTotals,
@@ -27,6 +29,7 @@ export const FlashSalePageContent: React.FC = () => {
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [inspectedCampaign, setInspectedCampaign] = useState<FlashSaleCampaign | null>(null);
+  const [editingCampaign, setEditingCampaign] = useState<FlashSaleCampaign | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   // 1. Search Filtering & Sorting
@@ -147,6 +150,67 @@ export const FlashSalePageContent: React.FC = () => {
     setCampaigns((prev) => [newCampaign, ...prev]);
   };
 
+  const handleUpdateFlashSale = (campaignId: string, updated: FlashSaleFormData) => {
+    const startObj = new Date(updated.startDate);
+    const endObj = updated.endDate ? new Date(updated.endDate) : null;
+    const formatDate = (d: Date) =>
+      `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(
+        2,
+        "0"
+      )}/${d.getFullYear()}`;
+    const formatTime = (d: Date) =>
+      d.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      });
+
+    setCampaigns((prev) =>
+      prev.map((c) => {
+        if (c.id !== campaignId) return c;
+        const firstItem = updated.items[0];
+        const nextTotalStock =
+          updated.items.reduce((sum, it) => sum + (Number(it.flashStock) || 0), 0) ||
+          c.totalStock;
+        const nextStatus = updated.isActive
+          ? c.status === "Inactive"
+            ? "Running"
+            : c.status
+          : "Inactive";
+        const nextCampaign: FlashSaleCampaign = {
+          ...c,
+          name: updated.name,
+          nameLine2: updated.bannerText || undefined,
+          startTime: Number.isNaN(startObj.getTime()) ? c.startTime : formatTime(startObj),
+          startDate: Number.isNaN(startObj.getTime()) ? c.startDate : formatDate(startObj),
+          endTime:
+            endObj && !Number.isNaN(endObj.getTime()) ? formatTime(endObj) : c.endTime,
+          endDate:
+            endObj && !Number.isNaN(endObj.getTime()) ? formatDate(endObj) : c.endDate,
+          discountLabel: updated.discountType === "PERCENTAGE" ? "% Pct" : "Flat",
+          discountScope: updated.items.some((i) => i.targetType === "CATEGORY")
+            ? "On Category"
+            : "On Product",
+          discountVariant:
+            updated.discountType === "PERCENTAGE" ? "pct-blue" : "flat-purple",
+          discountValueNumber:
+            firstItem && firstItem.flashPrice !== ""
+              ? Number(firstItem.flashPrice)
+              : c.discountValueNumber,
+          totalStock: nextTotalStock,
+          remainingStock: Math.min(c.remainingStock, nextTotalStock),
+          productCount: updated.items.length || c.productCount,
+          status: nextStatus,
+        };
+        if (inspectedCampaign && inspectedCampaign.id === campaignId) {
+          setInspectedCampaign(nextCampaign);
+        }
+        return nextCampaign;
+      })
+    );
+  };
+
   const handleToggleCampaignStatus = (id: string) => {
     setCampaigns((prev) =>
       prev.map((c) => {
@@ -182,7 +246,7 @@ export const FlashSalePageContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto space-y-5 pb-12">
+    <div className="w-full mx-auto space-y-5 pb-12">
       {/* 1. Hero Banner with 8 KPI Cards */}
       <FlashSaleInsightsBanner kpis={MOCK_FLASH_SALE_KPIS} />
 
@@ -194,11 +258,14 @@ export const FlashSalePageContent: React.FC = () => {
         onViewModeChange={setViewMode}
         sortBy={sortBy}
         onSortChange={setSortBy}
-        onOpenCreateModal={() => setIsCreateModalOpen(true)}
+        onOpenCreateModal={() => {
+          setEditingCampaign(null);
+          setIsCreateModalOpen(true);
+        }}
       />
 
-      {/* 3. Bulk Action Alert (when rows selected) */}
-      {selectedIds.size > 0 && (
+      {/* 3. Bulk Action Alert (when rows selected in Summary view) */}
+      {viewMode === "summary" && selectedIds.size > 0 && (
         <div className="bg-[#DBE5FF]/40 border border-[#1877F2]/40 rounded-[5px] px-5 py-2.5 flex items-center justify-between text-xs text-[#1877F2] font-semibold animate-in fade-in duration-150">
           <span>{selectedIds.size} Campaign{selectedIds.size > 1 ? "s" : ""} Selected</span>
           <button
@@ -211,22 +278,32 @@ export const FlashSalePageContent: React.FC = () => {
         </div>
       )}
 
-      {/* 4. Campaign Data Table */}
-      <FlashSaleTable
-        campaigns={filteredCampaigns}
-        selectedIds={selectedIds}
-        onToggleSelect={handleToggleSelect}
-        onToggleSelectAll={handleToggleSelectAll}
-        viewMode={viewMode}
-        onInspectCampaign={setInspectedCampaign}
-      />
+      {/* 4. Data Table & Footer (switched by viewMode) */}
+      {viewMode === "details" ? (
+        <ActiveFlashOrdersTable searchQuery={searchQuery} />
+      ) : (
+        <>
+          <FlashSaleTable
+            campaigns={filteredCampaigns}
+            selectedIds={selectedIds}
+            onToggleSelect={handleToggleSelect}
+            onToggleSelectAll={handleToggleSelectAll}
+            viewMode={viewMode}
+            onInspectCampaign={setInspectedCampaign}
+            onEditCampaign={(cmp) => {
+              setEditingCampaign(cmp);
+              setIsCreateModalOpen(true);
+            }}
+          />
 
-      {/* 5. Bottom Aggregate Summary Footer */}
-      <FlashSaleSummaryFooter
-        totals={derivedTotals}
-        isSelectionActive={selectedIds.size > 0}
-        selectedCount={selectedIds.size}
-      />
+          {/* 5. Bottom Aggregate Summary Footer */}
+          <FlashSaleSummaryFooter
+            totals={derivedTotals}
+            isSelectionActive={selectedIds.size > 0}
+            selectedCount={selectedIds.size}
+          />
+        </>
+      )}
 
       {/* 6. Quick Inspection Modal */}
       <FlashSaleDetailModal
@@ -235,12 +312,20 @@ export const FlashSalePageContent: React.FC = () => {
         onToggleStatus={handleToggleCampaignStatus}
       />
 
-      {/* 7. Create Flash Sale Modal */}
-      <CreateFlashSaleModal
-        isOpen={isCreateModalOpen}
-        onClose={() => setIsCreateModalOpen(false)}
-        onSuccess={handleCreatedFlashSale}
-      />
+      {/* 7. Create / Edit Flash Sale Modal */}
+      {isCreateModalOpen && (
+        <CreateFlashSaleModal
+          key={editingCampaign ? `edit-${editingCampaign.id}` : "create-new"}
+          isOpen={isCreateModalOpen}
+          onClose={() => {
+            setIsCreateModalOpen(false);
+            setEditingCampaign(null);
+          }}
+          onSuccess={handleCreatedFlashSale}
+          editingCampaign={editingCampaign}
+          onUpdate={handleUpdateFlashSale}
+        />
+      )}
     </div>
   );
 };

@@ -49,7 +49,22 @@ export const FlashSaleFilterBar: React.FC<FlashSaleFilterBarProps> = ({
     SORT_OPTIONS.find((opt) => opt.value === sortBy)?.label || "Newest First";
 
   return (
-    <div className="mt-5 bg-white border border-slate-200 rounded-[5px] px-5 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+    <div className="mt-4 space-y-2.5">
+      {/* Primary CTA placed outside top-right of the filter bar */}
+      {onOpenCreateModal && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={onOpenCreateModal}
+            className="h-[38px] px-5 rounded-full bg-[#1877F2] hover:bg-[#166fe5] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors shrink-0 cursor-pointer"
+          >
+            <Plus className="w-4 h-4 text-white" />
+            <span>Create Flash Sale</span>
+          </button>
+        </div>
+      )}
+
+      <div className="bg-white border border-slate-200 rounded-[5px] px-5 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
       {/* 1. Search Pill Input (Left) */}
       <div className="relative w-full sm:w-[380px]">
         <div className="w-full h-[42px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
@@ -87,7 +102,7 @@ export const FlashSaleFilterBar: React.FC<FlashSaleFilterBarProps> = ({
               : "bg-white text-[#4D4D4D] border border-slate-200 hover:bg-slate-50"
           }`}
         >
-          Flash Details
+          Active Flash Orders
         </button>
       </div>
 
@@ -137,18 +152,7 @@ export const FlashSaleFilterBar: React.FC<FlashSaleFilterBarProps> = ({
           </div>
         )}
       </div>
-
-      {/* 4. Primary CTA: Create Flash Sale */}
-      {onOpenCreateModal && (
-        <button
-          type="button"
-          onClick={onOpenCreateModal}
-          className="h-[42px] px-6 rounded-full bg-[#1877F2] hover:bg-[#166fe5] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors shrink-0 cursor-pointer"
-        >
-          <Plus className="w-4 h-4 text-white" />
-          <span>Create Flash Sale</span>
-        </button>
-      )}
+      </div>
     </div>
   );
 };

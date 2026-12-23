@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useRef } from 'react';
 import { Image as ImageIcon, Folder, Trash2, ChevronDown } from 'lucide-react';
@@ -176,7 +176,7 @@ export const CouponGeneralInfoSection: React.FC<CouponGeneralInfoSectionProps> =
         </label>
         <div className="flex items-center gap-4">
           {/* 74x74 Preview Box */}
-          <div className="w-[74px] h-[74px] rounded-[5px] bg-[#E2E8F0] border border-[#777777] flex items-center justify-center relative overflow-hidden select-none">
+          <div className="w-[74px] h-[74px] rounded-[5px] bg-[#E2E8F0] border border-slate-300 flex items-center justify-center relative overflow-hidden select-none">
             {formData.thumbnailUrl ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

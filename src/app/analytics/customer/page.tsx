@@ -16,7 +16,7 @@ export default function CustomerAnalyticsPage() {
 
   return (
     <AdminShell>
-      <div className="w-full max-w-[1080px] mx-auto py-6 space-y-6">
+      <div className="w-full py-4 space-y-4">
         {/* 1. Hero KPI Banner Card */}
         <KpiHeroBanner />
 

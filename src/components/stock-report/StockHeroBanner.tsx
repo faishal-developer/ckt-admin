@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { StockKpiStats } from "@/types/stockReport";
@@ -23,7 +23,7 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
   onStatusFilterChange,
 }) => {
   return (
-    <div className="w-full max-w-[1080px] mx-auto rounded-[10px] bg-gradient-to-br from-[#1877F2] to-[#822DFF] px-5 py-3 shadow-sm text-white flex flex-col justify-between">
+    <div className="w-full mx-auto rounded-[10px] bg-gradient-to-br from-[#1877F2] to-[#822DFF] px-5 py-3 shadow-sm text-white flex flex-col justify-between">
       {/* Top Header Bar inside Banner */}
       <div className="relative flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Left Metadata Pills */}

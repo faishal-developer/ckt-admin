@@ -38,11 +38,11 @@ export const ProductBaseFilterBar: React.FC<ProductBaseFilterBarProps> = ({
   const currentSort = SORT_OPTIONS.find((s) => s.id === selectedSort);
 
   return (
-    <div className="w-full max-w-[1080px] bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs">
+    <div className="w-full bg-white border border-slate-200 rounded-[5px] p-5 shadow-xs">
       {/* Row 1 — Search & Sort Controls */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Left Keyword Search Input */}
-        <div className="w-full md:w-[700px] flex-1 h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
+        <div className="w-full md:w-[700px] flex-1 h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
           <input
             type="text"
             value={searchQuery}
@@ -58,7 +58,7 @@ export const ProductBaseFilterBar: React.FC<ProductBaseFilterBarProps> = ({
           <button
             type="button"
             onClick={() => setIsSortOpen((prev) => !prev)}
-            className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
+            className="w-full h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
           >
             <span className="text-[13px] text-[#4D4D4D] font-medium truncate">
               {currentSort && currentSort.id !== "default" ? (
@@ -100,7 +100,7 @@ export const ProductBaseFilterBar: React.FC<ProductBaseFilterBarProps> = ({
       </div>
 
       {/* Row 2 — Engagement Sub-Tab Pill Bar */}
-      <div className="mt-5 w-full max-w-[1060px] mx-auto h-[65px] bg-[#F9FAFB] rounded-full px-[10px] flex items-center gap-[10px] overflow-x-auto scrollbar-none">
+      <div className="mt-3 w-full h-[46px] bg-[#F9FAFB] rounded-full px-[10px] flex items-center gap-[10px] overflow-x-auto scrollbar-none">
         {ENGAGEMENT_SUB_TABS.map((tab) => {
           const isActive = activeSubTab === tab.id;
           return (
@@ -108,7 +108,7 @@ export const ProductBaseFilterBar: React.FC<ProductBaseFilterBarProps> = ({
               key={tab.id}
               type="button"
               onClick={() => onSubTabChange(tab.id)}
-              className={`w-[140px] h-[45px] rounded-full text-[13px] font-medium transition-colors flex items-center justify-center shrink-0 cursor-pointer ${
+              className={`w-[140px] h-[32px] rounded-full text-[13px] font-medium transition-colors flex items-center justify-center shrink-0 cursor-pointer ${
                 isActive
                   ? "bg-[#1877F2] text-white border border-slate-200 shadow-xs"
                   : "bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50"

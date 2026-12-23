@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { Image as ImageIcon, ArrowUpRight, Check } from "lucide-react";
@@ -29,7 +29,7 @@ export const CouponSummaryTab: React.FC<CouponSummaryTabProps> = ({
   const isSomeSelected = rows.some((r) => selectedRowIds.has(r.id)) && !isAllSelected;
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto flex flex-col">
+    <div className="w-full mx-auto flex flex-col">
       <div className="overflow-x-auto">
         <div className="min-w-[1080px]">
           {/* Table Header */}

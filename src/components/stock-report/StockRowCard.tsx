@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import { Check, Pencil, CheckCircle2, X } from "lucide-react";
@@ -90,19 +90,19 @@ export const StockRowCard: React.FC<StockRowCardProps> = ({
 
   return (
     <div
-      className={`w-full max-w-[1080px] mx-auto min-h-[100px] rounded-[5px] bg-white border-[0.5px] px-4 py-2.5 transition-colors flex items-center ${
+      className={`w-full mx-auto min-h-[100px] rounded-[5px] bg-white border-[0.5px] px-4 py-2.5 transition-colors flex items-center ${
         isSelected
           ? "border-[#1877F2] ring-1 ring-[#1877F2]/20"
           : "border-[#E2E8F0] hover:border-[#1877F2]/60"
       }`}
     >
       <div className="w-full grid grid-cols-[34px_34px_65px_55px_minmax(280px,1fr)_110px_75px_95px_65px_70px_45px] items-center gap-3">
-        {/* Col 1: Selection Checkbox (24.5px x 25.7px, border-[0.5px] border-[#777777]) */}
+        {/* Col 1: Selection Checkbox (24.5px x 25.7px, border border-slate-200) */}
         <div className="flex items-center">
           <button
             type="button"
             onClick={() => onToggleSelect(item.id)}
-            className={`w-[24.5px] h-[25.7px] rounded-[5px] border-[0.5px] border-[#777777] flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-[24.5px] h-[25.7px] rounded-[5px] border border-slate-200 flex items-center justify-center transition-colors cursor-pointer ${
               isSelected ? "bg-[#1877F2] border-[#1877F2]" : "bg-white"
             }`}
             aria-label={`Select product ${item.pid}`}
@@ -123,9 +123,9 @@ export const StockRowCard: React.FC<StockRowCardProps> = ({
           {item.pid}
         </div>
 
-        {/* Col 4: Image (Square placeholder 49px x 49px, rounded-[5px], bg-[#F1F4F7], border border-[#777777]) */}
+        {/* Col 4: Image (Square placeholder 49px x 49px, rounded-[5px], bg-[#F1F4F7], border border-slate-300) */}
         <div className="flex items-center justify-center">
-          <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F1F4F7] border border-[#777777] flex items-center justify-center overflow-hidden">
+          <div className="w-[49px] h-[49px] rounded-[5px] bg-[#F1F4F7] border border-slate-300 flex items-center justify-center overflow-hidden">
             <svg
               className="w-6 h-6 text-[#777777]"
               viewBox="0 0 24 24"
@@ -268,12 +268,12 @@ export const StockRowCard: React.FC<StockRowCardProps> = ({
           {item.tSold}
         </div>
 
-        {/* Col 10: Action Toggle Switch (w-[60px], h-[30px], rounded-full, border border-[#777777]) */}
+        {/* Col 10: Action Toggle Switch (w-[60px], h-[30px], rounded-full, border border-slate-300) */}
         <div className="flex items-center justify-center">
           <button
             type="button"
             onClick={handleToggleActive}
-            className="w-[60px] h-[30px] rounded-full bg-white border-[0.5px] border-[#777777] p-[1.5px] flex items-center transition-colors cursor-pointer"
+            className="w-[60px] h-[30px] rounded-full bg-white border border-slate-200 p-[1.5px] flex items-center transition-colors cursor-pointer"
             aria-label="Toggle product status"
           >
             <div

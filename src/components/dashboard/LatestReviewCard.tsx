@@ -59,7 +59,7 @@ export const LatestReviewCard: React.FC<LatestReviewCardProps> = ({
                   >
                     {/* Left: Thumbnail & SKU */}
                     <div className="flex flex-col items-center shrink-0 w-[44px]">
-                      <div className="w-[39px] h-[39px] rounded-[4.5px] bg-[#F2F2F2] border border-[#777777] overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
+                      <div className="w-[39px] h-[39px] rounded-[4.5px] bg-[#F2F2F2] border border-slate-300 overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
                         <Package className="w-5 h-5 text-[#777777]" />
                       </div>
                       <span className="text-[10px] text-[#585858] mt-1 font-medium truncate w-full text-center">

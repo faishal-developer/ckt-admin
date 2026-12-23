@@ -56,12 +56,12 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Top Filter & Status Card (max-w-[1080px]) */}
-      <div className="w-full max-w-[1080px] min-h-[155px] bg-white border border-slate-200 rounded-[5px] p-[10px] shadow-xs space-y-4">
+      {/* Top Filter & Status Card () */}
+      <div className="w-full min-h-[155px] bg-white border border-slate-200 rounded-[5px] p-[10px] shadow-xs space-y-4">
         {/* Row 1 — Search & Dropdown Filters */}
         <div className="flex flex-col lg:flex-row items-center gap-[15px]">
           {/* 1. Search Input */}
-          <div className="w-full lg:w-[515px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
+          <div className="w-full lg:w-[515px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
             <input
               type="text"
               value={searchQuery}
@@ -73,7 +73,7 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({
           </div>
 
           {/* 2. Category Filter Select */}
-          <div className="w-full sm:w-[200px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-3 flex items-center justify-between relative cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
+          <div className="w-full sm:w-[200px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-3 flex items-center justify-between relative cursor-pointer hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
             <select
               value={selectedCategoryId}
               onChange={(e) => onCategoryChange(e.target.value)}
@@ -94,7 +94,7 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({
             <button
               type="button"
               onClick={() => setIsSortOpen(!isSortOpen)}
-              className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between text-xs sm:text-sm text-[#4D4D4D] font-medium hover:border-[#1877F2] transition-colors cursor-pointer"
+              className="w-full h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between text-xs sm:text-sm text-[#4D4D4D] font-medium hover:border-[#1877F2] transition-colors cursor-pointer"
             >
               <span className="truncate">{currentSortLabel}</span>
               <ChevronDown className="w-4 h-4 text-[#4D4D4D] shrink-0 ml-1" />
@@ -130,7 +130,7 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('all')}
-            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
+            className={`w-[150px] h-[32px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
               statusFilter === 'all'
                 ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
                 : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50'
@@ -143,7 +143,7 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('active')}
-            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
+            className={`w-[150px] h-[32px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
               statusFilter === 'active'
                 ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
                 : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50'
@@ -156,7 +156,7 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({
           <button
             type="button"
             onClick={() => onStatusFilterChange('inactive')}
-            className={`w-[150px] h-[45px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
+            className={`w-[150px] h-[32px] rounded-full text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
               statusFilter === 'inactive'
                 ? 'bg-[#1877F2] text-white border border-slate-200 shadow-xs'
                 : 'bg-white text-[#4D4D4D] border border-slate-200 hover:bg-gray-50'
@@ -168,7 +168,7 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({
       </div>
 
       {/* Primary Action Button (+ Add New Tag) */}
-      <div className="w-full max-w-[1080px] flex justify-end">
+      <div className="w-full flex justify-end">
         <button
           type="button"
           onClick={onOpenAddModal}

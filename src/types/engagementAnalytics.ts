@@ -25,12 +25,22 @@ export interface EngagementSplinePoint {
   uniqueVisitor: number;
   totalOrder: number;
   loveLikeCount: number;
+  questionCount: number;
+  ratingCount: number;
+  reviewCount: number;
+  shareCallCount: number;
+  messageCount: number;
 }
 
 export interface EngagementSeriesVisibility {
   uniqueVisitor: boolean;
   totalOrder: boolean;
   loveLikeCount: boolean;
+  questionCount: boolean;
+  ratingCount: boolean;
+  reviewCount: boolean;
+  shareCallCount: boolean;
+  messageCount: boolean;
 }
 
 export interface EngagementProductItem {

@@ -15,7 +15,6 @@ export type ProductViewTabId =
   | "time-graph"
   | "product-base"
   | "category-base"
-  | "comparison-base"
   | "visitor-base";
 
 export interface ProductViewTab {

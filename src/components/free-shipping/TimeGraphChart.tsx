@@ -1,20 +1,71 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { TimeframeId } from "@/types/freeShipping";
+import { TimeframeId, ChartDataPoint } from "@/types/freeShipping";
 import { TIMEFRAME_CHART_DATA } from "@/data/freeShippingData";
 
-const TIMEFRAMES: TimeframeId[] = ["Daily", "Weekly", "Monthly"];
-const Y_AXIS_TICKS = [
-  { label: "150K", value: 150 },
-  { label: "125K", value: 125 },
-  { label: "100K", value: 100 },
-  { label: "75K", value: 75 },
-  { label: "50K", value: 50 },
-  { label: "25K", value: 25 },
+type SeriesKey =
+  | "orderValue"
+  | "discountValue"
+  | "freeShipCount"
+  | "orderCount"
+  | "freeShipUserCount"
+  | "freeShipProductSoldCount";
+
+const SERIES_CONFIG: Array<{
+  key: SeriesKey;
+  label: string;
+  color: string;
+  gradId: string;
+  formatValue: (d: ChartDataPoint) => string;
+}> = [
+  {
+    key: "orderValue",
+    label: "Order Value",
+    color: "#00C9FF",
+    gradId: "fs-grad-order-val",
+    formatValue: (d) => `৳${d.rawOrderValue.toLocaleString()}`,
+  },
+  {
+    key: "discountValue",
+    label: "Discount Value",
+    color: "#8979FF",
+    gradId: "fs-grad-discount",
+    formatValue: (d) => `৳${d.rawDiscountValue.toLocaleString()}`,
+  },
+  {
+    key: "freeShipCount",
+    label: "Free Ship Count",
+    color: "#25D366",
+    gradId: "fs-grad-fs-count",
+    formatValue: (d) => d.freeShipCount.toLocaleString(),
+  },
+  {
+    key: "orderCount",
+    label: "Order Count",
+    color: "#F59E0B",
+    gradId: "fs-grad-ord-count",
+    formatValue: (d) => d.orderCount.toLocaleString(),
+  },
+  {
+    key: "freeShipUserCount",
+    label: "Free Ship User Count",
+    color: "#FF928A",
+    gradId: "fs-grad-user-count",
+    formatValue: (d) => d.freeShipUserCount.toLocaleString(),
+  },
+  {
+    key: "freeShipProductSoldCount",
+    label: "Free Ship Product Sold",
+    color: "#38BDF8",
+    gradId: "fs-grad-prod-sold",
+    formatValue: (d) => d.freeShipProductSoldCount.toLocaleString(),
+  },
 ];
 
-// Helper to generate a smooth Catmull-Rom cubic bezier SVG path
+const TIMEFRAMES: TimeframeId[] = ["Daily", "Weekly", "Monthly"];
+const Y_AXIS_TICKS = [150, 125, 100, 75, 50, 25];
+
 function getSmoothCurvePath(points: Array<{ x: number; y: number }>): string {
   if (points.length === 0) return "";
   if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
@@ -39,358 +90,332 @@ function getSmoothCurvePath(points: Array<{ x: number; y: number }>): string {
 }
 
 export const TimeGraphChart: React.FC = () => {
-  const [selectedTimeframe, setSelectedTimeframe] = useState<TimeframeId>("Monthly");
+  const [selectedTimeframe, setSelectedTimeframe] =
+    useState<TimeframeId>("Monthly");
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
-  const [visibleSeries, setVisibleSeries] = useState({
-    orderValue: true,
-    discountValue: true,
-  });
+  const [visibleSeries, setVisibleSeries] = useState<Record<SeriesKey, boolean>>(
+    {
+      orderValue: true,
+      discountValue: true,
+      freeShipCount: true,
+      orderCount: true,
+      freeShipUserCount: true,
+      freeShipProductSoldCount: true,
+    }
+  );
 
   const dataPoints = TIMEFRAME_CHART_DATA[selectedTimeframe];
 
-  // Canvas geometry constants
-  const chartWidth = 540;
-  const chartHeight = 200;
-  const paddingLeft = 45;
-  const paddingRight = 15;
-  const paddingTop = 20;
-  const paddingBottom = 30;
+  const chartWidth = 960;
+  const chartHeight = 320;
+  const paddingLeft = 50;
+  const paddingRight = 25;
+  const paddingTop = 24;
+  const paddingBottom = 38;
 
   const innerWidth = chartWidth - paddingLeft - paddingRight;
   const innerHeight = chartHeight - paddingTop - paddingBottom;
+  const bottomY = paddingTop + innerHeight;
 
-  // Compute scaled coordinate points
-  const { primaryPoints, secondaryPoints } = useMemo(() => {
-    const pPoints: Array<{ x: number; y: number }> = [];
-    const sPoints: Array<{ x: number; y: number }> = [];
-
+  const seriesData = useMemo(() => {
     const count = dataPoints.length;
     const xStep = count > 1 ? innerWidth / (count - 1) : innerWidth / 2;
 
-    dataPoints.forEach((d, idx) => {
-      const x = paddingLeft + idx * xStep;
-      // y-scale: 0 to 150
-      const pRatio = Math.min(1, Math.max(0, d.orderValue / 150));
-      const sRatio = Math.min(1, Math.max(0, d.discountValue / 150));
+    const map = {} as Record<
+      SeriesKey,
+      { points: Array<{ x: number; y: number }>; line: string; area: string }
+    >;
 
-      const pY = paddingTop + innerHeight - pRatio * innerHeight;
-      const sY = paddingTop + innerHeight - sRatio * innerHeight;
-
-      pPoints.push({ x, y: pY });
-      sPoints.push({ x, y: sY });
+    SERIES_CONFIG.forEach((s) => {
+      const pts = dataPoints.map((d, idx) => {
+        const x = paddingLeft + idx * xStep;
+        const ratio = Math.min(1, Math.max(0, d[s.key] / 150));
+        const y = paddingTop + innerHeight - ratio * innerHeight;
+        return { x, y };
+      });
+      const line = getSmoothCurvePath(pts);
+      const firstX = pts[0]?.x ?? paddingLeft;
+      const lastX = pts[pts.length - 1]?.x ?? paddingLeft + innerWidth;
+      const area = `${line} L ${lastX} ${bottomY} L ${firstX} ${bottomY} Z`;
+      map[s.key] = { points: pts, line, area };
     });
 
-    return { primaryPoints: pPoints, secondaryPoints: sPoints };
-  }, [dataPoints, innerWidth, innerHeight]);
-
-  const primaryPath = useMemo(
-    () => getSmoothCurvePath(primaryPoints),
-    [primaryPoints]
-  );
-  const secondaryPath = useMemo(
-    () => getSmoothCurvePath(secondaryPoints),
-    [secondaryPoints]
-  );
-
-  // Closed area for subtle primary line vertical glow
-  const primaryAreaPath = useMemo(() => {
-    if (primaryPoints.length === 0) return "";
-    const firstX = primaryPoints[0].x;
-    const lastX = primaryPoints[primaryPoints.length - 1].x;
-    const bottomY = paddingTop + innerHeight;
-    return `${primaryPath} L ${lastX} ${bottomY} L ${firstX} ${bottomY} Z`;
-  }, [primaryPath, primaryPoints, paddingTop, innerHeight]);
+    return map;
+  }, [dataPoints, innerWidth, innerHeight, bottomY]);
 
   const activePoint = hoverIndex !== null ? dataPoints[hoverIndex] : null;
-  const activePrimaryCoord = hoverIndex !== null ? primaryPoints[hoverIndex] : null;
-  const activeSecondaryCoord = hoverIndex !== null ? secondaryPoints[hoverIndex] : null;
+  const activeX =
+    hoverIndex !== null ? seriesData.orderValue.points[hoverIndex]?.x ?? 0 : 0;
 
   return (
-    <div className="w-full max-w-[680px] mx-auto rounded-[15px] bg-[#121215]/90 backdrop-blur-xl p-6 text-white shadow-xl border border-white/10 animate-in fade-in duration-200">
+    <div className="w-full rounded-[15px] bg-[#121215]/95 backdrop-blur-xl p-6 text-white shadow-xl border border-white/10 animate-in fade-in duration-200">
       {/* Chart Heading */}
       <div className="mb-3">
         <h3 className="text-[20px] font-medium text-white tracking-wide">
-          Sales Analytics
+          Free Shipping Analytics
         </h3>
       </div>
 
       {/* Controls Row: Circular Checkboxes + Timeframe Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-        {/* Interactive Circular Checkbox Legend */}
-        <div className="flex flex-wrap items-center gap-4">
-          <label
-            className={`inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none transition-opacity ${
-              visibleSeries.orderValue ? "opacity-100" : "opacity-55 hover:opacity-80"
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={visibleSeries.orderValue}
-              onChange={() =>
-                setVisibleSeries((s) => ({ ...s, orderValue: !s.orderValue }))
-              }
-              className="sr-only"
-            />
-            <span
-              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
-              style={{
-                borderColor: "#00C9FF",
-                backgroundColor: visibleSeries.orderValue ? "#00C9FF" : "transparent",
-              }}
-            >
-              {visibleSeries.orderValue && (
-                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#121215]" fill="none">
-                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </span>
-            <span className="text-white/90">Order Value</span>
-          </label>
-
-          <label
-            className={`inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none transition-opacity ${
-              visibleSeries.discountValue ? "opacity-100" : "opacity-55 hover:opacity-80"
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={visibleSeries.discountValue}
-              onChange={() =>
-                setVisibleSeries((s) => ({ ...s, discountValue: !s.discountValue }))
-              }
-              className="sr-only"
-            />
-            <span
-              className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
-              style={{
-                borderColor: "#92FE9D",
-                backgroundColor: visibleSeries.discountValue ? "#92FE9D" : "transparent",
-              }}
-            >
-              {visibleSeries.discountValue && (
-                <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-[#121215]" fill="none">
-                  <path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </span>
-            <span className="text-white/90">Discount Value</span>
-          </label>
-        </div>
-
-        {/* Timeframe Selector Pills */}
-        <div className="flex items-center gap-1.5 bg-[#1B1B1F] p-1 rounded-md border border-white/5">
-          {TIMEFRAMES.map((tf) => {
-            const isActive = selectedTimeframe === tf;
-
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {SERIES_CONFIG.map((s) => {
+            const isVis = visibleSeries[s.key];
             return (
-              <button
-                key={tf}
-                type="button"
-                onClick={() => {
-                  setSelectedTimeframe(tf);
-                  setHoverIndex(null);
-                }}
-                className={`rounded px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#29292C] text-white shadow-xs"
-                    : "text-[#898989] hover:text-white"
+              <label
+                key={s.key}
+                className={`inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none transition-opacity ${
+                  isVis ? "opacity-100" : "opacity-55 hover:opacity-80"
                 }`}
               >
-                {tf}
-              </button>
+                <input
+                  type="checkbox"
+                  checked={isVis}
+                  onChange={() =>
+                    setVisibleSeries((prev) => ({
+                      ...prev,
+                      [s.key]: !prev[s.key],
+                    }))
+                  }
+                  className="sr-only"
+                />
+                <span
+                  className="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors"
+                  style={{
+                    borderColor: s.color,
+                    backgroundColor: isVis ? s.color : "transparent",
+                  }}
+                >
+                  {isVis && (
+                    <svg
+                      viewBox="0 0 12 12"
+                      className="w-2.5 h-2.5 text-[#121215]"
+                      fill="none"
+                    >
+                      <path
+                        d="M2.5 6.2L5 8.7L9.5 3.5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </span>
+                <span className="text-white">{s.label}</span>
+              </label>
             );
           })}
         </div>
+
+        {/* Timeframe Switcher */}
+        <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-[6px]">
+          {TIMEFRAMES.map((tf) => (
+            <button
+              key={tf}
+              type="button"
+              onClick={() => {
+                setSelectedTimeframe(tf);
+                setHoverIndex(null);
+              }}
+              className={`px-3 py-1 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
+                selectedTimeframe === tf
+                  ? "bg-[#1877F2] text-white"
+                  : "text-[#898989] hover:text-white"
+              }`}
+            >
+              {tf}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Interactive Chart Container */}
-      <div className="mt-4 relative select-none">
+      {/* SVG Spline Canvas */}
+      <div className="relative mt-4 w-full overflow-x-auto select-none">
         <svg
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-          className="w-full h-auto overflow-visible"
+          className="w-full h-auto min-w-[640px]"
           onMouseLeave={() => setHoverIndex(null)}
         >
           <defs>
-            {/* Primary & Secondary Line Linear Gradient: #92FE9D to #00C9FF */}
-            <linearGradient id="fsLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#92FE9D" />
-              <stop offset="100%" stopColor="#00C9FF" />
-            </linearGradient>
-
-            {/* Subtle Area Glow */}
-            <linearGradient id="fsAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#00C9FF" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#92FE9D" stopOpacity="0.0" />
-            </linearGradient>
+            {SERIES_CONFIG.map((s) => (
+              <linearGradient
+                key={s.gradId}
+                id={s.gradId}
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="1"
+              >
+                <stop offset="0%" stopColor={s.color} stopOpacity="0.22" />
+                <stop offset="100%" stopColor={s.color} stopOpacity="0.01" />
+              </linearGradient>
+            ))}
           </defs>
 
-          {/* Horizontal Gridlines & Y-Axis Labels */}
+          {/* Horizontal Grid & Y-Axis Ticks */}
           {Y_AXIS_TICKS.map((tick) => {
-            const ratio = tick.value / 150;
-            const y = paddingTop + innerHeight - ratio * innerHeight;
-
+            const y = paddingTop + innerHeight - (tick / 150) * innerHeight;
             return (
-              <g key={tick.label}>
+              <g key={tick}>
                 <line
                   x1={paddingLeft}
                   y1={y}
-                  x2={chartWidth - paddingRight}
+                  x2={paddingLeft + innerWidth}
                   y2={y}
-                  stroke="#898989"
-                  strokeOpacity="0.2"
+                  stroke="rgba(255,255,255,0.1)"
                   strokeDasharray="3 3"
                 />
                 <text
-                  x={paddingLeft - 8}
-                  y={y + 3.5}
+                  x={paddingLeft - 10}
+                  y={y + 4}
                   textAnchor="end"
                   fill="#898989"
-                  fontSize="10"
-                  fontFamily="sans-serif"
+                  fontSize="11"
                 >
-                  {tick.label}
+                  {tick}
                 </text>
               </g>
             );
           })}
 
-          {/* Area Fill Under Primary Curve */}
-          {visibleSeries.orderValue && (
-            <path d={primaryAreaPath} fill="url(#fsAreaGrad)" />
-          )}
-
-          {/* Secondary Line (Shipping Discount) */}
-          {visibleSeries.discountValue && (
-            <path
-              d={secondaryPath}
-              fill="none"
-              stroke="url(#fsLineGrad)"
-              strokeWidth="2.2"
-              strokeOpacity="0.65"
-              strokeLinecap="round"
-            />
-          )}
-
-          {/* Primary Line (Order Value) */}
-          {visibleSeries.orderValue && (
-            <path
-              d={primaryPath}
-              fill="none"
-              stroke="url(#fsLineGrad)"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          )}
-
-          {/* X-Axis Labels & Hover Interaction Columns */}
+          {/* Vertical Grid & X-Axis Labels */}
           {dataPoints.map((d, idx) => {
-            const count = dataPoints.length;
-            const xStep = count > 1 ? innerWidth / (count - 1) : innerWidth / 2;
-            const x = paddingLeft + idx * xStep;
-            const isHovered = hoverIndex === idx;
-
+            const x = seriesData.orderValue.points[idx]?.x ?? paddingLeft;
             return (
               <g key={d.label}>
+                <line
+                  x1={x}
+                  y1={paddingTop}
+                  x2={x}
+                  y2={bottomY}
+                  stroke="rgba(255,255,255,0.06)"
+                  strokeDasharray="2 3"
+                />
                 <text
                   x={x}
-                  y={chartHeight - 6}
+                  y={bottomY + 22}
                   textAnchor="middle"
-                  fill={isHovered ? "#FFFFFF" : "#898989"}
-                  fontSize="10"
-                  fontWeight={isHovered ? "bold" : "normal"}
-                  fontFamily="sans-serif"
+                  fill={hoverIndex === idx ? "#FFFFFF" : "#898989"}
+                  fontSize="11"
+                  fontWeight={hoverIndex === idx ? "bold" : "normal"}
                 >
                   {d.label}
                 </text>
+              </g>
+            );
+          })}
 
-                {/* Invisible hover trigger rect */}
+          {/* Area Fills */}
+          {SERIES_CONFIG.map(
+            (s) =>
+              visibleSeries[s.key] && (
+                <path
+                  key={`area-${s.key}`}
+                  d={seriesData[s.key].area}
+                  fill={`url(#${s.gradId})`}
+                />
+              )
+          )}
+
+          {/* Spline Lines */}
+          {SERIES_CONFIG.map(
+            (s) =>
+              visibleSeries[s.key] && (
+                <path
+                  key={`line-${s.key}`}
+                  d={seriesData[s.key].line}
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth="2"
+                />
+              )
+          )}
+
+          {/* Points & Hover Hitboxes */}
+          {dataPoints.map((_, idx) => {
+            const x = seriesData.orderValue.points[idx]?.x ?? paddingLeft;
+            const isHov = hoverIndex === idx;
+            const colWidth = innerWidth / Math.max(1, dataPoints.length);
+            return (
+              <g key={idx}>
+                {SERIES_CONFIG.map(
+                  (s) =>
+                    visibleSeries[s.key] && (
+                      <circle
+                        key={`pt-${s.key}-${idx}`}
+                        cx={x}
+                        cy={seriesData[s.key].points[idx]?.y ?? bottomY}
+                        r={isHov ? 4.5 : 3}
+                        fill="#121215"
+                        stroke={s.color}
+                        strokeWidth="2"
+                      />
+                    )
+                )}
                 <rect
-                  x={x - xStep / 2}
+                  x={x - colWidth / 2}
                   y={paddingTop}
-                  width={xStep}
+                  width={colWidth}
                   height={innerHeight}
                   fill="transparent"
-                  className="cursor-crosshair"
+                  className="cursor-pointer"
                   onMouseEnter={() => setHoverIndex(idx)}
                 />
               </g>
             );
           })}
 
-          {/* Active Hover Guideline and Markers */}
-          {hoverIndex !== null && activePrimaryCoord && activeSecondaryCoord && (
-            <g>
-              {/* Vertical Dashed Line */}
-              <line
-                x1={activePrimaryCoord.x}
-                y1={paddingTop}
-                x2={activePrimaryCoord.x}
-                y2={paddingTop + innerHeight}
-                stroke="#00C9FF"
-                strokeWidth="1"
-                strokeDasharray="2 2"
-                strokeOpacity="0.8"
-              />
-
-              {/* Primary Marker */}
-              <circle
-                cx={activePrimaryCoord.x}
-                cy={activePrimaryCoord.y}
-                r="4.5"
-                fill="#00C9FF"
-                stroke="#121215"
-                strokeWidth="2"
-              />
-
-              {/* Secondary Marker */}
-              <circle
-                cx={activeSecondaryCoord.x}
-                cy={activeSecondaryCoord.y}
-                r="4"
-                fill="#92FE9D"
-                stroke="#121215"
-                strokeWidth="2"
-              />
-            </g>
+          {hoverIndex !== null && (
+            <line
+              x1={activeX}
+              y1={paddingTop}
+              x2={activeX}
+              y2={bottomY}
+              stroke="#FFFFFF"
+              strokeWidth="1"
+              strokeDasharray="3 3"
+              opacity="0.7"
+            />
           )}
         </svg>
 
-        {/* Floating Tooltip Box */}
-        {activePoint && activePrimaryCoord && (
+        {/* Tooltip */}
+        {activePoint && (
           <div
-            className="absolute z-20 pointer-events-none -top-1 px-3 py-2 rounded-[6px] bg-[#1E1E24] border border-white/20 text-white shadow-xl text-xs transition-all duration-100"
+            className="absolute pointer-events-none bg-[#1A1F26]/95 border border-white/20 rounded-[8px] p-3 text-xs shadow-xl min-w-[205px] z-20"
             style={{
-              left: `${Math.min(
-                Math.max(activePrimaryCoord.x - 70, 10),
-                chartWidth - 150
-              )}px`,
+              left: `${Math.min(Math.max((activeX / chartWidth) * 100, 15), 85)}%`,
+              top: "18px",
+              transform: "translateX(-50%)",
             }}
           >
-            <div className="font-bold text-white border-b border-white/10 pb-1 mb-1">
-              {activePoint.label}
+            <div className="font-bold text-white pb-1.5 border-b border-white/10 mb-2">
+              {activePoint.label} ({selectedTimeframe})
             </div>
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-[#00C9FF] font-medium">Free Ship Orders:</span>
-              <span className="font-bold">৳ {activePoint.rawOrderValue.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center justify-between gap-4 mt-0.5">
-              <span className="text-[#92FE9D] font-medium">Discount Savings:</span>
-              <span className="font-bold">৳ {activePoint.rawDiscountValue.toLocaleString()}</span>
+            <div className="space-y-1">
+              {SERIES_CONFIG.map(
+                (s) =>
+                  visibleSeries[s.key] && (
+                    <div
+                      key={s.key}
+                      className="flex items-center justify-between gap-3"
+                    >
+                      <span
+                        className="font-semibold"
+                        style={{ color: s.color }}
+                      >
+                        {s.label}:
+                      </span>
+                      <span className="font-bold text-white">
+                        {s.formatValue(activePoint)}
+                      </span>
+                    </div>
+                  )
+              )}
             </div>
           </div>
         )}
-      </div>
-
-      {/* Chart Legend */}
-      <div className="flex items-center justify-center gap-6 mt-4 pt-3 border-t border-white/10 text-xs text-[#898989]">
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-1 rounded-full bg-gradient-to-r from-[#92FE9D] to-[#00C9FF]" />
-          <span>Free Shipping Order Value (BDT)</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-1 rounded-full bg-gradient-to-r from-[#92FE9D] to-[#00C9FF] opacity-60" />
-          <span>Shipping Discount Savings</span>
-        </div>
       </div>
     </div>
   );

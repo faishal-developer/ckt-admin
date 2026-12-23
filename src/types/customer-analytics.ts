@@ -24,8 +24,12 @@ export type TimePeriod = "Last 30 Days" | "Last 7 Days" | "Today" | "Last 24 Hou
 export interface CustomerTimeGraphPoint {
   timestamp: string;
   totalView: number;
-  totalOrder: number;
-  totalOrderValue: number;
+  comparisonView: number;
+  wishList: number;
+  addToCart: number;
+  checkoutStarted: number;
+  order: number;
+  cancelled: number;
 }
 
 export type FunnelFilterTabId =

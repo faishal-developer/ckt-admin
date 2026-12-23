@@ -559,7 +559,7 @@ export const RemindersPageContent: React.FC = () => {
       {activeTab === "feedback" ? (
         /* Customer Feedback Tab Layout (Figma: 1080 × 817) */
         <div className="w-full overflow-x-auto pb-2">
-          <div className="min-w-[880px] space-y-4">
+          <div className="min-w-[880px] divide-y divide-slate-200">
             {/* Header Strip (Created | Content | Contact | Action) */}
             <div className="h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-6 grid grid-cols-[170px_1fr_230px_124px] items-center gap-4 text-[13px] font-semibold text-[#4D4D4D]">
               <span className="text-center">Created</span>
@@ -569,7 +569,7 @@ export const RemindersPageContent: React.FC = () => {
             </div>
 
             {/* Feedback Row Cards (Figma: h-[119px], bg-white, border-[#E2E8F0], rounded-[5px]) */}
-            <div className="space-y-3">
+            <div className="divide-y divide-slate-200">
               {filteredFeedbacks.length === 0 ? (
                 <div className="h-[130px] bg-white border border-[#E2E8F0] rounded-[5px] flex items-center justify-center text-sm text-[#64748B]">
                   No {feedbackFilter === "all" ? "" : `${feedbackFilter} `}customer feedback found.
@@ -703,7 +703,7 @@ export const RemindersPageContent: React.FC = () => {
       ) : activeTab === "note" ? (
         /* Note Tab Layout (Figma: 1080 × 772) */
         <div className="w-full overflow-x-auto pb-2">
-          <div className="min-w-[860px] space-y-4">
+          <div className="min-w-[860px] divide-y divide-slate-200">
             {/* Header Strip (Type | Created | Content | Updated | Action) */}
             <div className="h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-5 grid grid-cols-[180px_1fr_70px] items-center gap-4 text-[13px] font-semibold text-[#4D4D4D]">
               <span className="text-center">Type</span>
@@ -716,7 +716,7 @@ export const RemindersPageContent: React.FC = () => {
             </div>
 
             {/* Note Row Cards (Figma: h-[159px], bg-white, border-[#E2E8F0], rounded-[5px]) */}
-            <div className="space-y-3">
+            <div className="divide-y divide-slate-200">
               {filteredNotes.length === 0 ? (
                 <div className="h-[140px] bg-white border border-[#E2E8F0] rounded-[5px] flex items-center justify-center text-sm text-[#64748B]">
                   No notes found.
@@ -811,7 +811,7 @@ export const RemindersPageContent: React.FC = () => {
         </div>
       ) : (
       <div className="w-full overflow-x-auto pb-2">
-        <div className="min-w-[920px] space-y-4">
+        <div className="min-w-[920px] divide-y divide-slate-200">
           {/* Header Strip (Figma: h-[42px], bg-[#F9FAFB], border-slate-200) */}
           <div className="h-[42px] bg-[#F9FAFB] border border-slate-200 rounded-[2px] px-5 grid grid-cols-[40px_46px_140px_1fr_170px_110px_120px] items-center gap-3 text-[13px] font-semibold text-[#4D4D4D]">
             <button
@@ -837,7 +837,7 @@ export const RemindersPageContent: React.FC = () => {
           </div>
 
           {/* Row Cards (Figma: h-[100px], bg-white, border-[#E2E8F0], rounded-[5px]) */}
-          <div className="space-y-3">
+          <div className="divide-y divide-slate-200">
             {filteredEntries.length === 0 ? (
               <div className="h-[120px] bg-white border border-[#E2E8F0] rounded-[5px] flex items-center justify-center text-sm text-[#64748B]">
                 No {activeTab} entries found.
@@ -858,7 +858,7 @@ export const RemindersPageContent: React.FC = () => {
                       className={`w-[24px] h-[25px] rounded-[5px] border flex items-center justify-center cursor-pointer transition-colors ${
                         isSelected
                           ? "bg-[#1877F2] border-[#1877F2]"
-                          : "bg-white border-[#777777]"
+                          : "bg-white border-slate-300"
                       }`}
                     >
                       {isSelected && (
@@ -914,7 +914,7 @@ export const RemindersPageContent: React.FC = () => {
                         aria-checked={item.isActive}
                         aria-label={`Toggle status for ${item.title}`}
                         onClick={() => toggleStatus(item.id)}
-                        className="relative w-[75px] h-[30px] rounded-full bg-white border border-[#777777] p-0.5 cursor-pointer transition-colors"
+                        className="relative w-[75px] h-[30px] rounded-full bg-white border border-slate-300 p-0.5 cursor-pointer transition-colors"
                       >
                         <span
                           className={`block w-[24px] h-[24px] rounded-full border border-[#E5E5E5] transition-transform duration-200 ${

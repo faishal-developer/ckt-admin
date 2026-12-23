@@ -11,7 +11,7 @@ export const ProductAnalyticsSummary: React.FC<ProductAnalyticsSummaryProps> = (
   totals,
 }) => {
   return (
-    <div className="w-full max-w-[1080px] mx-auto bg-[#F9FAFB] rounded-[5px] shadow-[0_1px_2px_rgba(0,0,0,0.2)] px-5 py-3 border border-[#E2EDF4]">
+    <div className="w-full mx-auto bg-[#F9FAFB] rounded-[5px] shadow-[0_1px_2px_rgba(0,0,0,0.2)] px-5 py-3 border border-[#E2EDF4]">
       {/* Header Labels Row */}
       <div className="border-b border-slate-300 pb-2 mb-2.5 flex items-center justify-between text-center overflow-x-auto gap-4">
         {/* Label 1: Total View */}

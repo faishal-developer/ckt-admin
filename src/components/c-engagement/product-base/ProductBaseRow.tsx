@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { Check, SquarePen, Image as ImageIcon, ChevronRight } from "lucide-react";
@@ -52,7 +52,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
   };
 
   return (
-    <div className="w-full min-h-[119px] bg-white border border-[#E2E8F0] rounded-[5px] py-2.5 px-1 flex items-center hover:border-slate-200 transition-colors relative">
+    <div className="w-full bg-white py-2.5 px-1 flex items-center hover:bg-slate-50/60 transition-colors relative">
       {/* 1. Checkbox Column */}
       <div className="w-[48px] shrink-0 flex items-center justify-center">
         <button
@@ -61,7 +61,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
           className={`w-[24px] h-[26px] rounded-[5px] border flex items-center justify-center cursor-pointer transition-colors ${
             isSelected
               ? "bg-[#1877F2] border-[#1877F2] text-white"
-              : "bg-white border-[#777777] hover:border-[#1877F2]"
+              : "bg-white border-slate-300 hover:border-[#1877F2]"
           }`}
           aria-label={`Select product ${item.title}`}
         >
@@ -78,7 +78,7 @@ export const ProductBaseRow: React.FC<ProductBaseRowProps> = ({
 
       {/* 3. Product Image + Code */}
       <div className="w-[95px] shrink-0 flex flex-col items-center justify-center px-1">
-        <div className="w-[69px] h-[69px] bg-[#F1F4F7] border border-[#777777] rounded-[5px] flex items-center justify-center overflow-hidden">
+        <div className="w-[69px] h-[69px] bg-[#F1F4F7] border border-slate-300 rounded-[5px] flex items-center justify-center overflow-hidden">
           {item.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

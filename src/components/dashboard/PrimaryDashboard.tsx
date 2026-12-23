@@ -18,7 +18,7 @@ import {
 
 export const PrimaryDashboard: React.FC = () => {
   return (
-    <div className="w-full max-w-[1080px] mx-auto py-6 space-y-6">
+    <div className="w-full mx-auto py-6 space-y-6">
       {/* Section 1: Top Date Header & Quick Alert Strip */}
       <DashboardHeader />
 

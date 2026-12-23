@@ -47,11 +47,11 @@ export const CouponFilterBar: React.FC<CouponFilterBarProps> = ({
     SORT_OPTIONS.find((opt) => opt.value === selectedSort)?.label || "Short By";
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[155px] rounded-[5px] bg-white border border-slate-200 p-[10px] shadow-xs">
+    <div className="w-full my-4 rounded-[5px] bg-white border border-slate-200 px-3.5 py-2.5 space-y-2.5 shadow-xs">
       {/* Top Controls Row */}
-      <div className="px-[10px] pt-[10px] flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-3">
         {/* Keyword Search Pill */}
-        <div className="w-full md:flex-1 h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
+        <div className="w-full md:flex-1 h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-4 flex items-center justify-between focus-within:border-[#1877F2] transition-colors hover:border-[#1877F2]/70">
           <input
             type="text"
             value={searchQuery}
@@ -67,7 +67,7 @@ export const CouponFilterBar: React.FC<CouponFilterBarProps> = ({
           <button
             type="button"
             onClick={() => setIsSortOpen((prev) => !prev)}
-            className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
+            className="w-full h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between cursor-pointer hover:border-[#1877F2] transition-colors"
           >
             <span className="text-[13px] text-[#4D4D4D] font-medium truncate">
               {currentSortLabel === "Short By" ? (
@@ -113,7 +113,7 @@ export const CouponFilterBar: React.FC<CouponFilterBarProps> = ({
           <button
             type="button"
             onClick={onOpenAddCoupon}
-            className="w-full md:w-auto h-[40px] px-5 rounded-full bg-[#1877F2] hover:bg-[#166fe5] text-white text-[13px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors shrink-0 cursor-pointer"
+            className="w-full md:w-auto h-[34px] px-5 rounded-full bg-[#1877F2] hover:bg-[#166fe5] text-white text-[13px] font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors shrink-0 cursor-pointer"
           >
             <Plus size={16} className="text-white" />
             <span>Add Coupon</span>
@@ -122,14 +122,14 @@ export const CouponFilterBar: React.FC<CouponFilterBarProps> = ({
       </div>
 
       {/* Bottom View Switcher Sub-bar */}
-      <div className="mt-[20px] w-full max-w-[1060px] mx-auto min-h-[65px] rounded-full bg-[#F9FAFB] px-4 md:px-[61px] flex flex-wrap md:flex-nowrap items-center justify-between gap-3 py-2">
+      <div className="w-full min-h-[44px] rounded-full bg-[#F9FAFB] px-2.5 py-1.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5">
         {/* Tab 1 - Bar Graph */}
         <button
           type="button"
           onClick={() => onTabChange("bar-graph")}
-          className={`w-full md:w-[249.5px] h-[44.5px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
+          className={`w-full md:w-[249.5px] h-[32px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-colors cursor-pointer ${
             activeTab === "bar-graph"
-              ? "bg-[#1877F2] border border-slate-200 text-white shadow-xs"
+              ? "bg-[#1877F2] border border-[#1877F2] text-white shadow-xs"
               : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2]"
           }`}
         >
@@ -140,9 +140,9 @@ export const CouponFilterBar: React.FC<CouponFilterBarProps> = ({
         <button
           type="button"
           onClick={() => onTabChange("details")}
-          className={`w-full md:w-[249.5px] h-[44.5px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
+          className={`w-full md:w-[249.5px] h-[32px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-colors cursor-pointer ${
             activeTab === "details"
-              ? "bg-[#1877F2] border border-slate-200 text-white shadow-xs"
+              ? "bg-[#1877F2] border border-[#1877F2] text-white shadow-xs"
               : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2]"
           }`}
         >
@@ -153,9 +153,9 @@ export const CouponFilterBar: React.FC<CouponFilterBarProps> = ({
         <button
           type="button"
           onClick={() => onTabChange("summary")}
-          className={`w-full md:w-[249.5px] h-[44.5px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
+          className={`w-full md:w-[249.5px] h-[32px] rounded-full text-[14px] font-semibold flex items-center justify-center transition-colors cursor-pointer ${
             activeTab === "summary"
-              ? "bg-[#1877F2] border border-slate-200 text-white shadow-xs"
+              ? "bg-[#1877F2] border border-[#1877F2] text-white shadow-xs"
               : "bg-white border border-slate-200 text-[#4D4D4D] hover:border-[#1877F2]"
           }`}
         >

@@ -185,7 +185,7 @@ export const ProductBasePageContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto space-y-4">
+    <div className="w-full mx-auto space-y-4">
       {/* 1. Top Control & Filter Card */}
       <ProductBaseControlCard
         searchQuery={searchQuery}
@@ -197,8 +197,8 @@ export const ProductBasePageContent: React.FC = () => {
       />
 
       {/* Horizontal Scroll container to guarantee zero squishing on smaller viewports */}
-      <div className="w-full overflow-x-auto scrollbar-thin space-y-2.5">
-        <div className="min-w-[1020px] space-y-2.5">
+      <div className="w-full overflow-x-auto scrollbar-thin space-y-1">
+        <div className="min-w-[1020px] space-y-0 divide-y divide-slate-200">
           {/* 2. Data Table Header */}
           <ProductBaseTableHeader
             isAllSelected={isAllSelected}
@@ -207,7 +207,7 @@ export const ProductBasePageContent: React.FC = () => {
           />
 
           {/* 3. Product List Rows (Repeating Cards) */}
-          <div className="space-y-2.5">
+          <div className="space-y-1">
             {paginatedProducts.map((item) => (
               <ProductBaseRowCard
                 key={item.id}

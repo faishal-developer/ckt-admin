@@ -1,4 +1,4 @@
-﻿// admin/src/components/products/add-product/AddProductForm.tsx
+// admin/src/components/products/add-product/AddProductForm.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -177,7 +177,7 @@ export const AddProductForm: React.FC<AddProductFormProps> = ({
   };
 
   return (
-    <div className="max-w-[1080px] mx-auto py-6 px-4 space-y-8 sm:space-y-10">
+    <div className=" mx-auto py-6 px-4 space-y-8 sm:space-y-10">
       {/* Top Header Navigation & Title Pill */}
       <div className="flex items-center justify-between">
         <Link

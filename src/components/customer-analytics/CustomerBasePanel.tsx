@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import {
@@ -171,7 +171,7 @@ export const CustomerBasePanel: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* 1. Segmentation Pills, Search & Sort */}
-      <div className="w-full bg-white border border-[#4B5563] rounded-[10px] p-4 space-y-4 shadow-sm">
+      <div className="w-full bg-white border border-slate-200 rounded-[5px] px-4 py-3 space-y-2.5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
           <div className="flex flex-wrap items-center gap-2">
             {segmentTabs.map((tab) => {
@@ -245,9 +245,9 @@ export const CustomerBasePanel: React.FC = () => {
       </div>
 
       {/* 2. Customer Performance Table */}
-      <div className="w-full space-y-3">
+      <div className="w-full divide-y divide-slate-200 border border-slate-200 rounded-[5px] overflow-hidden bg-white">
         {/* Table Header */}
-        <div className="w-full bg-[#F9FAFB] border border-[#4B5563] rounded-[10px] px-4 py-3 flex items-center text-xs font-bold text-[#4D4D4D] shadow-sm select-none">
+        <div className="w-full bg-[#F9FAFB] bg-[#F9FAFB] px-4 py-3 flex items-center text-xs font-bold text-[#4D4D4D] shadow-sm select-none">
           <div className="w-[40px] flex items-center justify-center">
             <button
               type="button"
@@ -272,14 +272,14 @@ export const CustomerBasePanel: React.FC = () => {
         </div>
 
         {/* Customer Rows */}
-        <div className="space-y-3">
+        <div className="divide-y divide-slate-200">
           {filteredCustomers.map((cust) => {
             const isSelected = selectedIds.has(cust.id);
             return (
               <div
                 key={cust.id}
-                className={`w-full bg-white border rounded-[10px] px-4 py-4 flex items-center text-xs text-[#4D4D4D] shadow-sm transition-all ${
-                  isSelected ? "border-[#1877F2] ring-1 ring-[#1877F2]/20" : "border-[#E2E8F0] hover:border-slate-200"
+                className={`w-full px-4 py-3 flex items-center text-xs text-[#4D4D4D] transition-colors ${
+                  isSelected ? "bg-[#F4F8FB]/70" : "bg-white hover:bg-slate-50/60"
                 }`}
               >
                 <div className="w-[40px] flex items-center justify-center">

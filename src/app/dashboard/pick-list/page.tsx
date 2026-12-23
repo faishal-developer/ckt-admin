@@ -187,7 +187,7 @@ export default function PickListPage() {
 
   return (
     <AdminShell>
-      <div className="w-full max-w-[1080px] mx-auto py-4 space-y-5">
+      <div className="w-full mx-auto py-4 space-y-5">
         {/* Header */}
         <div className="bg-white rounded-[6px] border border-[#E2E8F0] shadow-2xs p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">

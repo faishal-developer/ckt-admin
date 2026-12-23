@@ -54,11 +54,11 @@ export const PackageDiscountFilterBar: React.FC<PackageDiscountFilterBarProps> =
     SORT_OPTIONS.find((s) => s.value === sortBy)?.label || "Default Order";
 
   return (
-    <div className="w-full max-w-[1080px] mx-auto min-h-[155px] rounded-[5px] bg-white border border-slate-200 p-[10px] mt-[44px] shadow-sm flex flex-col justify-between">
+    <div className="w-full mx-auto rounded-[5px] bg-white border border-slate-200 px-3.5 py-2.5 mt-3 space-y-2.5 shadow-sm flex flex-col">
       {/* Top Controls Row */}
-      <div className="px-[10px] pt-[10px] flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Keyword Search Pill (w-[700px], h-[40px]) */}
-        <div className="w-full lg:w-[700px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
+        <div className="w-full lg:w-[700px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
           <input
             type="text"
             value={searchQuery}
@@ -74,7 +74,7 @@ export const PackageDiscountFilterBar: React.FC<PackageDiscountFilterBarProps> =
           <button
             type="button"
             onClick={() => setIsSortOpen((prev) => !prev)}
-            className="w-full h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between text-[13px] hover:border-[#1877F2] transition-colors cursor-pointer"
+            className="w-full h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 px-5 flex items-center justify-between text-[13px] hover:border-[#1877F2] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-1.5 truncate">
               <span className="text-[#9CA3AF] font-medium">Short By:</span>
@@ -119,7 +119,7 @@ export const PackageDiscountFilterBar: React.FC<PackageDiscountFilterBarProps> =
       </div>
 
       {/* Bottom 4-Tab Pill Container (mt-[20px], w-[1060px], h-[65px]) */}
-      <div className="mt-[20px] w-full max-w-[1060px] mx-auto min-h-[65px] rounded-full bg-[#F9FAFB] px-[17px] py-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="w-full min-h-[44px] rounded-full bg-[#F9FAFB] px-[17px] py-1.5 flex flex-wrap items-center justify-between gap-2">
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -127,7 +127,7 @@ export const PackageDiscountFilterBar: React.FC<PackageDiscountFilterBarProps> =
               key={tab.id}
               type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`w-full sm:w-[200px] h-[45px] rounded-full text-[13px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
+              className={`w-full sm:w-[200px] h-[32px] rounded-full text-[13px] font-semibold flex items-center justify-center transition-all cursor-pointer ${
                 isActive
                   ? "bg-[#1877F2] border border-slate-200 text-white shadow-xs"
                   : "bg-white border border-slate-200 text-[#4D4D4D] hover:bg-slate-50"

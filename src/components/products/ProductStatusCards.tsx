@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -29,8 +29,8 @@ export const ProductStatusCards: React.FC<ProductStatusCardsProps> = ({
 }) => {
   return (
     <div className="w-full flex flex-col xl:flex-row items-stretch xl:items-start justify-between gap-4">
-      {/* Left/Main Panel (max-w-[1080px]) */}
-      <div className="w-full xl:max-w-[1080px] bg-white border border-slate-200 rounded-[5px] p-2.5 shadow-xs space-y-2.5">
+      {/* Left/Main Panel () */}
+      <div className="w-full xl: bg-white border border-slate-200 rounded-[5px] p-2.5 shadow-xs space-y-2.5">
         {/* Status KPI Filter Bar */}
         <div className="w-full bg-[#F9FAFB] rounded-[5px] p-2.5 flex items-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar">
           {/* 1. All Product (Default Active) */}
