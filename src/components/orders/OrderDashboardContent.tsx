@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { OrderFilterTopBar } from "./OrderFilterTopBar";
 import { OrderHeroAnalyticsCard } from "./OrderHeroAnalyticsCard";
 import { OrderStatusCard } from "./OrderStatusCard";
 import { OrderUtilityCard } from "./OrderUtilityCard";
@@ -14,8 +13,8 @@ import {
 import { INITIAL_ORDER_METRICS, HERO_DATA_BY_PRESET } from "./mockData";
 
 export function OrderDashboardContent() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activePreset, setActivePreset] = useState<DateRangePreset>("Today");
+  const [searchQuery] = useState("");
+  const [activePreset] = useState<DateRangePreset>("Today");
   const [drawerMode, setDrawerMode] = useState<DrawerMode>(null);
 
   // Hero summary data dynamically resolved by active preset
@@ -68,15 +67,7 @@ export function OrderDashboardContent() {
 
   return (
     <div className="w-full pb-16">
-      {/* 1. Top Search & Date Filter Bar */}
-      <OrderFilterTopBar
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        activePreset={activePreset}
-        onSelectPreset={setActivePreset}
-      />
-
-      {/* 2. Order Hero KPI & Intraday Sparkline Banner */}
+      {/* 1. Order Hero KPI & Intraday Sparkline Banner */}
       <OrderHeroAnalyticsCard
         totalOrders={heroData.totalOrders}
         revenueTk={heroData.revenueTk}

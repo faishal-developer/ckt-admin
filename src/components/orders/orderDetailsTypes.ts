@@ -54,10 +54,18 @@ export interface CustomerMetrics {
   totalOrders: number;
 }
 
+export type CustomerTag =
+  | "Unassigned"
+  | "Important"
+  | "Fraud"
+  | "Banned"
+  | "Paikari Buyer";
+
 export interface OrderRecord {
   id: string;
   orderNumber: string;
   customerName: string;
+  customerTag?: CustomerTag;
   customerAvatar?: string;
   address: string;
   phone: string;

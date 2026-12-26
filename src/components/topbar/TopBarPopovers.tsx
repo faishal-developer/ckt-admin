@@ -63,28 +63,163 @@ export const AddNewDropdown: React.FC<{
   </div>
 );
 
-export const NotificationsPopover: React.FC = () => (
-  <div className="absolute right-0 top-[48px] w-[calc(100vw-2rem)] max-w-xs sm:w-80 bg-white rounded-xl shadow-2xl border border-[#E7EBF2] p-4 z-50 text-slate-800 animate-in fade-in duration-150">
-    <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-      <span className="text-xs font-bold text-[#0C3B79]">Live System Alerts</span>
-      <span className="text-[10px] text-emerald-600 font-semibold">17 Unread</span>
+export interface TopBarNotification {
+  id: string;
+  title: string;
+  description: string;
+  tone?: "default" | "warning" | "success" | "info";
+}
+
+const DEFAULT_NOTIFICATIONS: TopBarNotification[] = [
+  {
+    id: "n-1",
+    title: "New Order #ORD-9421",
+    description: "Tanvir Ahmed paid ৳3,450 via bKash.",
+    tone: "success",
+  },
+  {
+    id: "n-2",
+    title: "Stock Alert: Raspberry Pi 5",
+    description: "Only 14 units remaining in Dhaka warehouse.",
+    tone: "warning",
+  },
+  {
+    id: "n-3",
+    title: "New Review Submitted",
+    description: "5-star rating on ESP32 Development Board.",
+    tone: "info",
+  },
+  {
+    id: "n-4",
+    title: "New Order #ORD-9420",
+    description: "Nusrat Jahan placed a COD order for ৳2,180.",
+    tone: "success",
+  },
+  {
+    id: "n-5",
+    title: "Low Stock: Arduino Uno R3 DIP",
+    description: "Only 9 units left — consider reordering soon.",
+    tone: "warning",
+  },
+  {
+    id: "n-6",
+    title: "Customer Message Received",
+    description: "Abdul Kuddus asked about bulk sensor pricing.",
+    tone: "info",
+  },
+  {
+    id: "n-7",
+    title: "Payment Verified #ORD-9418",
+    description: "Nagad payment of ৳5,120 confirmed.",
+    tone: "success",
+  },
+  {
+    id: "n-8",
+    title: "Flash Sale Ending Soon",
+    description: "Summer Flash Sale expires in 2 hours.",
+    tone: "warning",
+  },
+  {
+    id: "n-9",
+    title: "New Return Request #RET-114",
+    description: "SG90 Servo Motor reported loose shaft.",
+    tone: "warning",
+  },
+  {
+    id: "n-10",
+    title: "New Order #ORD-9417",
+    description: "Farhana Akter paid ৳1,640 via SSLCommerz.",
+    tone: "success",
+  },
+  {
+    id: "n-11",
+    title: "Stock Alert: Li-Ion 18650 Pack",
+    description: "Only 6 packs remaining in central stock.",
+    tone: "warning",
+  },
+  {
+    id: "n-12",
+    title: "New Review Submitted",
+    description: "4-star rating on Soldering Iron Kit 60W.",
+    tone: "info",
+  },
+  {
+    id: "n-13",
+    title: "Courier Delivered #ORD-9409",
+    description: "Pathao confirmed delivery inside Dhaka (DNCC).",
+    tone: "success",
+  },
+  {
+    id: "n-14",
+    title: "New Question on Product",
+    description: "Is USB-C 65W charger compatible with Pi 5?",
+    tone: "info",
+  },
+  {
+    id: "n-15",
+    title: "New Order #ORD-9415",
+    description: "Rakib Hasan placed an order for ৳4,890.",
+    tone: "success",
+  },
+  {
+    id: "n-16",
+    title: "Coupon Limit Reached",
+    description: "ROBOTICS10 reached 100/100 redemptions.",
+    tone: "warning",
+  },
+  {
+    id: "n-17",
+    title: "Blog Comment Pending",
+    description: "New comment awaiting approval on ESP32 guide.",
+    tone: "info",
+  },
+];
+
+const MAX_POPOVER_NOTIFICATIONS = 10;
+
+export const NotificationsPopover: React.FC<{
+  notifications?: TopBarNotification[];
+  onClose?: () => void;
+}> = ({ notifications = DEFAULT_NOTIFICATIONS, onClose }) => {
+  const visibleNotifications = notifications.slice(0, MAX_POPOVER_NOTIFICATIONS);
+  const hasMore = notifications.length > MAX_POPOVER_NOTIFICATIONS;
+
+  return (
+    <div className="absolute right-0 top-[48px] w-[calc(100vw-2rem)] max-w-xs sm:w-80 bg-white rounded-xl shadow-2xl border border-[#E7EBF2] p-4 z-50 text-slate-800 animate-in fade-in duration-150">
+      <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+        <span className="text-xs font-bold text-[#0C3B79]">Live System Alerts</span>
+        <span className="text-[10px] text-emerald-600 font-semibold">
+          {notifications.length} Unread
+        </span>
+      </div>
+      <div className="divide-y divide-slate-100 text-xs mt-2 max-h-72 overflow-y-auto pr-1">
+        {visibleNotifications.map((item) => (
+          <div key={item.id} className="py-2">
+            <p className="font-semibold text-slate-800">{item.title}</p>
+            <p
+              className={`text-[11px] ${
+                item.tone === "warning" ? "text-amber-600" : "text-slate-500"
+              }`}
+            >
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+      {hasMore && (
+        <div className="pt-2.5 mt-2 border-t border-slate-100">
+          <Link
+            href="/reminders?tab=notification"
+            onClick={onClose}
+            className="w-full h-[32px] rounded-full bg-[#F1F5F9] hover:bg-[#1877F2] text-[#1877F2] hover:text-white text-xs font-semibold flex items-center justify-center transition-colors"
+          >
+            See All
+          </Link>
+        </div>
+      )}
     </div>
-    <div className="divide-y divide-slate-100 text-xs mt-2 max-h-60 overflow-y-auto">
-      <div className="py-2">
-        <p className="font-semibold text-slate-800">New Order #ORD-9421</p>
-        <p className="text-[11px] text-slate-500">Tanvir Ahmed paid ৳3,450 via bKash.</p>
-      </div>
-      <div className="py-2">
-        <p className="font-semibold text-slate-800">Stock Alert: Raspberry Pi 5</p>
-        <p className="text-[11px] text-amber-600">Only 14 units remaining in Dhaka warehouse.</p>
-      </div>
-      <div className="py-2">
-        <p className="font-semibold text-slate-800">New Review Submitted</p>
-        <p className="text-[11px] text-slate-500">5-star rating on ESP32 Development Board.</p>
-      </div>
-    </div>
-  </div>
-);
+  );
+};
 
 export const RemindersPopover: React.FC = () => (
   <div className="absolute left-0 sm:left-auto sm:right-0 top-[38px] w-[calc(100vw-2rem)] max-w-xs sm:w-72 bg-white rounded-xl shadow-2xl border border-[#E7EBF2] p-3 z-50 text-slate-800 animate-in fade-in duration-150">

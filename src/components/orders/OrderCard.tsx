@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CreditCard,
@@ -173,17 +174,14 @@ export function OrderCard({
             >
               <Share2 className="w-4 h-4" />
             </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onEdit(order);
-              }}
+            <Link
+              href={`/orders/${order.orderNumber}`}
+              onClick={(e) => e.stopPropagation()}
               className="w-[30px] h-[30px] rounded-[5px] bg-[#F9FAFB] border border-gray-200 text-[#4D4D4D] hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer"
               title="Edit Order"
             >
               <SquarePen className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

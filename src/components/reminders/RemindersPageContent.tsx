@@ -10,9 +10,11 @@ import {
   MailOpen,
   MoreVertical,
   Phone,
+  Plus,
   Search,
   SquarePen,
   Trash2,
+  X,
 } from "lucide-react";
 
 type ReminderTab = "reminder" | "note" | "feedback" | "notification";
@@ -247,6 +249,128 @@ export const RemindersPageContent: React.FC = () => {
   const [sortBy, setSortBy] = useState<"newest" | "oldest" | "active">("newest");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
+  // Add Reminder modal state
+  const [isAddReminderOpen, setIsAddReminderOpen] = useState(false);
+  const [remTitle, setRemTitle] = useState("");
+  const [remDesc, setRemDesc] = useState("");
+  const [remDate, setRemDate] = useState("");
+  const [remTime, setRemTime] = useState("10:00");
+  const [remActive, setRemActive] = useState(true);
+
+  // Add Note modal state
+  const [isAddNoteOpen, setIsAddNoteOpen] = useState(false);
+  const [noteTitle, setNoteTitle] = useState("");
+  const [noteType, setNoteType] = useState<NoteEntry["type"]>("General");
+  const [noteContent, setNoteContent] = useState("");
+
+  const handleCreateReminder = (e: React.FormEvent) => {
+    e.preventDefault();
+    const title = remTitle.trim();
+    if (!title) return;
+
+    const now = new Date();
+    const createdTime = now.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    });
+    const createdDate = `${String(now.getDate()).padStart(2, "0")}/${String(
+      now.getMonth() + 1
+    ).padStart(2, "0")}/${now.getFullYear()}`;
+
+    let scheduleDate = now.toLocaleDateString("en-US", {
+      month: "short",
+      day: "2-digit",
+      year: "numeric",
+      weekday: "short",
+    });
+    if (remDate) {
+      const parsed = new Date(`${remDate}T00:00:00`);
+      if (!Number.isNaN(parsed.getTime())) {
+        scheduleDate = parsed.toLocaleDateString("en-US", {
+          month: "short",
+          day: "2-digit",
+          year: "numeric",
+          weekday: "short",
+        });
+      }
+    }
+
+    let scheduleTime = "10:00 AM";
+    if (remTime) {
+      const [hStr, mStr] = remTime.split(":");
+      const h = parseInt(hStr, 10);
+      const m = parseInt(mStr, 10);
+      if (!Number.isNaN(h) && !Number.isNaN(m)) {
+        const meridiem = h >= 12 ? "PM" : "AM";
+        const hour12 = h % 12 || 12;
+        scheduleTime = `${String(hour12).padStart(2, "0")}:${String(m).padStart(
+          2,
+          "0"
+        )} ${meridiem}`;
+      }
+    }
+
+    setEntries((prev) => [
+      {
+        id: `rem-${Date.now()}`,
+        tab: "reminder",
+        createdTime,
+        createdDate,
+        title,
+        description: remDesc.trim() || "No additional details provided.",
+        scheduleDate,
+        scheduleTime,
+        isActive: remActive,
+      },
+      ...prev,
+    ]);
+    setRemTitle("");
+    setRemDesc("");
+    setRemDate("");
+    setRemTime("10:00");
+    setRemActive(true);
+    setIsAddReminderOpen(false);
+  };
+
+  const handleCreateNote = (e: React.FormEvent) => {
+    e.preventDefault();
+    const title = noteTitle.trim();
+    if (!title) return;
+
+    const now = new Date();
+    const label = `${now.toLocaleDateString("en-US", {
+      month: "short",
+      day: "2-digit",
+      year: "numeric",
+    })} · ${now.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    })}`;
+    const lines = noteContent
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    setNotes((prev) => [
+      {
+        id: `note-${Date.now()}`,
+        type: noteType,
+        createdLabel: label,
+        updatedLabel: label,
+        title,
+        lines: lines.length > 0 ? lines : ["No content added."],
+      },
+      ...prev,
+    ]);
+    setNoteTitle("");
+    setNoteType("General");
+    setNoteContent("");
+    setIsAddNoteOpen(false);
+  };
+
   const filteredFeedbacks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = feedbacks.filter((fb) => {
@@ -446,55 +570,55 @@ export const RemindersPageContent: React.FC = () => {
   };
 
   return (
-    <div className="w-full space-y-6">
-      {/* Top Filter & Tab Bar Card (Figma: 1080 × 170) */}
-      <div className="w-full bg-white border border-slate-200 rounded-[5px] p-2.5 sm:p-3 space-y-4">
+    <div className="w-full space-y-4">
+      {/* Top Filter & Tab Bar Card */}
+      <div className="w-full bg-white border border-slate-200 rounded-[5px] p-2 sm:p-2.5 space-y-2">
         {/* Row 1: Search | Sort By | Export */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-1 px-0.5">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 px-0.5">
           {/* Search Pill */}
-          <div className="relative flex-1 max-w-[660px] h-[40px] rounded-full bg-[#F9FAFB] border border-slate-200 flex items-center overflow-hidden hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
+          <div className="relative flex-1 max-w-[660px] h-[34px] rounded-full bg-[#F9FAFB] border border-slate-200 flex items-center overflow-hidden hover:border-[#1877F2]/70 transition-colors focus-within:border-[#1877F2]">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search By Number, Name, ID, Keyword"
-              className="w-full h-full bg-transparent pl-5 pr-11 text-[13px] text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none"
+              className="w-full h-full bg-transparent pl-4 pr-10 text-[13px] text-[#4D4D4D] placeholder:text-[#9CA3AF] focus:outline-none"
             />
-            <Search className="w-5 h-5 text-[#4D4D4D] absolute right-4 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#4D4D4D] absolute right-3.5 pointer-events-none" />
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             {/* Sort By Pill */}
-            <div className="relative flex-1 sm:flex-none sm:w-[220px]">
+            <div className="relative flex-1 sm:flex-none sm:w-[210px]">
               <select
                 value={sortBy}
                 onChange={(e) =>
                   setSortBy(e.target.value as "newest" | "oldest" | "active")
                 }
                 aria-label="Sort By"
-                className="w-full h-[40px] pl-5 pr-10 rounded-full bg-[#F9FAFB] border border-slate-200 text-[13px] font-medium text-[#4D4D4D] appearance-none cursor-pointer focus:outline-none focus:border-[#1877F2] hover:border-[#1877F2]/70 transition-colors"
+                className="w-full h-[34px] pl-4 pr-9 rounded-full bg-[#F9FAFB] border border-slate-200 text-[13px] font-medium text-[#4D4D4D] appearance-none cursor-pointer focus:outline-none focus:border-[#1877F2] hover:border-[#1877F2]/70 transition-colors"
               >
                 <option value="newest">Sort By: Newest</option>
                 <option value="oldest">Sort By: Oldest</option>
                 <option value="active">Sort By: Active First</option>
               </select>
-              <ChevronDown className="w-4 h-4 text-[#4D4D4D] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-4 h-4 text-[#4D4D4D] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
 
             {/* Export Pill */}
             <button
               type="button"
               onClick={handleExportCsv}
-              className="h-[40px] px-5 rounded-full bg-[#F9FAFB] border border-slate-200 hover:bg-[#F1F5F9] text-[13px] font-medium text-[#4D4D4D] flex items-center justify-center gap-2 cursor-pointer transition-colors shrink-0 hover:border-[#1877F2]/70 focus-within:border-[#1877F2]"
+              className="h-[34px] px-4 rounded-full bg-[#F9FAFB] border border-slate-200 hover:bg-[#F1F5F9] text-[13px] font-medium text-[#4D4D4D] flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0 hover:border-[#1877F2]/70 focus-within:border-[#1877F2]"
             >
               <span>Export</span>
-              <Download className="w-4 h-4 text-[#4D4D4D]" />
+              <Download className="w-3.5 h-3.5 text-[#4D4D4D]" />
             </button>
           </div>
         </div>
 
-        {/* Row 2: Category Pill Strip (bg-[#F9FAFB], h-[70px]) */}
-        <div className="w-full min-h-[70px] bg-[#F9FAFB] rounded-[5px] px-2.5 sm:px-3 py-3 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-center">
+        {/* Row 2: Category Pill Strip */}
+        <div className="w-full min-h-[46px] bg-[#F9FAFB] rounded-[5px] px-2 py-1.5 grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 items-center">
           {TAB_ITEMS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -505,7 +629,7 @@ export const RemindersPageContent: React.FC = () => {
                   setTabOverride({ source: urlTab, active: tab.id });
                   setSelectedIds(new Set());
                 }}
-                className={`w-full h-[44px] rounded-full text-[13px] sm:text-[14px] font-semibold transition-colors cursor-pointer flex items-center justify-center border ${
+                className={`w-full h-[34px] rounded-full text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center border ${
                   isActive
                     ? "bg-[#1877F2] text-white border-slate-200/50 shadow-2xs"
                     : "bg-white text-[#4D4D4D] border-slate-200 hover:bg-[#F1F5F9]"
@@ -517,9 +641,9 @@ export const RemindersPageContent: React.FC = () => {
           })}
         </div>
 
-        {/* Row 3: Secondary Status Filter Pills for Customer Feedback (Figma: 1080 × 250) */}
+        {/* Row 3: Secondary Status Filter Pills for Customer Feedback */}
         {activeTab === "feedback" && (
-          <div className="w-full px-2.5 sm:px-3 pt-1 pb-2 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-center">
+          <div className="w-full px-2 pt-0.5 pb-1 grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 items-center">
             {FEEDBACK_FILTER_ITEMS.map((item) => {
               const isSelected = feedbackFilter === item.id;
               const count =
@@ -532,7 +656,7 @@ export const RemindersPageContent: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => setFeedbackFilter(item.id)}
-                  className={`w-full h-[45px] rounded-full text-[13px] sm:text-[14px] font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 border ${
+                  className={`w-full h-[34px] rounded-full text-[13px] font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 border ${
                     isSelected
                       ? "bg-[#1877F2] text-white border-slate-200/50 shadow-2xs"
                       : "bg-white text-[#4D4D4D] border-slate-200 hover:bg-[#F1F5F9]"
@@ -554,6 +678,31 @@ export const RemindersPageContent: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Contextual Add Action Button (outside top-right of table) */}
+      {(activeTab === "reminder" || activeTab === "note") && (
+        <div className="w-full flex justify-end -mb-2">
+          {activeTab === "reminder" ? (
+            <button
+              type="button"
+              onClick={() => setIsAddReminderOpen(true)}
+              className="h-[38px] px-5 rounded-full bg-[#1877F2] hover:bg-[#1664d9] text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Reminder</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setIsAddNoteOpen(true)}
+              className="h-[38px] px-5 rounded-full bg-[#1877F2] hover:bg-[#1664d9] text-white text-[13px] font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Note</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Table Section */}
       {activeTab === "feedback" ? (
@@ -958,6 +1107,187 @@ export const RemindersPageContent: React.FC = () => {
           </div>
         </div>
       </div>
+      )}
+
+      {/* Add Reminder Modal */}
+      {isAddReminderOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsAddReminderOpen(false);
+          }}
+        >
+          <div className="w-full max-w-md bg-white border border-slate-200 rounded-[8px] shadow-2xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#F9FAFB]">
+              <h2 className="text-sm font-bold text-[#0C3B79]">Add Reminder</h2>
+              <button
+                type="button"
+                onClick={() => setIsAddReminderOpen(false)}
+                className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <form onSubmit={handleCreateReminder} className="p-5 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                  Title <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={remTitle}
+                  onChange={(e) => setRemTitle(e.target.value)}
+                  placeholder="e.g., Follow up on bulk order"
+                  className="w-full h-9 px-3 rounded-[5px] border border-slate-300 text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                  Description
+                </label>
+                <textarea
+                  rows={3}
+                  value={remDesc}
+                  onChange={(e) => setRemDesc(e.target.value)}
+                  placeholder="Add reminder details..."
+                  className="w-full p-2.5 rounded-[5px] border border-slate-300 text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                    Schedule Date
+                  </label>
+                  <input
+                    type="date"
+                    value={remDate}
+                    onChange={(e) => setRemDate(e.target.value)}
+                    className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                    Schedule Time
+                  </label>
+                  <input
+                    type="time"
+                    value={remTime}
+                    onChange={(e) => setRemTime(e.target.value)}
+                    className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  />
+                </div>
+              </div>
+              <label className="flex items-center gap-2 text-xs font-medium text-[#4D4D4D] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={remActive}
+                  onChange={(e) => setRemActive(e.target.checked)}
+                  className="accent-[#1877F2]"
+                />
+                Set as Active
+              </label>
+              <div className="pt-2 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsAddReminderOpen(false)}
+                  className="h-9 px-4 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#4D4D4D] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="h-9 px-5 rounded-full bg-[#1877F2] hover:bg-[#1664d9] text-xs font-semibold text-white cursor-pointer"
+                >
+                  Save Reminder
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add Note Modal */}
+      {isAddNoteOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsAddNoteOpen(false);
+          }}
+        >
+          <div className="w-full max-w-md bg-white border border-slate-200 rounded-[8px] shadow-2xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-[#F9FAFB]">
+              <h2 className="text-sm font-bold text-[#0C3B79]">Add Note</h2>
+              <button
+                type="button"
+                onClick={() => setIsAddNoteOpen(false)}
+                className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <form onSubmit={handleCreateNote} className="p-5 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                  Title <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={noteTitle}
+                  onChange={(e) => setNoteTitle(e.target.value)}
+                  placeholder="e.g., Warehouse restock checklist"
+                  className="w-full h-9 px-3 rounded-[5px] border border-slate-300 text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                  Type
+                </label>
+                <select
+                  value={noteType}
+                  onChange={(e) =>
+                    setNoteType(e.target.value as NoteEntry["type"])
+                  }
+                  className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 bg-white text-xs font-medium text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                >
+                  <option value="General">General</option>
+                  <option value="Important">Important</option>
+                  <option value="Reminder">Reminder</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                  Note Lines (one per line)
+                </label>
+                <textarea
+                  rows={5}
+                  value={noteContent}
+                  onChange={(e) => setNoteContent(e.target.value)}
+                  placeholder={"1/ Check ESP32 stock\n2/ Call courier partner"}
+                  className="w-full p-2.5 rounded-[5px] border border-slate-300 text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                />
+              </div>
+              <div className="pt-2 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsAddNoteOpen(false)}
+                  className="h-9 px-4 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#4D4D4D] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="h-9 px-5 rounded-full bg-[#1877F2] hover:bg-[#1664d9] text-xs font-semibold text-white cursor-pointer"
+                >
+                  Save Note
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

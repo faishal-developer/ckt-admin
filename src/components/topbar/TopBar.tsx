@@ -12,7 +12,6 @@ import { DateFilterPreset, CustomDateRange } from "@/types/topbar";
 import {
   AddNewDropdown,
   NotificationsPopover,
-  RemindersPopover,
   CustomDatePopover,
   ClientUrlPopover,
 } from "./TopBarPopovers";
@@ -74,7 +73,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [isAddNewOpen, setIsAddNewOpen] = useState(false);
   const [isCreateOrderOpen, setIsCreateOrderOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-  const [isRemindersOpen, setIsRemindersOpen] = useState(false);
   const [isCustomDateOpen, setIsCustomDateOpen] = useState(false);
 
   const [clientUrlOverride, setClientUrlOverride] = useState<string | null>(null);
@@ -374,7 +372,9 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span className="absolute -top-[5px] -right-[6px] min-w-[22px] h-[18px] px-1 rounded-[9px] bg-[#FF3B30] border-[0.5px] border-[#F1F4F7] flex items-center justify-center font-bold text-[10px] text-white pointer-events-none">
               17
             </span>
-            {isNotificationsOpen && <NotificationsPopover />}
+            {isNotificationsOpen && (
+              <NotificationsPopover onClose={() => setIsNotificationsOpen(false)} />
+            )}
           </div>
 
           <button
@@ -391,18 +391,16 @@ export const TopBar: React.FC<TopBarProps> = ({
       {showTier2 && (
         <div className="h-[56px] w-full px-3 sm:px-6 bg-[#0C3B79] border-b border-[#1877F2] flex items-center justify-between gap-3 relative overflow-visible animate-in fade-in duration-200">
         <div className="relative shrink-0">
-          <button
-            type="button"
-            onClick={() => setIsRemindersOpen((prev) => !prev)}
+          <Link
+            href="/reminders"
             className="w-[150px] h-[30px] rounded-[15px] bg-[#FFDF60] shadow-[inset_0_0_1px_rgba(0,0,0,0.25)] flex items-center justify-center gap-2 text-[#4D4D4D] font-semibold text-[15px] hover:bg-amber-300"
           >
             <ReminderClockIcon size={18} />
             <span>Reminder</span>
-          </button>
+          </Link>
           <span className="absolute -top-[4px] -right-[4px] w-[19.5px] h-[19.5px] rounded-full bg-[#FF3B30] border-[0.5px] border-[#F1F4F7] flex items-center justify-center font-bold text-[10px] text-white pointer-events-none">
             3
           </span>
-          {isRemindersOpen && <RemindersPopover />}
         </div>
 
         <div className="flex items-center gap-[18px] xl:gap-[32px] shrink-0">

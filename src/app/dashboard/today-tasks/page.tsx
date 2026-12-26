@@ -10,6 +10,7 @@ import {
   Plus,
   Trash2,
   UserCog,
+  X,
 } from "lucide-react";
 import { AdminShell } from "@/components/layout/AdminShell";
 
@@ -18,9 +19,13 @@ type TaskPriority = "high" | "medium" | "low";
 interface AdminTaskItem {
   id: string;
   title: string;
+  description?: string;
+  category?: string;
   priority: TaskPriority;
+  dueDate?: string;
   dueTime: string;
   completed: boolean;
+  assignedTo?: string;
   assignedBy: string;
 }
 
@@ -93,9 +98,16 @@ export default function TodayTasksPage() {
   // TODO (Backend Direction): Load & persist admin-defined tasks via DB/API when ready.
   const [tasks, setTasks] = useState<AdminTaskItem[]>(INITIAL_ADMIN_TASKS);
   const [filter, setFilter] = useState<"all" | "pending" | "done">("all");
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  // Add Task modal fields
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("Operations");
   const [priority, setPriority] = useState<TaskPriority>("medium");
-  const [dueTime, setDueTime] = useState("05:00 PM");
+  const [dueDate, setDueDate] = useState("");
+  const [dueTime, setDueTime] = useState("17:00");
+  const [assignedTo, setAssignedTo] = useState("Admin");
 
   const stats = useMemo(() => {
     const done = tasks.filter((t) => t.completed).length;
@@ -112,6 +124,27 @@ export default function TodayTasksPage() {
     return tasks;
   }, [tasks, filter]);
 
+  const formatTime12h = (time24: string) => {
+    if (!time24) return "Today";
+    const [hStr, mStr] = time24.split(":");
+    const h = parseInt(hStr, 10);
+    const m = parseInt(mStr, 10);
+    if (Number.isNaN(h) || Number.isNaN(m)) return time24;
+    const meridiem = h >= 12 ? "PM" : "AM";
+    const hour12 = h % 12 || 12;
+    return `${String(hour12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${meridiem}`;
+  };
+
+  const resetForm = () => {
+    setTitle("");
+    setDescription("");
+    setCategory("Operations");
+    setPriority("medium");
+    setDueDate("");
+    setDueTime("17:00");
+    setAssignedTo("Admin");
+  };
+
   const handleAddTask = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = title.trim();
@@ -120,14 +153,19 @@ export default function TodayTasksPage() {
       {
         id: `task-${Date.now()}`,
         title: trimmed,
+        description: description.trim() || undefined,
+        category,
         priority,
-        dueTime: dueTime.trim() || "Today",
+        dueDate: dueDate || undefined,
+        dueTime: formatTime12h(dueTime),
         completed: false,
+        assignedTo: assignedTo.trim() || "Admin",
         assignedBy: "Admin",
       },
       ...prev,
     ]);
-    setTitle("");
+    resetForm();
+    setIsAddModalOpen(false);
   };
 
   const handleToggleTask = (id: string) => {
@@ -142,9 +180,9 @@ export default function TodayTasksPage() {
 
   return (
     <AdminShell>
-      <div className="w-full mx-auto py-4 space-y-5">
+      <div className="w-full mx-auto py-2 space-y-3">
         {/* Header */}
-        <div className="bg-white rounded-[6px] border border-[#E2E8F0] shadow-2xs p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="px-1 py-1.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-start gap-3">
             <Link
               href="/"
@@ -180,42 +218,17 @@ export default function TodayTasksPage() {
           </div>
         </div>
 
-        {/* Add Task Form */}
-        <form
-          onSubmit={handleAddTask}
-          className="bg-white rounded-[6px] border border-[#E2E8F0] shadow-2xs p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
-        >
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Add a new admin task for today..."
-            className="flex-1 h-9 px-3 rounded-[5px] border border-[#CBD5E1] text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
-          />
-          <select
-            value={priority}
-            onChange={(e) => setPriority(e.target.value as TaskPriority)}
-            className="h-9 px-2.5 rounded-[5px] border border-[#CBD5E1] bg-white text-xs font-medium text-[#475569] focus:outline-none focus:border-[#1877F2]"
-          >
-            <option value="high">High Priority</option>
-            <option value="medium">Medium Priority</option>
-            <option value="low">Low Priority</option>
-          </select>
-          <input
-            type="text"
-            value={dueTime}
-            onChange={(e) => setDueTime(e.target.value)}
-            placeholder="Due time"
-            className="w-full sm:w-28 h-9 px-3 rounded-[5px] border border-[#CBD5E1] text-xs text-[#475569] focus:outline-none focus:border-[#1877F2]"
-          />
+        {/* Add Task Action Row */}
+        <div className="flex items-center justify-end">
           <button
-            type="submit"
+            type="button"
+            onClick={() => setIsAddModalOpen(true)}
             className="h-9 px-4 rounded-[5px] bg-[#1877F2] hover:bg-[#1664d9] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0"
           >
             <Plus className="w-4 h-4" />
             Add Task
           </button>
-        </form>
+        </div>
 
         {/* Filter Bar + Task List */}
         <div className="bg-white rounded-[6px] border border-[#E2E8F0] shadow-2xs overflow-hidden">
@@ -268,15 +281,34 @@ export default function TodayTasksPage() {
                     <span className="w-6 h-[22px] rounded-[2px] bg-[#F1F4F7] text-[#475569] text-[11px] font-medium flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
-                    <span
-                      className={`text-sm font-medium truncate ${
-                        task.completed
-                          ? "line-through text-[#94A3B8]"
-                          : "text-[#1E293B]"
-                      }`}
-                    >
-                      {task.title}
-                    </span>
+                    <div className="min-w-0">
+                      <div
+                        className={`text-sm font-medium truncate ${
+                          task.completed
+                            ? "line-through text-[#94A3B8]"
+                            : "text-[#1E293B]"
+                        }`}
+                      >
+                        {task.title}
+                      </div>
+                      {(task.description || task.category || task.assignedTo) && (
+                        <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-[#64748B]">
+                          {task.category && (
+                            <span className="px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569] font-medium">
+                              {task.category}
+                            </span>
+                          )}
+                          {task.assignedTo && (
+                            <span>Assigned: {task.assignedTo}</span>
+                          )}
+                          {task.description && (
+                            <span className="truncate max-w-[360px]">
+                              • {task.description}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2.5 shrink-0">
@@ -304,6 +336,161 @@ export default function TodayTasksPage() {
           </div>
         </div>
       </div>
+
+      {/* Add Task Modal */}
+      {isAddModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsAddModalOpen(false);
+          }}
+        >
+          <div className="w-full max-w-lg bg-white border border-slate-200 rounded-[8px] shadow-2xl overflow-hidden">
+            <div className="px-5 py-3.5 bg-[#F9FAFB] border-b border-slate-200 flex items-center justify-between">
+              <div>
+                <h2 className="text-sm font-bold text-[#0C3B79]">Add New Task</h2>
+                <p className="text-[11px] text-[#64748B]">
+                  Create a task for today with priority, category, and schedule.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsAddModalOpen(false)}
+                className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAddTask} className="p-5 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                  Task Title <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g., Verify pending bKash payments"
+                  className="w-full h-9 px-3 rounded-[5px] border border-slate-300 text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                  Description / Notes
+                </label>
+                <textarea
+                  rows={3}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Add helpful instructions, order IDs, or checklist details..."
+                  className="w-full p-2.5 rounded-[5px] border border-slate-300 text-sm text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                    Priority
+                  </label>
+                  <select
+                    value={priority}
+                    onChange={(e) => setPriority(e.target.value as TaskPriority)}
+                    className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 bg-white text-xs font-medium text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  >
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                    Category
+                  </label>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 bg-white text-xs font-medium text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  >
+                    <option value="Operations">Operations</option>
+                    <option value="Order">Order</option>
+                    <option value="Inventory">Inventory</option>
+                    <option value="Support">Support</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="General">General</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                    Due Date
+                  </label>
+                  <input
+                    type="date"
+                    value={dueDate}
+                    onChange={(e) => setDueDate(e.target.value)}
+                    className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                    Due Time
+                  </label>
+                  <input
+                    type="time"
+                    value={dueTime}
+                    onChange={(e) => setDueTime(e.target.value)}
+                    className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 text-xs text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#4D4D4D] mb-1">
+                    Assign To
+                  </label>
+                  <select
+                    value={assignedTo}
+                    onChange={(e) => setAssignedTo(e.target.value)}
+                    className="w-full h-9 px-2.5 rounded-[5px] border border-slate-300 bg-white text-xs font-medium text-[#1E293B] focus:outline-none focus:border-[#1877F2]"
+                  >
+                    <option value="Admin">Admin</option>
+                    <option value="MD Abdul Kuddus">MD Abdul Kuddus</option>
+                    <option value="Support Team">Support Team</option>
+                    <option value="Warehouse Team">Warehouse Team</option>
+                    <option value="Courier Ops">Courier Ops</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetForm();
+                    setIsAddModalOpen(false);
+                  }}
+                  className="h-9 px-4 rounded-[5px] bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#4D4D4D] cursor-pointer transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="h-9 px-5 rounded-[5px] bg-[#1877F2] hover:bg-[#1664d9] text-xs font-semibold text-white cursor-pointer transition-colors"
+                >
+                  Save Task
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </AdminShell>
   );
 }

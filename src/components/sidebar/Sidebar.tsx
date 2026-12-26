@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { Suspense, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { NAVIGATION_ITEMS } from "@/config/navigation";
 import { NavGroupItem, NavSubItem } from "@/types/navigation";
 import {
@@ -70,6 +70,53 @@ const getActiveGroupFromPath = (path: string | null): string | null => {
   return null;
 };
 
+function ReminderSubItemContent({
+  sub,
+  onMobileClose,
+}: {
+  sub: NavSubItem;
+  onMobileClose?: () => void;
+}) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeTab = searchParams.get("tab");
+
+  const [subPath, subQuery] = sub.href.split("?");
+  const subTab = subQuery ? new URLSearchParams(subQuery).get("tab") : null;
+  const isReminderRoute = pathname === "/reminders" || pathname.startsWith("/reminders/");
+  const activeSub =
+    isReminderRoute &&
+    subPath === "/reminders" &&
+    (subTab ? activeTab === subTab : !activeTab || activeTab === "reminder");
+
+  return (
+    <Link
+      href={sub.href}
+      onClick={() => {
+        if (onMobileClose) {
+          onMobileClose();
+        }
+      }}
+      className={`w-full h-[38px] rounded-[4px] flex items-center gap-2 px-2 transition-all relative ${
+        activeSub
+          ? "bg-[#1877F2] text-white shadow-2xs"
+          : "text-white/80 hover:bg-[#1877F2]/20 hover:text-white"
+      }`}
+    >
+      <div
+        className={`w-[26px] h-[26px] rounded-[4px] shrink-0 flex items-center justify-center transition-colors ${
+          activeSub ? "bg-white/90 text-[#1877F2]" : "bg-[#1877F2]/40 text-white"
+        }`}
+      >
+        <SidebarIcon name={sub.icon} size={15} />
+      </div>
+      <span className="text-[12.5px] font-medium truncate block pr-1">
+        {sub.label}
+      </span>
+    </Link>
+  );
+}
+
 export const Sidebar: React.FC<SidebarProps> = ({
   isMobileOpen = false,
   onMobileClose,
@@ -117,8 +164,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }).filter(Boolean) as NavGroupItem[];
   }, [searchQuery]);
 
-  const isCurrentActive = (href: string) =>
-    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  const isCurrentActive = (href: string) => {
+    if (href === "/orders") return pathname === "/orders";
+    return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  };
 
   const isGroupActive = (group: NavGroupItem) => activeGroup === group.id;
 
@@ -287,7 +336,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         >
                           <ChevronDownIcon
                             size={14}
-                            className={activeGroup ? "text-white" : "text-[#1877F2]"}
+                            className={`transition-colors ${
+                              activeGroup
+                                ? "text-white"
+                                : "text-[#1877F2] group-hover/row:text-white"
+                            }`}
                           />
                         </div>
                       ) : (
@@ -295,7 +348,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           className={`transition-transform duration-200 ${isExpanded ? "rotate-90" : "rotate-0"
                             }`}
                         >
-                          <ChevronRightIcon size={14} className="text-[#1877F2]" />
+                          <ChevronRightIcon
+                            size={14}
+                            className={`transition-colors ${
+                              activeGroup
+                                ? "text-white"
+                                : "text-[#1877F2] group-hover/row:text-white"
+                            }`}
+                          />
                         </div>
                       )}
                     </div>
@@ -303,7 +363,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </>
               );
 
-              const rowClassName = `h-[48px] w-full flex items-center cursor-pointer transition-colors relative px-2 gap-2.5 ${activeGroup
+              const rowClassName = `group/row h-[48px] w-full flex items-center cursor-pointer transition-colors relative px-2 gap-2.5 ${activeGroup
                   ? "bg-[#1877F2] text-white"
                   : "bg-[#0C3B79] hover:bg-[#1877F2]/10 text-[#1877F2]"
                 }`;
@@ -315,6 +375,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <Link
                       href={group.href}
                       onClick={() => onMobileClose?.()}
+                      className={rowClassName}
+                    >
+                      {rowContent}
+                    </Link>
+                  ) : group.id === "orders" && group.href ? (
+                    <Link
+                      href={group.href}
+                      onClick={() => {
+                        setManualOverride({ path: group.href!, group: group.id });
+                        onMobileClose?.();
+                      }}
                       className={rowClassName}
                     >
                       {rowContent}
@@ -338,6 +409,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   {hasSubItems && isExpanded && (isMobileOpen || !isCollapsed) && (
                     <div className="flex flex-col bg-[#082852]/50 pl-5 pr-2 py-1 gap-0.5">
                       {group.subItems?.map((sub: NavSubItem) => {
+                        if (group.id === "reminder-note") {
+                          return (
+                            <Suspense
+                              key={sub.id}
+                              fallback={
+                                <Link
+                                  href={sub.href}
+                                  className="w-full h-[38px] rounded-[4px] flex items-center gap-2 px-2 text-white/80 hover:bg-[#1877F2]/20 hover:text-white transition-all relative"
+                                >
+                                  <div className="w-[26px] h-[26px] rounded-[4px] shrink-0 flex items-center justify-center bg-[#1877F2]/40 text-white">
+                                    <SidebarIcon name={sub.icon} size={15} />
+                                  </div>
+                                  <span className="text-[12.5px] font-medium truncate block pr-1">
+                                    {sub.label}
+                                  </span>
+                                </Link>
+                              }
+                            >
+                              <ReminderSubItemContent
+                                sub={sub}
+                                onMobileClose={onMobileClose}
+                              />
+                            </Suspense>
+                          );
+                        }
+
                         const activeSub = isCurrentActive(sub.href);
 
                         return (

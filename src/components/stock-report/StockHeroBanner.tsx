@@ -51,16 +51,22 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
       </div>
 
       {/* 6 KPI Cards Row */}
-      <div className="mt-4 overflow-x-auto pb-1 scrollbar-none">
-        <div className="flex items-center justify-between gap-[25px] min-w-[980px]">
+      <div className="mt-4 overflow-x-auto pb-1.5 pt-1 scrollbar-none">
+        <div className="flex items-center justify-between gap-[25px] min-w-[980px] px-1">
           {/* Card 1: Active Product */}
           <button
             type="button"
+            aria-pressed={statusFilter === null}
             onClick={() => onStatusFilterChange?.(null)}
-            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
-              statusFilter === null ? "ring-2 ring-white/80" : ""
+            className={`relative w-[150px] h-[64px] rounded-[10px] p-2.5 flex flex-col items-center justify-between transition-all cursor-pointer ${
+              statusFilter === null
+                ? "bg-white ring-[3px] ring-amber-300 shadow-lg -translate-y-0.5"
+                : "bg-white/80 opacity-85 hover:opacity-100 hover:bg-white hover:-translate-y-0.5 shadow-xs"
             }`}
           >
+            {statusFilter === null && (
+              <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-amber-300 border-2 border-[#4F46E5] shadow-xs" />
+            )}
             <span className="text-[14px] font-semibold text-[#585858]">
               Active Product
             </span>
@@ -72,15 +78,21 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
           {/* Card 2: In Stock */}
           <button
             type="button"
+            aria-pressed={statusFilter === "in-stock"}
             onClick={() =>
               onStatusFilterChange?.(
                 statusFilter === "in-stock" ? null : "in-stock"
               )
             }
-            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
-              statusFilter === "in-stock" ? "ring-2 ring-[#25D366]" : ""
+            className={`relative w-[150px] h-[64px] rounded-[10px] p-2.5 flex flex-col items-center justify-between transition-all cursor-pointer ${
+              statusFilter === "in-stock"
+                ? "bg-white ring-[3px] ring-[#25D366] shadow-lg -translate-y-0.5"
+                : "bg-white/80 opacity-85 hover:opacity-100 hover:bg-white hover:-translate-y-0.5 shadow-xs"
             }`}
           >
+            {statusFilter === "in-stock" && (
+              <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#25D366] border-2 border-white shadow-xs" />
+            )}
             <span className="text-[14px] font-semibold text-[#585858]">
               In Stock
             </span>
@@ -92,15 +104,21 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
           {/* Card 3: Low Stock */}
           <button
             type="button"
+            aria-pressed={statusFilter === "low-stock"}
             onClick={() =>
               onStatusFilterChange?.(
                 statusFilter === "low-stock" ? null : "low-stock"
               )
             }
-            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
-              statusFilter === "low-stock" ? "ring-2 ring-[#0059FF]" : ""
+            className={`relative w-[150px] h-[64px] rounded-[10px] p-2.5 flex flex-col items-center justify-between transition-all cursor-pointer ${
+              statusFilter === "low-stock"
+                ? "bg-white ring-[3px] ring-[#0059FF] shadow-lg -translate-y-0.5"
+                : "bg-white/80 opacity-85 hover:opacity-100 hover:bg-white hover:-translate-y-0.5 shadow-xs"
             }`}
           >
+            {statusFilter === "low-stock" && (
+              <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#0059FF] border-2 border-white shadow-xs" />
+            )}
             <span className="text-[14px] font-semibold text-[#585858]">
               Low Stock
             </span>
@@ -112,15 +130,21 @@ export const StockHeroBanner: React.FC<StockHeroBannerProps> = ({
           {/* Card 4: Stock Out */}
           <button
             type="button"
+            aria-pressed={statusFilter === "stock-out"}
             onClick={() =>
               onStatusFilterChange?.(
                 statusFilter === "stock-out" ? null : "stock-out"
               )
             }
-            className={`w-[150px] h-[62px] rounded-[10px] bg-white p-2.5 flex flex-col items-center justify-between shadow-xs transition-transform hover:-translate-y-0.5 cursor-pointer ${
-              statusFilter === "stock-out" ? "ring-2 ring-[#FF3300]" : ""
+            className={`relative w-[150px] h-[64px] rounded-[10px] p-2.5 flex flex-col items-center justify-between transition-all cursor-pointer ${
+              statusFilter === "stock-out"
+                ? "bg-white ring-[3px] ring-[#FF3300] shadow-lg -translate-y-0.5"
+                : "bg-white/80 opacity-85 hover:opacity-100 hover:bg-white hover:-translate-y-0.5 shadow-xs"
             }`}
           >
+            {statusFilter === "stock-out" && (
+              <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#FF3300] border-2 border-white shadow-xs" />
+            )}
             <span className="text-[14px] font-semibold text-[#585858]">
               Stock Out
             </span>
